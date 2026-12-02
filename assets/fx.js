@@ -1,6 +1,6 @@
 /* ==========================================================
    SilentStudios — interactive effects
-   Particle sculpture, envelope scroll scene, kinetic type,
+   Particle sculpture, 3D flythrough, agentic build demo, kinetic type,
    3D card tilt, velocity marquee, custom cursor, footer type.
    Everything is skipped for visitors who prefer reduced motion.
    ========================================================== */
@@ -230,58 +230,193 @@
     hero.addEventListener("pointerleave", () => (h1.style.transform = ""));
   })();
 
-  /* ---------- Envelope scroll scene ---------- */
+  /* ---------- 3D flythrough: scroll moves a camera through five scenes ---------- */
   (() => {
-    const scene = $(".envelope-scene");
-    if (!scene) return;
-    const env = $(".envelope", scene);
-    const text = $(".letter-text", scene);
-    const words = [];
-    if (text) {
-      const parts = text.textContent.trim().split(/\s+/);
-      text.textContent = "";
-      parts.forEach((p, i) => {
-        const s = document.createElement("span");
-        s.className = "lw";
-        s.textContent = p;
-        text.appendChild(s);
-        if (i < parts.length - 1) text.appendChild(document.createTextNode(" "));
-        words.push(s);
-      });
-    }
-    const set = (k, v) => scene.style.setProperty(`--${k}`, v.toFixed(3));
+    const fly = $(".fly");
+    if (!fly) return;
+    const world = $(".fly-world", fly);
+    const scenes = $$(".fly-scene", fly);
+    const hud = $$(".fly-hud li", fly);
     if (reduce) {
-      scene.classList.add("static");
-      ["intro", "seal", "flap", "letter", "front", "write", "cta"].forEach((k) => set(k, 1));
-      env.classList.add("flap-back", "letter-front");
-      words.forEach((w) => w.classList.add("on"));
+      fly.classList.add("static");
+      scenes.forEach((s) => { s.style.setProperty("--op", 1); s.style.setProperty("--opt", 1); });
       return;
     }
-    const seg = (p, a, b) => clamp((p - a) / (b - a));
-    const update = () => {
-      const r = scene.getBoundingClientRect();
-      const total = scene.offsetHeight - innerHeight;
-      if (r.bottom < -100 || r.top > innerHeight + 100) return;
-      const p = clamp(-r.top / total);
-      const v = {
-        intro: seg(p, 0, 0.12),
-        seal: seg(p, 0.12, 0.26),
-        flap: seg(p, 0.26, 0.42),
-        letter: seg(p, 0.42, 0.6),
-        front: seg(p, 0.6, 0.74),
-        write: seg(p, 0.64, 0.9),
-        cta: seg(p, 0.88, 0.97),
-      };
-      Object.entries(v).forEach(([k, val]) => set(k, val));
-      env.classList.toggle("flap-back", v.flap > 0.5);
-      env.classList.toggle("letter-front", v.front > 0.02);
-      scene.classList.toggle("cta-on", v.cta > 0.5);
-      const n = Math.ceil(v.write * words.length);
-      words.forEach((w, i) => w.classList.toggle("on", i < n));
+    const gap = 1500; // distance between scenes, matching their --z in the HTML
+    const zOf = scenes.map((s) => parseFloat(s.style.getPropertyValue("--z")) || 0);
+    // Linger at each stop: the camera eases between scenes instead of moving at a constant speed.
+    const ease = (f) => { const t = clamp((f - 0.18) / 0.64); return t * t * (3 - 2 * t); };
+    let sx = 0, sy = 0, tx = 0, ty = 0, raf = 0, visible = false;
+    const render = () => {
+      raf = 0;
+      const r = fly.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const p = clamp(-r.top / (fly.offsetHeight - innerHeight));
+      const t = p * (scenes.length - 1);
+      const i = Math.min(Math.floor(t), scenes.length - 2);
+      const cam = gap * (i + ease(t - i));
+      sx += (tx - sx) * 0.08;
+      sy += (ty - sy) * 0.08;
+      world.style.setProperty("--cam", `${cam.toFixed(1)}px`);
+      world.style.setProperty("--sx", `${sx.toFixed(2)}deg`);
+      world.style.setProperty("--sy", `${sy.toFixed(2)}deg`);
+      scenes.forEach((s, k) => {
+        const d = zOf[k] + cam; // 0 = resting in front of the camera, negative = still ahead
+        const out = clamp(1 - (d - 150) / 450); // fades as it passes the camera
+        const op = clamp((d + 1900) / 1300) * out; // objects glow in from the distance
+        const opt = clamp((d + 900) / 700) * out; // copy appears later, so scenes don't overlap
+        s.style.setProperty("--op", op.toFixed(3));
+        s.style.setProperty("--opt", opt.toFixed(3));
+        s.style.visibility = op < 0.01 ? "hidden" : "visible";
+        s.classList.toggle("live", opt > 0.6);
+      });
+      const at = Math.round(cam / gap);
+      hud.forEach((li, k) => li.classList.toggle("on", k === at));
+      if (Math.abs(tx - sx) > 0.02 || Math.abs(ty - sy) > 0.02) schedule();
     };
-    update();
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(render); };
+    render();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    onScreen(fly, (v) => { visible = v; });
+    if (fine) {
+      addEventListener("pointermove", (e) => {
+        if (!visible) return;
+        tx = (e.clientX / innerWidth - 0.5) * 6;
+        ty = -(e.clientY / innerHeight - 0.5) * 4;
+        schedule();
+      }, { passive: true });
+    }
+  })();
+
+  /* ---------- Agentic build: an agent writes a letter card while it assembles ---------- */
+  (() => {
+    const demo = $(".build-demo");
+    if (!demo) return;
+    const code = $(".bd-code code", demo);
+    const status = $(".bd-status", demo);
+    const log = $(".bd-log-line", demo);
+    const card = $(".bd-card", demo);
+    const cursor = $(".bd-cursor", demo);
+    const preview = $(".bd-preview", demo);
+    const replay = $(".bd-replay", demo);
+    const piece = (name) => $(`.p-${name}`, card);
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const tok = (cls, text) => [cls, text];
+    const ind = tok("txt", "  ");
+
+    // Each line is typed as plain text, then shown highlighted.
+    const steps = [
+      { status: "Agent · planning", log: "Plan: a letter card with a greeting, a message, a wax seal and a send button.", pause: 1200 },
+      { status: "Agent · writing layout", log: "Writing the structure…",
+        line: [tok("tag", "<article"), tok("attr", " class"), tok("tag", "="), tok("str", '"letter"'), tok("tag", ">")], piece: "frame" },
+      { line: [ind, tok("tag", "<h4>"), tok("txt", "Dear Maya,"), tok("tag", "</h4>")], piece: "head" },
+      { line: [ind, tok("tag", "<p>"), tok("txt", "Thank you for every late-night call…"), tok("tag", "</p>")], piece: "body" },
+      { line: [ind, tok("tag", "<span"), tok("attr", " class"), tok("tag", "="), tok("str", '"seal"'), tok("tag", ">"), tok("txt", "S"), tok("tag", "</span>")], piece: "seal" },
+      { line: [ind, tok("tag", "<button>"), tok("txt", "Send letter"), tok("tag", "</button>")], piece: "btn" },
+      { line: [tok("tag", "</article>")] },
+      { status: "Agent · styling", log: "Applying EpistleChat's paper and ink…",
+        line: [tok("sel", ".letter"), tok("txt", " { "), tok("prop", "background"), tok("txt", ": "), tok("val", "var(--paper)"), tok("txt", "; }")],
+        target: "frame", apply: () => card.classList.add("styled") },
+      { status: "Agent · adding motion", log: "Adding the wax-seal stamp and a little tilt…",
+        line: [tok("sel", ".seal"), tok("txt", " { "), tok("prop", "animation"), tok("txt", ": "), tok("val", "stamp 240ms ease-out"), tok("txt", "; }")],
+        target: "seal", apply: () => { const s = piece("seal"); s.classList.remove("stamp"); void s.offsetWidth; s.classList.add("stamp"); } },
+      { line: [tok("sel", ".letter:hover"), tok("txt", " { "), tok("prop", "transform"), tok("txt", ": "), tok("val", "rotateY(-6deg)"), tok("txt", "; }")],
+        target: "frame", apply: () => card.classList.add("alive") },
+      { status: "Agent · testing on iPhone", checks: ["builds", "0 errors", "60 fps", "VoiceOver labels"] },
+      { status: "✓ Shipped", log: '<span class="ok">Shipped quietly.</span>', ship: true },
+    ];
+
+    let run = 0, visible = false, started = false, loopTimer = 0;
+    const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => (id === run ? ok() : no()), ms));
+    const highlighted = (line) => line.map(([cls, text]) => `<span class="tk-${cls}">${esc(text)}</span>`).join("");
+
+    const moveTo = (name) => {
+      const el = piece(name);
+      if (!el) return;
+      const pr = preview.getBoundingClientRect(), er = el.getBoundingClientRect();
+      cursor.style.setProperty("--cx", `${er.left - pr.left + er.width * 0.55}px`);
+      cursor.style.setProperty("--cy", `${er.top - pr.top + er.height * 0.5}px`);
+    };
+    const click = () => { cursor.classList.remove("click"); void cursor.offsetWidth; cursor.classList.add("click"); };
+
+    const reset = () => {
+      code.innerHTML = "";
+      card.classList.remove("styled", "alive");
+      $$(".p", card).forEach((p) => p.classList.remove("in", "stamp"));
+      demo.classList.remove("shipped");
+      status.textContent = "Agent · planning";
+      log.innerHTML = "";
+    };
+
+    const play = async () => {
+      const id = ++run;
+      clearTimeout(loopTimer);
+      reset();
+      try {
+        for (const step of steps) {
+          if (step.status) status.textContent = step.status;
+          if (step.log) log.innerHTML = step.log;
+          if (step.line) {
+            const target = step.piece || step.target;
+            if (target) moveTo(target);
+            const el = document.createElement("span");
+            el.className = "bd-line typing";
+            code.appendChild(el);
+            const plain = step.line.map(([, t]) => t).join("");
+            const per = Math.min(26, 700 / plain.length);
+            for (let c = 1; c <= plain.length; c++) {
+              el.textContent = plain.slice(0, c);
+              await sleep(per, id);
+            }
+            el.innerHTML = highlighted(step.line);
+            el.classList.remove("typing");
+            if (target) click();
+            if (step.piece) piece(step.piece).classList.add("in");
+            if (step.apply) step.apply();
+            await sleep(step.apply ? 700 : 320, id);
+          }
+          if (step.checks) {
+            log.innerHTML = "";
+            for (const check of step.checks) {
+              await sleep(420, id);
+              log.innerHTML += `<span class="ok">✓</span> ${check} &nbsp; `;
+            }
+            await sleep(500, id);
+          }
+          if (step.ship) {
+            demo.classList.add("shipped");
+            // Rest in the corner, out of the way.
+            cursor.style.setProperty("--cx", `${preview.clientWidth - 46}px`);
+            cursor.style.setProperty("--cy", `${preview.clientHeight - 42}px`);
+          }
+          if (step.pause) await sleep(step.pause, id);
+        }
+        // Play again after a breather, but only while it's on screen.
+        loopTimer = setTimeout(() => { if (visible && id === run) play(); else started = false; }, 6000);
+      } catch { /* a newer run took over */ }
+    };
+
+    if (reduce) {
+      steps.filter((s) => s.line).forEach((s) => {
+        const el = document.createElement("span");
+        el.className = "bd-line";
+        el.innerHTML = highlighted(s.line);
+        code.append(el);
+      });
+      $$(".p", card).forEach((p) => p.classList.add("in"));
+      card.classList.add("styled");
+      status.textContent = "✓ Shipped";
+      log.innerHTML = '<span class="ok">Shipped quietly.</span>';
+      demo.classList.add("shipped");
+      replay.hidden = true;
+      return;
+    }
+    replay.addEventListener("click", play);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) { started = true; play(); }
+    }, { threshold: 0.35 }).observe(demo);
   })();
 
   /* ---------- 3D tilt on cards ---------- */
