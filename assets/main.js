@@ -369,6 +369,36 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
     if (note) note.hidden = false;
   }
 
+  // "N people are already waiting": the Worker's running total (no names or emails, just a number),
+  // plus anyone who joined before the counter existed. Hidden until it reaches the minimum.
+  const social = $("#wl-social", root);
+  const totalEl = $("#wl-total", root);
+  const totalLabel = $("#wl-total-label", root);
+  const minimum = Math.max(0, Number(window.SS_SITE?.waitlist_count_min ?? 10));
+  let shownTotal = 0;
+  const showTotal = (n) => {
+    if (!social || !Number.isFinite(n) || n < Math.max(minimum, 1)) return;
+    social.hidden = false;
+    totalLabel.textContent = n === 1 ? "person is already waiting" : "people are already waiting";
+    const from = shownTotal, start = performance.now(), ms = reduceMotion ? 0 : 1200;
+    shownTotal = n;
+    const tick = (now) => {
+      const t = ms ? Math.min(1, (now - start) / ms) : 1;
+      totalEl.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - t, 3))).toLocaleString();
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const totalBase = SITE_CONFIG.referralEndpoint.replace(/\/+$/, "");
+  if (totalBase && social) {
+    fetch(`${totalBase}/total`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && showTotal((Number(d.total) || 0) + waitlistOffset()))
+      .catch(() => {});
+  }
+  // After joining, the count includes them.
+  root.addEventListener("ss:waitlist-joined", (e) => showTotal(e.detail.total));
+
   const go = (i) => {
     steps[idx].classList.remove("active");
     idx = i;
@@ -428,6 +458,9 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
     }
   });
 })();
+
+/** Sign-ups from before the live counter existed (set in the site editor). */
+const waitlistOffset = () => Math.max(0, Math.floor(Number(window.SS_SITE?.waitlist_count_offset) || 0));
 
 /* ---------- Waitlist referrals: link, friend counter, share card ---------- */
 const REFERRAL_GOAL = 3;
@@ -505,7 +538,18 @@ function showReferral(root, code, ref) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ code, ref: ref || undefined }),
-  }).catch(() => {}).finally(refresh);
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      // Only new sign-ups get a number (re-joining with the same email keeps quiet).
+      if (!d?.new || !Number(d.position)) return;
+      const place = Number(d.position) + waitlistOffset();
+      const pos = $("#wl-position", root);
+      if (pos) { pos.textContent = `You're #${place.toLocaleString()} in line 💌`; pos.hidden = false; }
+      root.dispatchEvent(new CustomEvent("ss:waitlist-joined", { detail: { total: place } }));
+    })
+    .catch(() => {})
+    .finally(refresh);
   // Re-check when they come back from sharing.
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 }

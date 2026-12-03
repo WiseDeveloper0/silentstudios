@@ -24,6 +24,14 @@ content:
         label: Waitlist referral counter (optional)
         type: string
         description: The EpistleChat Worker's waitlist address, e.g. https://epistle-files.epistle-app.workers.dev/v1/waitlist. Leave empty and referral links still work, but the "friends joined" counter is hidden.
+      - name: waitlist_count_offset
+        label: "Waitlist count: people who joined before counting started"
+        type: number
+        description: The live "people are already waiting" count only knows sign-ups since the counter was added. If your Formspree inbox has more, put the difference here. Use real numbers only.
+      - name: waitlist_count_min
+        label: "Waitlist count: hide until it reaches"
+        type: number
+        description: The count stays hidden until at least this many people have joined (default 10).
       - name: contact_endpoint
         label: Contact form link (optional)
         type: string
