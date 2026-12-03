@@ -2085,3 +2085,75 @@ section { position: relative; }
   font-weight: 600; font-size: 14px;
 }
 @media (prefers-reduced-motion: reduce) { .wl-live { animation: none; } }
+
+/* ---------- Try it: long-press peek + Archive, matched to ChatArchive.swift (1em = 10pt) ---------- */
+.am-interactive .am-list li { cursor: pointer; border-radius: 1.2em; margin: 0 -0.8em; padding-inline: 0.8em; transition: transform 0.25s var(--ease-out), background 0.25s; -webkit-touch-callout: none; user-select: none; touch-action: pan-y; }
+.am-interactive .am-list li:hover { background: rgba(29,20,24,0.04); }
+.am-interactive .am-list li:focus-visible { outline: 0.25em solid var(--purple); outline-offset: -0.25em; }
+.am-interactive .am-list li.pressing { transform: scale(0.96); background: rgba(29,20,24,0.06); transition-duration: 0.45s; }
+.am-list li.pinned time::before { content: "📌"; font-size: 0.9em; }
+.am-interactive .am-list li.leaving { animation: rowOut 0.45s var(--ease-out) forwards !important; }
+@keyframes rowOut { 0% { opacity: 1; max-height: 8em; } 60% { opacity: 0; transform: translateX(2em) scale(0.96); max-height: 8em; } 100% { opacity: 0; max-height: 0; padding-block: 0; transform: translateX(2em) scale(0.96); } }
+.am-interactive .am-list li.arriving { animation: rowIn 0.5s var(--ease-out) both !important; }
+
+/* Archived folder row (ArchivedFolderRow) */
+.am-folder { display: grid; grid-template-columns: auto 1fr auto; gap: 1.2em; align-items: center; width: calc(100% - 3.2em); margin: 0.4em 1.6em 0; padding: 0.8em; border: 0; border-radius: 1.2em; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; animation: rowIn 0.5s var(--ease-out) both; }
+.am-folder:hover { background: rgba(29,20,24,0.04); }
+.am-folder-ic { width: 5.2em; height: 5.2em; border-radius: 50%; display: grid; place-items: center; color: #3D3A8F; background: rgba(61,58,143,0.12); }
+.am-folder-ic svg { width: 2.2em; height: 2.2em; }
+.am-folder-txt b { display: block; font-size: 1.7em; font-weight: 800; }
+.am-folder-txt small { font-size: 1.4em; color: var(--muted); }
+.am-folder-chev { font-size: 2.2em; color: rgba(29,20,24,0.3); }
+
+/* Archived chats panel (ArchivedChatsView) */
+.am-archived { position: absolute; inset: 0; z-index: 4; padding-top: 5.4em; background: linear-gradient(180deg, #fbf7f2, #f7f1ea); display: flex; flex-direction: column; animation: panelIn 0.35s var(--ease-out); }
+@keyframes panelIn { from { transform: translateX(100%); } to { transform: none; } }
+.am-archived-top { display: grid; grid-template-columns: 4.4em 1fr 4.4em; align-items: center; padding: 0.4em 1.2em; }
+.am-archived-top h4 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; }
+.am-back { width: 4.4em; height: 4.4em; border: 0; border-radius: 50%; background: rgba(255,255,255,0.8); box-shadow: 0 0.2em 0.8em rgba(0,0,0,0.08); font-size: 1em; color: var(--ink); cursor: pointer; }
+.am-back { font-size: 2.4em; width: 1.8em; height: 1.8em; line-height: 1; }
+.am-archived-note { margin: 0.6em 2.4em 0.8em; font-size: 1.25em; color: var(--muted); text-align: center; }
+.am-archived-list li { opacity: 1 !important; transform: none !important; animation: none; }
+
+/* Peek: blurred screen, preview card and the context menu */
+.am-peek { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; padding: 3em 1.6em; background: rgba(40,30,40,0.22); backdrop-filter: blur(1.6em) saturate(1.2); -webkit-backdrop-filter: blur(1.6em) saturate(1.2); animation: peekFade 0.25s ease-out; }
+.am-peek.closing { animation: peekFade 0.2s ease-in reverse forwards; }
+@keyframes peekFade { from { opacity: 0; } to { opacity: 1; } }
+.am-peek-card { width: 34em; max-width: 100%; height: 40em; border-radius: 2em; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #fbf7f2, #f7f1ea); box-shadow: 0 2em 5em rgba(0,0,0,0.35); animation: peekPop 0.4s var(--ease-spring); }
+@keyframes peekPop { from { transform: scale(0.86); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.am-peek-head { display: flex; align-items: center; gap: 1em; padding: 1em 1.4em; background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(29,20,24,0.08); }
+.am-peek-head .av { width: 3.4em !important; height: 3.4em !important; font-size: 0.85em !important; flex: none; }
+.am-peek-head b { font-size: 1.7em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-peek-msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.6em; padding: 1.2em; overflow: hidden; }
+.pk { max-width: 25em; display: grid; gap: 0.2em; }
+.pk.me { align-self: flex-end; justify-items: end; }
+.pk.them { align-self: flex-start; }
+.pk small { font-size: 1.1em; font-weight: 600; color: var(--muted); padding: 0 0.6em; }
+.pk span { font-size: 1.5em; line-height: 1.3; padding: 0.55em 0.8em; border-radius: 1.1em; }
+.pk.them span { background: #efecf2; color: var(--ink); }
+.pk.me span { background: #3D3A8F; color: #fff; }
+.am-menu { width: 25em; border-radius: 1.4em; overflow: hidden; background: rgba(250,248,252,0.92); box-shadow: 0 1.4em 3.6em rgba(0,0,0,0.28); animation: peekPop 0.4s var(--ease-spring) 0.04s both; }
+.am-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1.1em 1.5em; border: 0; background: none; font: inherit; font-size: 1.6em; color: var(--ink); cursor: pointer; text-align: left; }
+.am-menu button + button { border-top: 1px solid rgba(29,20,24,0.08); }
+.am-menu button.sep { border-top: 0.5em solid rgba(29,20,24,0.06); }
+.am-menu button:hover, .am-menu button.hint { background: rgba(29,20,24,0.06); }
+.am-menu button.danger { color: #FF3B30; }
+.am-menu svg { width: 1.1em; height: 1.1em; }
+
+/* Ghost finger for the self-playing demo */
+.am-finger { position: absolute; left: 0; top: 0; z-index: 8; width: 4.4em; height: 4.4em; margin: -2.2em 0 0 -2.2em; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 0 35%, rgba(255,255,255,0.35) 36% 60%, transparent 62%); box-shadow: 0 0 0 0.15em rgba(61,58,143,0.35);
+  transform: translate(var(--fx, 50%), var(--fy, 120%)); transition: transform 0.7s var(--ease-out), opacity 0.3s; }
+.am-finger.on { opacity: 1; }
+.am-finger.holding { animation: fingerHold 0.9s ease-in-out; }
+@keyframes fingerHold { 40% { box-shadow: 0 0 0 0.6em rgba(61,58,143,0.18); scale: 0.88; } }
+
+/* "Press and hold a chat" + reset, pinned above the phone */
+.phone-try { overflow: visible; }
+.peek-try { position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translateX(-50%); display: flex; gap: 8px; align-items: center; white-space: nowrap; z-index: 2; }
+.peek-hint { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--text); background: rgba(168,236,240,0.12); border: 1px solid rgba(168,236,240,0.35); animation: hintBob 2.4s ease-in-out infinite; }
+@keyframes hintBob { 50% { transform: translateY(-3px); } }
+.peek-reset { padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; color: var(--text-muted); background: none; border: 1px solid var(--border-strong); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .peek-hint, .am-peek, .am-peek-card, .am-menu, .am-archived { animation: none; } .am-finger { display: none; } }
+/* These pieces set their own display, so make the hidden attribute win. */
+.am-interactive [hidden], .peek-try [hidden] { display: none !important; }

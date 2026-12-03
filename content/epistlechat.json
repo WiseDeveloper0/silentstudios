@@ -88,6 +88,11 @@
       "text": "Confetti, Fire, Ice, Disco, Invisible Ink, or wrapped as a Present."
     },
     {
+      "icon": "archive",
+      "title": "Archive & peek",
+      "text": "Press and hold any chat to peek at its latest messages without opening it, then pin, archive or delete it. Archived chats wait in their own folder and come back when there's a new message."
+    },
+    {
       "icon": "pen",
       "title": "Draw together",
       "text": "Doodle with each other right on the chat background."

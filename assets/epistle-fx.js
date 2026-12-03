@@ -549,6 +549,204 @@
     select("disco");
   })();
 
+  /* ---------- Try it: long-press a chat to peek, then pin / archive / delete (ChatArchive.swift) ---------- */
+  (() => {
+    const mock = $(".am-interactive");
+    if (!mock) return;
+    const list = $(".am-list", mock);
+    const folder = $(".am-folder", mock);
+    const folderCount = $(".am-folder-count", mock);
+    const panel = $(".am-archived", mock);
+    const panelList = $(".am-archived-list", panel);
+    const peek = $(".am-peek", mock);
+    const card = $(".am-peek-card", peek);
+    const menu = $(".am-menu", peek);
+    const finger = $(".am-finger", mock);
+    const hint = $(".peek-hint");
+    const reset = $(".peek-reset");
+    const original = list.innerHTML;
+
+    // What the peek shows for each chat (the same kind of short lines the app shows).
+    const PEEKS = {
+      bookclub: { group: true, msgs: [["Leah", "Did everyone finish chapter 11?"], ["Sam", "Almost 😅"], [null, "Yes!! That ending though"], ["Leah", "Chapter 12 tonight?"]] },
+      amara: { msgs: [["Amara", "Did my letter arrive?? 💌"], [null, "The bottle one?! I loved it 😭"], ["Amara", "🎤 Voice message (0:12)"], ["Amara", "Friday 8 it is! 🍿"]] },
+      trip: { group: true, msgs: [["Noah", "Campsite's booked 🏕️"], [null, "I'm bringing the marshmallows"], ["Priya", "🗳️ Saturday or Sunday?"]] },
+      jonah: { msgs: [[null, "Thanks for the letter 💌"], ["Jonah", "Anytime. See you Saturday!"]] },
+      mum: { msgs: [[null, "Landed safe ✈️"], ["Mum", "🎤 Voice message (0:12)"]] },
+    };
+    const ICON = {
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3Z"/><path d="M12 16v5"/></svg>',
+      archive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-10M10 12.5h4"/></svg>',
+      unarchive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5M12 15V4M8 8l4-4 4 4"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    };
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+    let openRow = null, demoRunning = false, touched = false;
+    const changed = () => { if (reset) reset.hidden = false; };
+
+    /* ----- Peek ----- */
+    const open = (row) => {
+      const key = row.dataset.chat, data = PEEKS[key];
+      if (!data) return;
+      openRow = row;
+      const av = $(".av", row).cloneNode(true);
+      av.classList.remove("halo");
+      const name = $("b", row).textContent;
+      card.innerHTML = `<div class="am-peek-head">${av.outerHTML}<b>${esc(name)}</b></div><div class="am-peek-msgs">${data.msgs.map(([who, text]) =>
+        who ? `<div class="pk them">${data.group ? `<small>${esc(who)}</small>` : ""}<span>${esc(text)}</span></div>`
+            : `<div class="pk me"><span>${esc(text)}</span></div>`).join("")}</div>`;
+      const inFolder = row.closest(".am-archived-list");
+      const pinned = row.classList.contains("pinned");
+      menu.innerHTML =
+        `<button type="button" role="menuitem" data-act="pin"><span>${pinned ? "Unpin" : "Pin"}</span>${ICON.pin}</button>` +
+        `<button type="button" role="menuitem" data-act="${inFolder ? "unarchive" : "archive"}"><span>${inFolder ? "Unarchive" : "Archive"}</span>${inFolder ? ICON.unarchive : ICON.archive}</button>` +
+        `<button type="button" role="menuitem" class="sep danger" data-act="delete"><span>Delete Chat</span>${ICON.trash}</button>`;
+      peek.hidden = false;
+      peek.classList.remove("closing");
+      if (!demoRunning) $("button", menu).focus({ preventScroll: true });
+    };
+    const close = () => new Promise((done) => {
+      if (peek.hidden) return done();
+      peek.classList.add("closing");
+      // Act only once the menu has shrunk back, like the app does.
+      setTimeout(() => { peek.hidden = true; peek.classList.remove("closing"); const r = openRow; openRow = null; r?.focus?.({ preventScroll: true }); done(); }, reduce ? 0 : 200);
+    });
+
+    /* ----- Actions ----- */
+    const fold = (row) => new Promise((done) => {
+      if (reduce) { row.remove(); return done(); }
+      row.classList.add("leaving");
+      row.addEventListener("animationend", () => { row.remove(); done(); }, { once: true });
+    });
+    const updateFolder = () => {
+      const n = panelList.children.length;
+      folder.hidden = n === 0;
+      folderCount.textContent = n === 1 ? "1 chat" : `${n} chats`;
+      if (n === 0 && !panel.hidden) panel.hidden = true;
+    };
+    const insertInOrder = (row, into) => {
+      const order = +row.dataset.order;
+      const after = [...into.children].find((r) => !r.classList.contains("pinned") && +r.dataset.order > order);
+      into.insertBefore(row, after || null);
+    };
+    const act = async (what) => {
+      const row = openRow;
+      await close();
+      if (!row) return;
+      changed();
+      if (what === "pin") {
+        row.classList.toggle("pinned");
+        if (row.classList.contains("pinned") && row.parentElement === list) list.prepend(row);
+        else if (row.parentElement === list) { row.remove(); insertInOrder(row, list); }
+        row.classList.remove("arriving"); void row.offsetWidth; row.classList.add("arriving");
+      } else if (what === "archive") {
+        await fold(row);
+        const copy = row.cloneNode(true);
+        copy.classList.remove("leaving", "pressing", "pinned");
+        insertInOrder(copy, panelList);
+        updateFolder();
+      } else if (what === "unarchive") {
+        await fold(row);
+        const copy = row.cloneNode(true);
+        copy.classList.remove("leaving", "pressing");
+        insertInOrder(copy, list);
+        copy.classList.add("arriving");
+        updateFolder();
+      } else if (what === "delete") {
+        await fold(row);
+        updateFolder();
+      }
+    };
+    menu.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { stopDemo(); act(b.dataset.act); } });
+    peek.addEventListener("click", (e) => { if (e.target === peek) close(); });
+    mock.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !peek.hidden) { e.preventDefault(); close(); }
+    });
+
+    /* ----- Press and hold (also right-click and Enter) ----- */
+    let timer = 0, startX = 0, startY = 0, pressed = null;
+    const cancelPress = () => { clearTimeout(timer); pressed?.classList.remove("pressing"); pressed = null; };
+    mock.addEventListener("pointerdown", (e) => {
+      const row = e.target.closest(".am-list li");
+      if (!row || e.button > 0) return;
+      stopDemo();
+      pressed = row; startX = e.clientX; startY = e.clientY;
+      row.classList.add("pressing");
+      timer = setTimeout(() => { const r = pressed; cancelPress(); if (navigator.vibrate) navigator.vibrate(12); open(r); }, 450);
+    });
+    mock.addEventListener("pointermove", (e) => { if (pressed && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) cancelPress(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((t) => mock.addEventListener(t, () => {
+      if (pressed && hint) { hint.textContent = "✋ Keep holding to peek"; setTimeout(() => (hint.textContent = "✋ Press and hold a chat"), 1600); }
+      cancelPress();
+    }));
+    mock.addEventListener("contextmenu", (e) => { const row = e.target.closest(".am-list li"); if (row) { e.preventDefault(); stopDemo(); cancelPress(); open(row); } });
+    mock.addEventListener("keydown", (e) => {
+      const row = e.target.closest?.(".am-list li");
+      if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); stopDemo(); open(row); }
+    });
+
+    /* ----- Archived folder ----- */
+    folder.addEventListener("click", () => { panel.hidden = false; $(".am-back", panel).focus({ preventScroll: true }); });
+    $(".am-back", panel).addEventListener("click", () => { panel.hidden = true; folder.focus({ preventScroll: true }); });
+
+    reset?.addEventListener("click", () => {
+      stopDemo();
+      peek.hidden = true; panel.hidden = true;
+      list.innerHTML = original;
+      $$("li", list).forEach((li) => { li.style.opacity = "1"; li.style.transform = "none"; li.style.animation = "none"; });
+      panelList.innerHTML = "";
+      updateFolder();
+      reset.hidden = true;
+    });
+
+    /* ----- Shows itself once: a ghost finger presses Book Club, peeks, points at Archive ----- */
+    const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const place = (el, dx = 0.35) => {
+      const m = mock.getBoundingClientRect(), r = el.getBoundingClientRect(), scale = m.width / mock.offsetWidth || 1;
+      finger.style.setProperty("--fx", `${(r.left - m.left + r.width * dx) / scale}px`);
+      finger.style.setProperty("--fy", `${(r.top - m.top + r.height / 2) / scale}px`);
+    };
+    let demoId = 0;
+    function stopDemo() {
+      touched = true;
+      if (!demoRunning) return;
+      demoRunning = false; demoId++;
+      finger.classList.remove("on", "holding");
+      $$(".pressing", mock).forEach((r) => r.classList.remove("pressing"));
+      $$(".hint", menu).forEach((b) => b.classList.remove("hint"));
+    }
+    const demo = async () => {
+      const id = ++demoId, alive = () => demoRunning && id === demoId;
+      demoRunning = true;
+      const row = $('li[data-chat="bookclub"]', list);
+      if (!row) return stopDemo();
+      await wait(900); if (!alive()) return;
+      place(row); finger.classList.add("on");
+      await wait(800); if (!alive()) return;
+      finger.classList.add("holding"); row.classList.add("pressing");
+      await wait(650); if (!alive()) return;
+      row.classList.remove("pressing"); finger.classList.remove("holding");
+      open(row);
+      await wait(1400); if (!alive()) return;
+      const archiveBtn = $('[data-act="archive"]', menu);
+      if (archiveBtn) { place(archiveBtn, 0.3); archiveBtn.classList.add("hint"); }
+      await wait(1800); if (!alive()) return;
+      finger.classList.remove("on");
+      archiveBtn?.classList.remove("hint");
+      await close();
+      demoRunning = false;
+    };
+    if (!reduce) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting || touched) return;
+        io.disconnect();
+        setTimeout(() => { if (!touched) demo(); }, 1200);
+      }, { threshold: 0.6 });
+      io.observe(mock);
+    }
+  })();
+
   /* ---------- Phones move with the scroll ---------- */
   (() => {
     const phones = $$(".phone");

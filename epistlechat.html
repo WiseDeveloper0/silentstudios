@@ -171,9 +171,10 @@
 
         <div class="phone-pair">
           <!-- Chat list (recreated app screen) -->
-          <div class="phone reveal" style="--ry:-6deg">
+          <div class="phone reveal phone-try" style="--ry:-6deg">
+            <div class="peek-try"><span class="peek-hint" aria-hidden="true">✋ Press and hold a chat</span><button class="peek-reset" type="button" hidden>Reset demo</button></div>
             <div class="phone-screen">
-              <div class="app-mock" role="img" aria-label="EpistleChat chat list showing Messages and Communities tabs and recent conversations">
+              <div class="app-mock am-interactive" role="group" aria-label="Try it: an EpistleChat chat list. Press and hold a chat, or press Enter on it, to peek at its messages and pin, archive or delete it.">
                 <div class="am-status"><b>9:41</b><span class="am-icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
                 <div class="am-head">
                   <span class="am-me"></span>
@@ -185,12 +186,27 @@
                 <div class="am-seg"><span class="on">Messages</span><span>Communities</span></div>
                 <div class="am-label"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v11H8l-4 4Z"/></svg>ALL CHATS</div>
                 <ul class="am-list">
-                  <li style="--i:0"><span class="av" style="--a:#f7a072;--b:#e85d75">BC</span><div><b>Book Club 📚</b><p>Leah: Chapter 12 tonight?</p></div><time>9:38 PM<em>2</em></time></li>
-                  <li style="--i:1"><span class="av halo" style="--a:#a78bfa;--b:#7c3aed">A</span><div><b class="fancy">Amara</b><p class="np">♪ Coming up roses · Harry Styles</p></div><time>9:20 PM</time></li>
-                  <li style="--i:2"><span class="av" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><b>Weekend Trip 🏕️</b><p>🗳️ Vote: Saturday or Sunday?</p></div><time>8:02 PM<em>5</em></time></li>
-                  <li style="--i:3"><span class="av" style="--a:#fbbf24;--b:#f97316">J</span><div><b>Jonah</b><p>See you Saturday!</p></div><time>Yesterday</time></li>
-                  <li style="--i:4"><span class="av" style="--a:#f5c6d1;--b:#d2455a">M</span><div><b>Mum ❤️</b><p>🎤 Voice message (0:12)</p></div><time>Yesterday</time></li>
+                  <li style="--i:0" data-chat="bookclub" data-order="0" tabindex="0" role="button" aria-label="Book Club. Press and hold to peek."><span class="av" style="--a:#f7a072;--b:#e85d75">BC</span><div><b>Book Club 📚</b><p>Leah: Chapter 12 tonight?</p></div><time>9:38 PM<em>2</em></time></li>
+                  <li style="--i:1" data-chat="amara" data-order="1" tabindex="0" role="button" aria-label="Amara. Press and hold to peek."><span class="av halo" style="--a:#a78bfa;--b:#7c3aed">A</span><div><b class="fancy">Amara</b><p class="np">♪ Coming up roses · Harry Styles</p></div><time>9:20 PM</time></li>
+                  <li style="--i:2" data-chat="trip" data-order="2" tabindex="0" role="button" aria-label="Weekend Trip. Press and hold to peek."><span class="av" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><b>Weekend Trip 🏕️</b><p>🗳️ Vote: Saturday or Sunday?</p></div><time>8:02 PM<em>5</em></time></li>
+                  <li style="--i:3" data-chat="jonah" data-order="3" tabindex="0" role="button" aria-label="Jonah. Press and hold to peek."><span class="av" style="--a:#fbbf24;--b:#f97316">J</span><div><b>Jonah</b><p>See you Saturday!</p></div><time>Yesterday</time></li>
+                  <li style="--i:4" data-chat="mum" data-order="4" tabindex="0" role="button" aria-label="Mum. Press and hold to peek."><span class="av" style="--a:#f5c6d1;--b:#d2455a">M</span><div><b>Mum ❤️</b><p>🎤 Voice message (0:12)</p></div><time>Yesterday</time></li>
                 </ul>
+                <button class="am-folder" type="button" hidden aria-label="Open archived chats">
+                  <span class="am-folder-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3Z"/><path d="M4 9.5h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm5.5 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Z"/></svg></span>
+                  <span class="am-folder-txt"><b>Archived</b><small class="am-folder-count">1 chat</small></span>
+                  <span class="am-folder-chev" aria-hidden="true">›</span>
+                </button>
+                <div class="am-archived" hidden>
+                  <div class="am-archived-top"><button class="am-back" type="button" aria-label="Back to chats">‹</button><h4>Archived</h4><span></span></div>
+                  <p class="am-archived-note">Archived chats come back to Messages when there&#8217;s a new message.</p>
+                  <ul class="am-list am-archived-list"></ul>
+                </div>
+                <div class="am-peek" hidden>
+                  <div class="am-peek-card" aria-live="polite"></div>
+                  <div class="am-menu" role="menu"></div>
+                </div>
+                <span class="am-finger" aria-hidden="true"></span>
                 <nav class="am-tabs">
                   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8v11h18V8l-9-5Z"/><path d="m3 8 9 6 9-6"/></svg>Letters</span>
                   <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V13a2 2 0 0 1-2-2Z"/><path d="M19 8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3.5-3H11a2 2 0 0 1-2-2v-.5h5.5A4.5 4.5 0 0 0 19 10Z"/></svg>Chat</span>
