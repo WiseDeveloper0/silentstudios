@@ -312,6 +312,31 @@
       </div>
     </section>
 
+    <!-- ========== OFFLINE & NEARBY (Bluetooth mesh) ========== -->
+    <section class="section mesh-sec" id="nearby">
+      <div class="container mesh-wrap">
+        <div class="mesh-copy">
+          <span class="eyebrow reveal" data-c="epistlechat.mesh_eyebrow">Offline &amp; Nearby</span>
+          <h2 class="section-title reveal" style="--delay:.08s"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span><br /><span class="serif mesh-green" data-c="epistlechat.mesh_title_2">Just people nearby.</span></h2>
+          <p class="lede reveal" style="--delay:.16s" data-c="epistlechat.mesh_text">Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
+          <ul class="mesh-points reveal" style="--delay:.22s">
+            <li data-c="epistlechat.mesh_point_1">No account, data or Wi-Fi needed</li>
+            <li data-c="epistlechat.mesh_point_2">Every message signed; private ones end-to-end encrypted</li>
+            <li data-c="epistlechat.mesh_point_3">Kept in memory only. Burn wipes it all and gives you a new identity</li>
+          </ul>
+        </div>
+        <div class="mesh-term reveal" style="--delay:.12s" role="group" aria-label="Try the Bluetooth mesh: type a message to send it to everyone nearby, or pick someone to message privately. It's a simulation.">
+          <div class="mesh-bar"><b>EPISTLE//MESH</b><span class="mesh-nosig" aria-hidden="true"><i class="bars"></i><i class="wifi"></i> NO SIGNAL</span><button class="mesh-burn" type="button" aria-label="Burn: wipe every message and start as someone new">🔥 Burn</button></div>
+          <p class="mesh-status" aria-live="polite"><span class="mesh-stat">12 nearby · 0 links · 0 relayed</span><span class="mesh-you">you: <b>quiet-otter</b></span></p>
+          <div class="mesh-field"><canvas class="mesh-canvas" aria-hidden="true"></canvas></div>
+          <div class="mesh-tabs" aria-hidden="true"><span class="on mesh-tab-room">#nearby</span><span class="mesh-tab-dm" hidden></span><em class="mesh-tip">Tap someone to message them privately</em></div>
+          <pre class="mesh-log" aria-live="polite"></pre>
+          <form class="mesh-input" autocomplete="off"><span aria-hidden="true">&gt;</span><input type="text" maxlength="60" placeholder="say hi to everyone nearby…" aria-label="Message" /><button type="submit">send</button></form>
+          <p class="mesh-note">A simulation of how Nearby works. In the app it runs over Bluetooth between real phones.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== EVERYTHING ELSE ========== -->
     <section class="section" style="padding-top:0">
       <div class="container">

@@ -747,6 +747,279 @@
     }
   })();
 
+  /* ---------- Offline & Nearby: a Bluetooth mesh simulator (MeshService.swift) ----------
+     Phones in range link up; a message to #nearby floods out hop by hop (up to 7), and a
+     private one is routed along the shortest chain of relays, who pass it on but can't read it. */
+  (() => {
+    const term = $(".mesh-term");
+    if (!term) return;
+    const canvas = $(".mesh-canvas", term);
+    const ctx = canvas.getContext("2d");
+    const logEl = $(".mesh-log", term);
+    const stat = $(".mesh-stat", term);
+    const youEl = $(".mesh-you b", term);
+    const form = $(".mesh-input", term);
+    const input = $("input", form);
+    const tabRoom = $(".mesh-tab-room", term);
+    const tabDm = $(".mesh-tab-dm", term);
+    const tip = $(".mesh-tip", term);
+    const burn = $(".mesh-burn", term);
+    const C = { g: "#9EFFB8", a: "#33FF73", dim: "rgba(158,255,184,0.55)", line: "rgba(51,255,115,0.22)", lock: "#ffd36b" };
+    const TTL = 7, RANGE = 0.27, HOP_MS = reduce ? 0 : 520;
+
+    // Same callsigns as the app: "amber-heron-27".
+    const MOODS = ["amber", "quiet", "neon", "hollow", "velvet", "static", "lunar", "cobalt", "ember", "pale", "wild", "silver", "ghost", "cinder", "frost", "copper"];
+    const CREATURES = ["heron", "otter", "moth", "lynx", "raven", "koi", "fox", "wren", "gecko", "owl", "hare", "orca", "finch", "newt", "ibis", "capy"];
+    const callsign = () => `${pick(MOODS)}-${pick(CREATURES)}-${10 + ((Math.random() * 90) | 0)}`;
+
+    // A crowd spread across a field: you on the left, people out of your range on the right.
+    const LAYOUT = [[0.08, 0.52], [0.22, 0.28], [0.25, 0.7], [0.38, 0.47], [0.43, 0.15], [0.5, 0.78], [0.58, 0.4],
+                    [0.66, 0.66], [0.72, 0.2], [0.8, 0.48], [0.88, 0.8], [0.93, 0.3], [0.33, 0.9]];
+    let nodes = [], links = [], packets = [], pulses = [], relayed = 0, dmTarget = null, busy = false;
+    let raf = 0, visible = false, touched = false, hover = -1;
+
+    const build = () => {
+      nodes = LAYOUT.map(([x, y], i) => ({ x: x + (Math.random() - 0.5) * 0.04, y: y + (Math.random() - 0.5) * 0.05, name: i ? callsign() : callsign(), me: i === 0 }));
+      youEl.textContent = nodes[0].name;
+      relink();
+      dmTarget = null;
+      updateTabs();
+      updateStat();
+    };
+    // Who's in Bluetooth range of whom, measured in on-screen distance so it matches the range ring.
+    function relink() {
+      links = [];
+      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, k = h / w;
+      for (let i = 0; i < nodes.length; i++)
+        for (let j = i + 1; j < nodes.length; j++)
+          if (Math.hypot(nodes[i].x - nodes[j].x, (nodes[i].y - nodes[j].y) * k) < RANGE) links.push([i, j]);
+      if (stat) updateStat();
+    }
+    const neighbors = (i) => links.filter(([a, b]) => a === i || b === i).map(([a, b]) => (a === i ? b : a));
+    const bfs = (from) => {
+      const depth = { [from]: 0 }, parent = {}, order = [from];
+      for (let q = 0; q < order.length; q++) {
+        const n = order[q];
+        if (depth[n] >= TTL) continue;
+        for (const m of neighbors(n)) if (!(m in depth)) { depth[m] = depth[n] + 1; parent[m] = n; order.push(m); }
+      }
+      return { depth, parent, order };
+    };
+    const pathTo = (to) => { const { parent } = bfs(0); const p = [to]; while (p[0] !== 0 && parent[p[0]] !== undefined) p.unshift(parent[p[0]]); return p[0] === 0 ? p : null; };
+    const updateStat = () => { stat.textContent = `${nodes.length - 1} nearby · ${links.length} links · ${relayed} relayed`; };
+    const updateTabs = () => {
+      tabRoom.classList.toggle("on", !dmTarget);
+      tabDm.hidden = !dmTarget;
+      tabDm.classList.toggle("on", !!dmTarget);
+      if (dmTarget) tabDm.textContent = `🔒 ${nodes[dmTarget].name}`;
+      input.placeholder = dmTarget ? `message ${nodes[dmTarget].name} privately…` : "say hi to everyone nearby…";
+      tip.textContent = dmTarget ? "Tap #nearby to talk to everyone" : "Tap someone to message them privately";
+    };
+    const log = (html) => {
+      const line = document.createElement("span");
+      line.innerHTML = html + "\n";
+      logEl.appendChild(line);
+      while (logEl.children.length > 7) logEl.firstChild.remove();
+    };
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+    /* ----- Drawing ----- */
+    const size = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
+    };
+    const P = (n, w, h) => [n.x * w, n.y * h];
+    const draw = (now) => {
+      raf = 0;
+      const { w, h } = size();
+      ctx.clearRect(0, 0, w, h);
+      // faint grid
+      ctx.fillStyle = "rgba(158,255,184,0.07)";
+      for (let x = 12; x < w; x += 24) for (let y = 12; y < h; y += 24) ctx.fillRect(x, y, 1, 1);
+      // your Bluetooth range
+      const [yx, yy] = P(nodes[0], w, h);
+      ctx.strokeStyle = "rgba(51,255,115,0.16)"; ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.arc(yx, yy, RANGE * w, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      // links
+      ctx.lineWidth = 1;
+      for (const [a, b] of links) {
+        const [ax, ay] = P(nodes[a], w, h), [bx, by] = P(nodes[b], w, h);
+        ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      }
+      // packets in flight
+      let moving = false;
+      packets = packets.filter((p) => {
+        const t = HOP_MS ? (now - p.t0) / HOP_MS : 1;
+        if (t < 0) { moving = true; return true; }
+        if (t >= 1) { p.done?.(); pulses.push({ n: p.to, t0: now, color: p.color }); return false; }
+        moving = true;
+        const [ax, ay] = P(nodes[p.from], w, h), [bx, by] = P(nodes[p.to], w, h);
+        const x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
+        ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(x, y); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+        return true;
+      });
+      // arrival ripples
+      pulses = pulses.filter((r) => {
+        const t = (now - r.t0) / 700;
+        if (t >= 1) return false;
+        moving = true;
+        const [x, y] = P(nodes[r.n], w, h);
+        ctx.strokeStyle = r.color; ctx.globalAlpha = 1 - t; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, 8 + t * 22, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+        return true;
+      });
+      // phones (on narrow screens only you and whoever you're messaging get a name, so labels don't pile up)
+      const narrow = w < 420;
+      ctx.font = `${narrow ? 9 : 10}px ui-monospace, Menlo, monospace`; ctx.textAlign = "center";
+      nodes.forEach((n, i) => {
+        const [x, y] = P(n, w, h), sel = i === dmTarget, hov = i === hover;
+        ctx.fillStyle = "#010905"; ctx.strokeStyle = n.me || sel ? C.a : hov ? C.g : C.dim; ctx.lineWidth = n.me || sel ? 1.8 : 1.2;
+        ctx.beginPath(); ctx.roundRect(x - 6, y - 10, 12, 20, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = n.me || sel ? C.a : C.dim; ctx.fillRect(x - 3, y + 6, 6, 1.2);
+        if (sel) { ctx.strokeStyle = C.lock; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.fillStyle = n.me ? C.a : sel ? C.lock : hov ? C.g : C.dim;
+        if (narrow && !n.me && !sel && !hov) return;
+        const label = n.me ? `you · ${n.name}` : n.name, half = ctx.measureText(label).width / 2 + 4;
+        ctx.fillText(label, Math.min(Math.max(x, half), w - half), y + 24);
+      });
+      if (moving && visible) schedule();
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+    /* ----- Sending ----- */
+    const flood = async (text) => {
+      const { depth, parent, order } = bfs(0);
+      const now = performance.now();
+      let maxD = 0;
+      log(`<span class="acc">&lt;${esc(nodes[0].name)}&gt;</span> ${esc(text)}`);
+      log(`<span class="dim">signed (Ed25519) · broadcast to #nearby · ttl ${TTL}</span>`);
+      const relays = new Set();
+      order.slice(1).forEach((n) => {
+        const d = depth[n]; maxD = Math.max(maxD, d);
+        if (parent[n] !== 0) relays.add(parent[n]);
+        packets.push({ from: parent[n], to: n, t0: now + (d - 1) * HOP_MS, color: C.a });
+      });
+      schedule();
+      for (let d = 2; d <= maxD; d++) {
+        await wait(HOP_MS);
+        const by = order.filter((n) => depth[n] === d - 1 && neighbors(n).some((m) => depth[m] === d && parent[m] === n));
+        if (by.length) log(`<span class="dim">[hop ${d}/${TTL}] relayed by ${by.map((n) => esc(nodes[n].name)).join(", ")}</span>`);
+      }
+      await wait(HOP_MS);
+      relayed += relays.size;
+      updateStat();
+      log(`<span class="acc">✓ reached ${order.length - 1} people · ${maxD} hops · no signal used</span>`);
+      // Someone far away answers, and the reply hops back.
+      const far = order.filter((n) => depth[n] === maxD).pop();
+      if (far !== undefined) {
+        await wait(reduce ? 0 : 700);
+        const path = pathTo(far).slice().reverse();
+        const t0 = performance.now();
+        path.slice(0, -1).forEach((n, i) => packets.push({ from: n, to: path[i + 1], t0: t0 + i * HOP_MS, color: C.g }));
+        schedule();
+        await wait(HOP_MS * (path.length - 1));
+        log(`<span class="acc">&lt;${esc(nodes[far].name)}&gt;</span> here! by the food trucks 🎪 <span class="dim">(via ${path.length - 1} hops)</span>`);
+      }
+    };
+    const direct = async (text) => {
+      const to = dmTarget, path = pathTo(to);
+      if (!path) { log(`<span class="bad">! ${esc(nodes[to].name)} is out of reach right now</span>`); return; }
+      log(`<span class="lock">🔒 to ${esc(nodes[to].name)}</span> ${esc(text)}`);
+      log(`<span class="dim">encrypted for them only (X25519 + ChaChaPoly)</span>`);
+      const t0 = performance.now();
+      path.slice(0, -1).forEach((n, i) => packets.push({ from: n, to: path[i + 1], t0: t0 + i * HOP_MS, color: C.lock }));
+      schedule();
+      for (let i = 1; i < path.length - 1; i++) {
+        await wait(HOP_MS);
+        log(`<span class="dim">[hop ${i + 1}/${TTL}] ${esc(nodes[path[i]].name)} passed it on · can't read it</span>`);
+      }
+      await wait(HOP_MS);
+      relayed += Math.max(0, path.length - 2);
+      updateStat();
+      log(`<span class="lock">✓ delivered privately · ${path.length - 1} hops</span>`);
+    };
+    const send = async (raw) => {
+      let text = raw.trim();
+      if (!text || busy) return;
+      // Keyboard shortcut for private messages: "@name message".
+      const m = text.match(/^@(\S+)\s+(.+)/);
+      if (m) {
+        const i = nodes.findIndex((n, k) => k && n.name.startsWith(m[1].toLowerCase()));
+        if (i > 0) { dmTarget = i; updateTabs(); text = m[2]; }
+      }
+      busy = true;
+      input.value = "";
+      try { await (dmTarget ? direct(text) : flood(text)); } finally { busy = false; }
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); stopDemo(); send(input.value); });
+
+    /* ----- Picking someone, #nearby, Burn ----- */
+    const nodeAt = (e) => {
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, bd = 22;
+      nodes.forEach((n, i) => { const d = Math.hypot(n.x * r.width - x, n.y * r.height - y); if (d < bd) { bd = d; best = i; } });
+      return best;
+    };
+    canvas.addEventListener("click", (e) => {
+      stopDemo();
+      const i = nodeAt(e);
+      if (i > 0) { dmTarget = dmTarget === i ? null : i; updateTabs(); schedule(); input.focus({ preventScroll: true }); }
+    });
+    canvas.addEventListener("pointermove", (e) => { const i = nodeAt(e); if (i !== hover) { hover = i; canvas.style.cursor = i > 0 ? "pointer" : "default"; schedule(); } });
+    tabRoom.addEventListener("click", () => { stopDemo(); dmTarget = null; updateTabs(); schedule(); });
+    burn.addEventListener("click", async () => {
+      stopDemo();
+      if (busy) return;
+      term.classList.remove("burning"); void term.offsetWidth; term.classList.add("burning");
+      await wait(reduce ? 0 : 450);
+      packets = []; pulses = []; relayed = 0;
+      logEl.textContent = "";
+      build();
+      log(`<span class="bad">! burned. every message erased</span>`);
+      log(`<span class="dim">you are now <b>${esc(nodes[0].name)}</b></span>`);
+      schedule();
+    });
+
+    /* ----- Shows itself once: says hi to everyone, then whispers to someone far away ----- */
+    let demoOn = false;
+    function stopDemo() { touched = true; demoOn = false; }
+    const typeInto = async (text) => {
+      for (let i = 1; i <= text.length; i++) { if (!demoOn) return false; input.value = text.slice(0, i); await wait(reduce ? 0 : 45); }
+      return demoOn;
+    };
+    const demo = async () => {
+      demoOn = true;
+      await wait(600);
+      if (!(await typeInto("anyone near the stage?"))) return;
+      await wait(250); if (!demoOn) return;
+      await send(input.value);
+      await wait(1300); if (!demoOn) return;
+      dmTarget = nodes.length - 2; updateTabs(); schedule();
+      await wait(700); if (!demoOn) return;
+      if (!(await typeInto("save me a spot 👋"))) return;
+      await wait(250); if (!demoOn) return;
+      await send(input.value);
+      demoOn = false;
+    };
+
+    build();
+    log(`<span class="dim">&gt; no towers. no wifi. just people nearby.</span>`);
+    log(`<span class="dim">${nodes.length - 1} phones in the mesh · bluetooth only</span>`);
+    new ResizeObserver(() => { if (!busy) relink(); schedule(); }).observe(canvas);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) schedule();
+      if (visible && !touched && !demoOn) { touched = true; setTimeout(demo, 800); }
+    }, { threshold: 0.5 }).observe(term);
+    input.addEventListener("focus", stopDemo);
+  })();
+
   /* ---------- Phones move with the scroll ---------- */
   (() => {
     const phones = $$(".phone");

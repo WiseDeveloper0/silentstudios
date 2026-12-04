@@ -97,6 +97,13 @@ content:
         label: "Top: highlight pills"
         type: string
         list: true
+      - { name: mesh_eyebrow, label: "Offline & Nearby: small label", type: string }
+      - { name: mesh_title_1, label: "Offline & Nearby: heading line 1", type: string }
+      - { name: mesh_title_2, label: "Offline & Nearby: heading line 2 (italic, green)", type: string }
+      - { name: mesh_text, label: "Offline & Nearby: paragraph", type: text }
+      - { name: mesh_point_1, label: "Offline & Nearby: point 1", type: string }
+      - { name: mesh_point_2, label: "Offline & Nearby: point 2", type: string }
+      - { name: mesh_point_3, label: "Offline & Nearby: point 3", type: string }
       - { name: waitlist_title, label: "Waitlist: title", type: string }
       - { name: waitlist_text, label: "Waitlist: text", type: text }
       - { name: hero_screenshot, label: "Top: phone screenshot", type: image }

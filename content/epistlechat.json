@@ -177,5 +177,12 @@
     }
   ],
   "membership_title": "Free, with optional memberships.",
-  "membership_text": "EpistleChat is free. Memberships unlock extra cosmetics and bigger limits."
+  "membership_text": "EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.",
+  "mesh_eyebrow": "Offline & Nearby",
+  "mesh_title_1": "No towers. No Wi-Fi.",
+  "mesh_title_2": "Just people nearby.",
+  "mesh_text": "Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.",
+  "mesh_point_1": "No account, data or Wi-Fi needed",
+  "mesh_point_2": "Every message signed; private ones end-to-end encrypted",
+  "mesh_point_3": "Kept in memory only. Burn wipes it all and gives you a new identity"
 }

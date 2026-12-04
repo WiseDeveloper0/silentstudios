@@ -2157,3 +2157,62 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) { .peek-hint, .am-peek, .am-peek-card, .am-menu, .am-archived { animation: none; } .am-finger { display: none; } }
 /* These pieces set their own display, so make the hidden attribute win. */
 .am-interactive [hidden], .peek-try [hidden] { display: none !important; }
+
+/* ---------- Offline & Nearby: Bluetooth mesh simulator (palette from NearbyTheme.swift) ---------- */
+.mesh-sec { --mg: #9EFFB8; --ma: #33FF73; --mdim: rgba(158,255,184,0.55); --mline: rgba(51,255,115,0.28); --mbg: #010905; --mpanel: rgba(8,23,13,0.88); --mdanger: #FF5C54; }
+.mesh-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 900px) { .mesh-wrap { grid-template-columns: 1fr; } }
+.mesh-copy { display: grid; gap: 16px; align-content: start; }
+.mesh-copy .section-title { margin: 0; }
+.mesh-green { color: var(--ma); text-shadow: 0 0 24px rgba(51,255,115,0.35); }
+.mesh-points { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; color: var(--text-muted); }
+.mesh-points li { position: relative; padding-left: 26px; }
+.mesh-points li::before { content: ">"; position: absolute; left: 0; color: var(--ma); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; }
+
+.mesh-term {
+  position: relative; border-radius: 18px; overflow: hidden; padding: 14px 14px 12px;
+  background: radial-gradient(500px 300px at 50% 0%, rgba(51,255,115,0.08), transparent), var(--mbg);
+  border: 1px solid var(--mline); box-shadow: 0 30px 80px -30px rgba(51,255,115,0.25), inset 0 0 60px rgba(51,255,115,0.04);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--mg);
+}
+/* Faint scanlines, like the app's terminal look */
+.mesh-term::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.mesh-bar { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.08em; }
+.mesh-bar b { color: var(--ma); font-size: 14px; letter-spacing: 0.12em; }
+.mesh-nosig { display: inline-flex; align-items: center; gap: 6px; color: var(--mdim); }
+.mesh-nosig .bars { width: 14px; height: 10px; background: linear-gradient(90deg, var(--mdim) 0 2px, transparent 2px 4px, var(--mdim) 4px 6px, transparent 6px 8px, rgba(158,255,184,0.2) 8px 10px, transparent 10px 12px, rgba(158,255,184,0.2) 12px 14px); clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%); }
+.mesh-nosig .wifi { width: 12px; height: 12px; border-radius: 50% 50% 0 0; border: 2px solid rgba(158,255,184,0.25); border-bottom: 0; position: relative; }
+.mesh-nosig .wifi::after { content: ""; position: absolute; left: -3px; right: -3px; top: 4px; height: 2px; background: var(--mdanger); transform: rotate(-40deg); }
+.mesh-burn { margin-left: auto; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255,92,84,0.45); background: rgba(255,92,84,0.08); color: var(--mdanger); font: inherit; font-size: 12px; cursor: pointer; }
+.mesh-burn:hover { background: rgba(255,92,84,0.16); }
+.mesh-status { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 8px; font-size: 11.5px; color: var(--mdim); }
+.mesh-status b { color: var(--mg); font-weight: 600; }
+.mesh-field { position: relative; height: clamp(260px, 34vw, 340px); border-radius: 12px; border: 1px solid var(--mline); background: rgba(8,23,13,0.6); overflow: hidden; }
+.mesh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
+.mesh-tip { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; color: var(--mdim); }
+.mesh-tabs span { cursor: pointer; }
+.mesh-tabs { display: flex; gap: 6px; margin: 10px 0 6px; font-size: 12px; }
+.mesh-tabs span { padding: 3px 9px; border-radius: 6px; border: 1px solid var(--mline); color: var(--mdim); }
+.mesh-tabs span.on { color: var(--mbg); background: var(--ma); border-color: var(--ma); font-weight: 700; }
+.mesh-log { margin: 0; height: 104px; overflow: hidden; padding: 8px 10px; border-radius: 10px; background: var(--mpanel); border: 1px solid var(--mline); font: 11.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--mg); white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
+.mesh-log .dim { color: var(--mdim); } .mesh-log .acc { color: var(--ma); } .mesh-log .lock { color: #ffd36b; } .mesh-log .bad { color: var(--mdanger); }
+.mesh-input { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--mline); background: rgba(8,23,13,0.75); }
+.mesh-input > span { color: var(--ma); font-weight: 700; }
+.mesh-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mg); font: 13px ui-monospace, "SF Mono", Menlo, monospace; caret-color: var(--ma); }
+.mesh-input input::placeholder { color: rgba(158,255,184,0.35); }
+.mesh-input button { padding: 4px 12px; border-radius: 7px; border: 0; background: var(--ma); color: var(--mbg); font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; cursor: pointer; }
+.mesh-input button:focus-visible, .mesh-burn:focus-visible { outline: 2px solid var(--mg); outline-offset: 2px; }
+.mesh-note { margin: 8px 2px 0; font-size: 10.5px; color: rgba(158,255,184,0.4); }
+.mesh-term.burning { animation: meshBurn 0.7s steps(6) 1; }
+@keyframes meshBurn { 0% { filter: none; } 30% { filter: hue-rotate(-80deg) saturate(3) contrast(1.4); transform: translateX(-2px); } 60% { filter: brightness(0.2); transform: translateX(2px); } 100% { filter: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mesh-term.burning { animation: none; } }
+@media (max-width: 560px) {
+  .mesh-term { padding: 12px 10px 10px; }
+  .mesh-bar { gap: 8px; }
+  .mesh-bar b { font-size: 12.5px; letter-spacing: 0.06em; }
+  .mesh-nosig { font-size: 10.5px; white-space: nowrap; }
+  .mesh-burn { padding: 3px 8px; font-size: 11px; white-space: nowrap; }
+  .mesh-status { flex-direction: column; gap: 2px; }
+  .mesh-field { height: 300px; }
+  .mesh-tip { display: none; }
+}
