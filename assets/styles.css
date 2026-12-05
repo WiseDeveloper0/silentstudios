@@ -2436,3 +2436,77 @@ section { position: relative; }
   .rw-hero { top: 82px; padding: 20px; border-radius: 22px; background: rgba(12,5,10,0.72); border: 1px solid var(--border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); width: auto; right: var(--gutter); }
   .rw-hero h1 { font-size: clamp(34px, 10vw, 46px); }
 }
+
+/* ==========================================================
+   Home = one runway. fx.js sets on .runway: --W (floor width), --k (W/1000), --tilt, --y, --shift, --m.
+   Decorative floors are 1000×1400 art scaled by --k; real section floors flow at --W.
+   On every floor the near edge holds a standing title and the content stretches away from you.
+   ========================================================== */
+.runway { --W: 1000px; --k: 1; --m: 0; height: 900vh; }
+.rw-plane { width: var(--W); transform: translateX(calc(-50% + var(--shift, 0px))) rotateX(var(--tilt)) translateY(var(--y)); }
+.rw-floor { width: 100%; }
+.rw-deco { height: calc(1400px * var(--k)); }
+.rw-art { position: absolute; left: 0; top: 0; width: 1000px; height: 1400px; transform-origin: 0 0; transform: scale(var(--k)); transform-style: preserve-3d; }
+.rw-stage { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,var(--m)) 4%, #000 13%); mask-image: linear-gradient(180deg, rgba(0,0,0,var(--m)) 4%, #000 13%); }
+
+/* Standing titles live at the near edge of each floor. */
+.rw-stand { top: auto; bottom: 34px; }
+.rw-real .rw-stand { left: calc(70px * var(--k)); bottom: 40px; }
+.rw-real .rw-title { font-size: calc(150px * var(--k)); }
+.rw-title { display: block; }
+
+/* Real sections on the floor */
+.rw-real { --c1: #3a0d20; --c2: #24071a; position: relative; transform-style: preserve-3d;
+  padding: calc(64px * var(--k)) 0 calc(205px * var(--k) + 28px); }
+.rw-real > section { padding: 0 !important; }
+.rw-real > section > .container { max-width: none; padding: 0 clamp(18px, calc(56px * var(--k)), 56px); }
+/* Heading nearest you, content further along the floor (as on Shopify Editions). */
+.rw-real .container:not(.contact) { display: flex; flex-direction: column-reverse; gap: calc(56px * var(--k) + 20px); }
+.rw-real .section-head { margin: 0; }
+.rw-real .stats { margin-top: 0; }
+.f-work { --c1: #4a1128; --c2: #2e0b1a; }
+.f-build { --c1: #2a1450; --c2: #1a0c33; }
+.f-statement { --c1: #5a1530; --c2: #3a0d20; }
+.f-statement .statement p { max-width: none; }
+.f-about { --c1: #23122e; --c2: #170a20; }
+.f-contact { --c1: #2e0b1a; --c2: #1f0711; }
+.rw-floor::before { z-index: 0; }
+
+/* Connectors: thin curved lines from margin labels to things on the floor */
+.rw-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.rw-links path { fill: none; stroke: rgba(251,238,241,0.55); stroke-width: 1; }
+.rw-links path.idx { stroke: rgba(168,236,240,0.5); stroke-dasharray: 3 4; }
+.rw-links circle { fill: var(--text); }
+.rw-links circle.end { fill: none; stroke: var(--text); stroke-width: 1; }
+.rw-notes { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.rw-note { position: absolute; max-width: 170px; font: 600 12.5px/1.3 var(--font-display); color: var(--text); letter-spacing: 0.01em; white-space: normal; transition: opacity 0.2s; }
+.rw-note::after { content: ""; display: block; width: 26px; height: 1px; margin-top: 6px; background: rgba(251,238,241,0.55); }
+.rw-note.r { text-align: right; }
+.rw-note.r::after { margin-left: auto; }
+
+/* Floor side labels/ticks only where there's room */
+@media (max-width: 1100px) { .rw-ticks, .rw-name { display: none; } }
+@media (max-width: 760px) { .rw-links, .rw-notes { display: none; } }
+
+/* Reduced motion: the ordinary flat home page, in order. */
+.runway.static .rw-stage { display: block; position: relative; inset: auto; perspective: none; -webkit-mask-image: none; mask-image: none; order: 2; }
+.runway.static .rw-plane { position: relative; left: auto; bottom: auto; width: 100%; transform: none; flex-direction: column; }
+.runway.static .rw-deco, .runway.static .rw-stand, .runway.static .rw-links, .runway.static .rw-notes, .runway.static .rw-floor::before { display: none; }
+.runway.static .rw-real { padding: 0; background: none; box-shadow: none; }
+.runway.static .rw-real > section { padding: clamp(80px, 12vw, 140px) 0 !important; }
+.runway.static .rw-real > section > .container { max-width: var(--max); padding: 0 var(--gutter); }
+.runway.static .rw-real .container:not(.contact) { display: block; }
+.runway.static .rw-real .section-head { margin-bottom: clamp(48px, 7vw, 88px); }
+.runway.static .rw-hero { order: 0; } .runway.static .rw-caps { order: 1; }
+.runway.static .rw-sticky { padding-bottom: 0; }
+
+.rw-index { opacity: calc(1 - var(--hero, 0)); transition: opacity 0.2s; }
+.runway.static .rw-index { opacity: 1; }
+
+/* On the tilted floor the statement is shown fully lit (its light-up effect reads screen position). */
+.runway:not(.static) .rw-real .statement .word { color: var(--text); }
+.runway:not(.static) .rw-real .statement .word.accent { color: var(--blush-300); }
+.runway:not(.static) .rw-real .statement .word.accent2 { color: var(--cyan-300); }
+.rw-name { display: none; }
+.f-studio .rw-stand { left: 96px; }
+.f-studio .rw-title { font-size: 124px; }

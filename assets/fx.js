@@ -230,61 +230,230 @@
     hero.addEventListener("pointerleave", () => (h1.style.transform = ""));
   })();
 
-  /* ---------- Landing runway: scroll flies the camera along a tilted floor of sections ---------- */
+  /* ---------- Home runway: the whole page is one floor the camera flies along ----------
+     Keyframes stop over each floor (panning across tall ones) and the last floor lands flat.
+     Curved connectors link margin labels to [data-note] things on the floor in view. */
   (() => {
     const rw = $(".runway");
     if (!rw) return;
     const plane = $(".rw-plane", rw);
-    const stage = $(".rw-stage", rw);
     const floors = $$(".rw-floor", rw);
     const caps = $$(".rw-cap", rw);
     const hero = $(".rw-hero", rw);
     const dist = $(".rw-dist", rw);
     const index = $$(".rw-index button", rw);
-    const N = floors.length;
-    const L = 1400; // floor length in px, matches --L
-    const AHEAD = 330;
-    const scrollFor = (i) => {
-      const top = rw.getBoundingClientRect().top + scrollY;
-      return top + (i / (N - 1)) * (rw.offsetHeight - innerHeight);
-    };
-    index.forEach((b) => b.addEventListener("click", () => scrollTo({ top: scrollFor(+b.dataset.go), behavior: reduce ? "auto" : "smooth" })));
-    if (reduce) { rw.classList.add("static"); caps.forEach((c) => c.classList.add("on")); return; }
+    const links = $(".rw-links", rw);
+    const notesBox = $(".rw-notes", rw);
+    const keyOf = floors.map((f) => f.dataset.key);
+    const floorOf = (el) => floors.findIndex((f) => f.contains(el));
 
-    // Pause at each floor: ease across the middle of every segment.
-    const ease = (f) => { const t = clamp((f - 0.15) / 0.7); return t * t * (3 - 2 * t); };
-    let raf = 0, ox = 50, tox = 50, active = -1;
-    const fit = () => plane.style.setProperty("--s", Math.min(1, (innerWidth * 0.94) / 1000).toFixed(3));
-    const render = () => {
+    if (reduce) {
+      rw.classList.add("static");
+      caps.forEach((c) => c.classList.add("on"));
+      index.forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.go)?.scrollIntoView() || floors[keyOf.indexOf(b.dataset.go)]?.scrollIntoView()));
+      return;
+    }
+
+    const TRAVEL = 58, PARK_DECO = 50, PARK_REAL = 34, UNIT = 0.85; // UNIT: viewport heights of scroll per keyframe step
+    let K = [], segs = [], total = 1, vh = innerHeight, k = 1, firstK = [];
+
+    /* ----- Measure floors and build camera keyframes ----- */
+    function layout() {
+      vh = innerHeight;
+      const W = Math.min(1000, Math.round(innerWidth * 0.94));
+      k = W / 1000;
+      rw.style.setProperty("--W", `${W}px`);
+      rw.style.setProperty("--k", k.toFixed(4));
+      const H = plane.offsetHeight, anchorY = vh * 1.06;
+      K = []; firstK = [];
+      floors.forEach((f, i) => {
+        const D = H - (f.offsetTop + f.offsetHeight), h = f.offsetHeight;
+        firstK[i] = K.length;
+        if (i === floors.length - 1) {
+          // Touchdown: lie flat, with the whole floor (or its top, then its bottom) on screen.
+          const top = D + h - (anchorY - 84), bottom = D - (anchorY - vh + 12);
+          if (top <= bottom) K.push({ y: (top + bottom) / 2, T: 0, f: i });
+          else { K.push({ y: bottom, T: 0, f: i }); K.push({ y: top, T: 0, f: i }); } // title first, then glide up to the form
+          return;
+        }
+        const T = f.classList.contains("rw-real") ? PARK_REAL : PARK_DECO;
+        const c = Math.cos((T * Math.PI) / 180);
+        const start = D - (vh * 0.2) / c;            // near edge (with its title) in the lower part of the view
+        const view = (vh * 1.05) / c;               // how much floor fits on screen at this tilt
+        K.push({ y: start, T, f: i });
+        const end = D + h - view;                   // pan until the far end has come into view
+        if (end > start + 60) K.push({ y: end, T, f: i });
+      });
+      segs = [];
+      total = 0;
+      for (let i = 0; i < K.length - 1; i++) {
+        const a = K[i], b = K[i + 1];
+        const pan = a.f === b.f;
+        const w = pan ? Math.max(0.35, Math.abs(b.y - a.y) / (vh * 0.9)) : 1.15;
+        segs.push({ a, b, pan, w, at: total });
+        total += w;
+      }
+      rw.style.height = `${Math.round(total * vh * UNIT + vh)}px`;
+      schedule();
+    }
+
+    const smooth = (u) => { const t = clamp((u - 0.12) / 0.76); return t * t * (3 - 2 * t); };
+    let raf = 0, active = -1, shownNotes = -1;
+    const S = {}; // current camera state
+
+    function camera() {
+      const r = rw.getBoundingClientRect();
+      const span = rw.offsetHeight - vh;
+      const u = clamp(-r.top / Math.max(1, span)) * total;
+      let seg = segs[segs.length - 1];
+      for (const sg of segs) if (u <= sg.at + sg.w) { seg = sg; break; }
+      const t = clamp((u - seg.at) / seg.w);
+      const e = seg.pan ? t : smooth(t);
+      const y = seg.a.y + (seg.b.y - seg.a.y) * e;
+      const base = seg.a.T + (seg.b.T - seg.a.T) * e;
+      const T = seg.pan ? base : base + (Math.max(TRAVEL, base) - base) * Math.sin(Math.PI * e) * 0.7;
+      const f = seg.pan ? seg.a.f : (e < 0.5 ? seg.a.f : seg.b.f);
+      // settle: 1 when parked over a floor, 0 mid-flight.
+      return { u, y, T, f, settle: seg.pan ? 1 : clamp(Math.abs(e - 0.5) * 2.6 - 0.3) };
+    }
+
+    function render() {
       raf = 0;
       const r = rw.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      const p = clamp(-r.top / (rw.offsetHeight - innerHeight));
-      const t = p * (N - 1);
-      const i = Math.min(Math.floor(t), N - 2);
-      const pos = i + ease(t - i);
-      // +AHEAD: rest a little past each floor's start, so its standing title sits mid-screen.
-      plane.style.setProperty("--y", `${(pos * L + AHEAD).toFixed(1)}px`);
-      hero.style.setProperty("--hero", clamp(1 - t * 2.2).toFixed(3));
-      // On wide screens the runway starts beside the headline, then swings to the centre as you fly.
-      plane.style.setProperty("--shift", innerWidth > 1000 ? `${((1 - clamp(pos)) * innerWidth * 0.2).toFixed(1)}px` : "0px");
-      hero.style.visibility = t > 0.5 ? "hidden" : "visible";
-      if (dist) dist.textContent = Math.round(pos * L).toLocaleString();
-      const now = Math.round(pos);
-      if (now !== active) {
-        active = now;
-        caps.forEach((c) => c.classList.toggle("on", +c.dataset.i === now));
-        index.forEach((b) => b.setAttribute("aria-current", String(+b.dataset.go === now)));
+      const c = camera();
+      plane.style.setProperty("--y", `${c.y.toFixed(1)}px`);
+      rw.style.setProperty("--tilt", `${c.T.toFixed(2)}deg`);
+      rw.style.setProperty("--m", c.T < 4 ? "1" : "0");
+      const first = segs[0] ? clamp(c.u / segs[0].w) : 1;
+      rw.style.setProperty("--shift", innerWidth > 1000 ? `${((1 - first) * innerWidth * 0.24).toFixed(1)}px` : "0px");
+      const heroOn = clamp(1 - c.u * 1.8);
+      hero.style.setProperty("--hero", heroOn.toFixed(3));
+      rw.style.setProperty("--hero", heroOn.toFixed(3));
+      c.settle *= 1 - heroOn;
+      hero.style.visibility = c.u > 0.6 ? "hidden" : "visible";
+      if (dist) dist.textContent = Math.max(0, Math.round(c.y)).toLocaleString();
+      if (c.f !== active) {
+        active = c.f;
+        wake(active);
+        wake(active + 1);
+        floors.forEach((fl, i) => $$(".build-demo", fl).forEach((d) => d.dispatchEvent(new CustomEvent(i === active ? "ss:show" : "ss:hide"))));
+        caps.forEach((cp) => cp.classList.toggle("on", cp.dataset.key === keyOf[active]));
+        index.forEach((b) => b.setAttribute("aria-current", String(b.dataset.go === keyOf[active])));
       }
-      ox += (tox - ox) * 0.1;
-      stage.style.setProperty("--ox", `${ox.toFixed(2)}%`);
-      if (Math.abs(tox - ox) > 0.05) schedule();
-    };
+      drawNotes(c);
+    }
     const schedule = () => { if (!raf) raf = requestAnimationFrame(render); };
-    fit(); render();
+
+    /* ----- Waking a floor: fade-ins and count-ups that would normally wait for a scroll observer ----- */
+    function wake(i) {
+      const fl = floors[i];
+      if (!fl || fl.dataset.awake) return;
+      fl.dataset.awake = "1";
+      $$(".reveal", fl).forEach((el) => el.classList.add("in"));
+      $$("[data-count]", fl).forEach((el) => {
+        const target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - t0) / 1400, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    /* ----- Connectors ----- */
+    const NS = "http://www.w3.org/2000/svg";
+    const pool = [];
+    const labelFor = (i) => {
+      while (pool.length <= i) {
+        const lab = document.createElement("span"); lab.className = "rw-note"; notesBox.appendChild(lab);
+        const path = document.createElementNS(NS, "path"), dot = document.createElementNS(NS, "circle"), end = document.createElementNS(NS, "circle");
+        dot.setAttribute("r", "2.6"); end.setAttribute("r", "3.5"); end.setAttribute("class", "end");
+        links.append(path, dot, end);
+        pool.push({ lab, path, dot, end });
+      }
+      return pool[i];
+    };
+    const idxPath = document.createElementNS(NS, "path");
+    idxPath.setAttribute("class", "idx");
+    links.appendChild(idxPath);
+
+    function drawNotes(c) {
+      const narrow = innerWidth < 760;
+      const els = narrow ? [] : $$("[data-note]", floors[c.f]);
+      const vis = c.settle;
+      const placed = { l: [], r: [] };
+      let used = 0;
+      els.forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.width < 4 || b.bottom < 70 || b.top > vh - 40) return;
+        const side = el.dataset.side === "r" ? "r" : "l";
+        const tx = side === "l" ? Math.max(b.left, 8) : Math.min(b.right, innerWidth - 8);
+        const ty = clamp(b.top + b.height * 0.4, 90, vh - 60);
+        let ly = clamp(ty - 40, 96, vh - (side === "r" ? 260 : 240));
+        for (const y of placed[side]) if (Math.abs(ly - y) < 58) ly = y + 58;
+        placed[side].push(ly);
+        const o = labelFor(used++);
+        const lx = side === "l" ? 24 : innerWidth - 24;
+        o.lab.textContent = el.dataset.note;
+        o.lab.className = `rw-note ${side}`;
+        o.lab.style.left = side === "l" ? `${lx}px` : "auto";
+        o.lab.style.right = side === "r" ? `${innerWidth - lx}px` : "auto";
+        o.lab.style.top = `${ly}px`;
+        const sx = side === "l" ? lx + 26 : lx - 26, sy = ly + 24;
+        const mx = (sx + tx) / 2;
+        o.path.setAttribute("d", `M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx},${ty}`);
+        o.dot.setAttribute("cx", sx); o.dot.setAttribute("cy", sy);
+        o.end.setAttribute("cx", tx); o.end.setAttribute("cy", ty);
+        for (const n of [o.lab, o.path, o.dot, o.end]) n.style.opacity = vis.toFixed(2);
+      });
+      for (let i = used; i < pool.length; i++) for (const n of Object.values(pool[i])) n.style.opacity = "0";
+      // The index entry for this floor reaches over to its standing title.
+      const btn = index[c.f], title = $(".rw-title", floors[c.f]);
+      if (!narrow && btn && title) {
+        const a = btn.getBoundingClientRect(), t = title.getBoundingClientRect();
+        if (t.width > 4 && t.top < vh && t.bottom > 60) {
+          const sx = a.right + 8, sy = a.top + a.height / 2, tx = t.left, ty = t.top + t.height * 0.55;
+          idxPath.setAttribute("d", `M${sx},${sy} C${sx + 90},${sy} ${tx - 120},${ty} ${tx},${ty}`);
+          idxPath.style.opacity = (vis * 0.9).toFixed(2);
+        } else idxPath.style.opacity = "0";
+      } else idxPath.style.opacity = "0";
+    }
+
+    /* ----- Jumping to a floor: index, #anchors (also from other pages) and keyboard focus ----- */
+    const scrollToFloor = (i, smoothly = true) => {
+      if (i < 0) return;
+      const at = segs.find((sg) => sg.a === K[firstK[i]])?.at ?? (firstK[i] === K.length - 1 ? total : 0);
+      const top = rw.getBoundingClientRect().top + scrollY + (at / total) * (rw.offsetHeight - vh);
+      scrollTo({ top, behavior: smoothly ? "smooth" : "auto" });
+    };
+    index.forEach((b) => b.addEventListener("click", () => scrollToFloor(keyOf.indexOf(b.dataset.go))));
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"], a[href^="index.html#"]');
+      if (!a) return;
+      const id = a.getAttribute("href").split("#")[1];
+      const el = id && document.getElementById(id);
+      if (!el || !rw.contains(el) || el === rw) return;
+      e.preventDefault();
+      scrollToFloor(floorOf(el));
+      history.replaceState(null, "", `#${id}`);
+    });
+    rw.addEventListener("focusin", (e) => {
+      const i = floorOf(e.target);
+      if (i >= 0 && i !== active) scrollToFloor(i, false);
+    });
+
+    layout();
     addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", () => { fit(); schedule(); });
-    if (fine) addEventListener("pointermove", (e) => { tox = 50 + (e.clientX / innerWidth - 0.5) * 14; schedule(); }, { passive: true });
+    addEventListener("resize", layout);
+    addEventListener("load", () => {
+      layout();
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && rw.contains(el) && el !== rw) scrollToFloor(floorOf(el), false);
+    });
+    // Images and fonts change floor heights; re-measure when they settle.
+    new ResizeObserver(() => layout()).observe(plane);
   })();
 
   /* ---------- Agentic build: an agent writes a letter card while it assembles ---------- */
@@ -411,6 +580,9 @@
       return;
     }
     replay.addEventListener("click", play);
+    // Inside the home runway, the flythrough says when its floor is in view.
+    demo.addEventListener("ss:show", () => { visible = true; if (!started) { started = true; play(); } });
+    demo.addEventListener("ss:hide", () => { visible = false; });
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && !started) { started = true; play(); }
