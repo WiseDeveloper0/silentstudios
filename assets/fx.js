@@ -1,6 +1,6 @@
 /* ==========================================================
    SilentStudios — interactive effects
-   Particle sculpture, 3D flythrough, agentic build demo, kinetic type,
+   3D runway landing, agentic build demo, kinetic type,
    3D card tilt, velocity marquee, custom cursor, footer type.
    Everything is skipped for visitors who prefer reduced motion.
    ========================================================== */
@@ -14,7 +14,7 @@
   const onScreen = (el, cb) => new IntersectionObserver(([e]) => cb(e.isIntersecting)).observe(el);
 
   /* ---------- Scroll progress bar ---------- */
-  if ($(".hero")) {
+  if ($(".hero, .runway")) {
     const bar = document.createElement("div");
     bar.className = "scroll-progress";
     document.body.appendChild(bar);
@@ -230,63 +230,61 @@
     hero.addEventListener("pointerleave", () => (h1.style.transform = ""));
   })();
 
-  /* ---------- 3D flythrough: scroll moves a camera through five scenes ---------- */
+  /* ---------- Landing runway: scroll flies the camera along a tilted floor of sections ---------- */
   (() => {
-    const fly = $(".fly");
-    if (!fly) return;
-    const world = $(".fly-world", fly);
-    const scenes = $$(".fly-scene", fly);
-    const hud = $$(".fly-hud li", fly);
-    if (reduce) {
-      fly.classList.add("static");
-      scenes.forEach((s) => { s.style.setProperty("--op", 1); s.style.setProperty("--opt", 1); });
-      return;
-    }
-    const gap = 1500; // distance between scenes, matching their --z in the HTML
-    const zOf = scenes.map((s) => parseFloat(s.style.getPropertyValue("--z")) || 0);
-    // Linger at each stop: the camera eases between scenes instead of moving at a constant speed.
-    const ease = (f) => { const t = clamp((f - 0.18) / 0.64); return t * t * (3 - 2 * t); };
-    let sx = 0, sy = 0, tx = 0, ty = 0, raf = 0, visible = false;
+    const rw = $(".runway");
+    if (!rw) return;
+    const plane = $(".rw-plane", rw);
+    const stage = $(".rw-stage", rw);
+    const floors = $$(".rw-floor", rw);
+    const caps = $$(".rw-cap", rw);
+    const hero = $(".rw-hero", rw);
+    const dist = $(".rw-dist", rw);
+    const index = $$(".rw-index button", rw);
+    const N = floors.length;
+    const L = 1400; // floor length in px, matches --L
+    const AHEAD = 330;
+    const scrollFor = (i) => {
+      const top = rw.getBoundingClientRect().top + scrollY;
+      return top + (i / (N - 1)) * (rw.offsetHeight - innerHeight);
+    };
+    index.forEach((b) => b.addEventListener("click", () => scrollTo({ top: scrollFor(+b.dataset.go), behavior: reduce ? "auto" : "smooth" })));
+    if (reduce) { rw.classList.add("static"); caps.forEach((c) => c.classList.add("on")); return; }
+
+    // Pause at each floor: ease across the middle of every segment.
+    const ease = (f) => { const t = clamp((f - 0.15) / 0.7); return t * t * (3 - 2 * t); };
+    let raf = 0, ox = 50, tox = 50, active = -1;
+    const fit = () => plane.style.setProperty("--s", Math.min(1, (innerWidth * 0.94) / 1000).toFixed(3));
     const render = () => {
       raf = 0;
-      const r = fly.getBoundingClientRect();
+      const r = rw.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      const p = clamp(-r.top / (fly.offsetHeight - innerHeight));
-      const t = p * (scenes.length - 1);
-      const i = Math.min(Math.floor(t), scenes.length - 2);
-      const cam = gap * (i + ease(t - i));
-      sx += (tx - sx) * 0.08;
-      sy += (ty - sy) * 0.08;
-      world.style.setProperty("--cam", `${cam.toFixed(1)}px`);
-      world.style.setProperty("--sx", `${sx.toFixed(2)}deg`);
-      world.style.setProperty("--sy", `${sy.toFixed(2)}deg`);
-      scenes.forEach((s, k) => {
-        const d = zOf[k] + cam; // 0 = resting in front of the camera, negative = still ahead
-        const out = clamp(1 - (d - 150) / 450); // fades as it passes the camera
-        const op = clamp((d + 1900) / 1300) * out; // objects glow in from the distance
-        const opt = clamp((d + 900) / 700) * out; // copy appears later, so scenes don't overlap
-        s.style.setProperty("--op", op.toFixed(3));
-        s.style.setProperty("--opt", opt.toFixed(3));
-        s.style.visibility = op < 0.01 ? "hidden" : "visible";
-        s.classList.toggle("live", opt > 0.6);
-      });
-      const at = Math.round(cam / gap);
-      hud.forEach((li, k) => li.classList.toggle("on", k === at));
-      if (Math.abs(tx - sx) > 0.02 || Math.abs(ty - sy) > 0.02) schedule();
+      const p = clamp(-r.top / (rw.offsetHeight - innerHeight));
+      const t = p * (N - 1);
+      const i = Math.min(Math.floor(t), N - 2);
+      const pos = i + ease(t - i);
+      // +AHEAD: rest a little past each floor's start, so its standing title sits mid-screen.
+      plane.style.setProperty("--y", `${(pos * L + AHEAD).toFixed(1)}px`);
+      hero.style.setProperty("--hero", clamp(1 - t * 2.2).toFixed(3));
+      // On wide screens the runway starts beside the headline, then swings to the centre as you fly.
+      plane.style.setProperty("--shift", innerWidth > 1000 ? `${((1 - clamp(pos)) * innerWidth * 0.2).toFixed(1)}px` : "0px");
+      hero.style.visibility = t > 0.5 ? "hidden" : "visible";
+      if (dist) dist.textContent = Math.round(pos * L).toLocaleString();
+      const now = Math.round(pos);
+      if (now !== active) {
+        active = now;
+        caps.forEach((c) => c.classList.toggle("on", +c.dataset.i === now));
+        index.forEach((b) => b.setAttribute("aria-current", String(+b.dataset.go === now)));
+      }
+      ox += (tox - ox) * 0.1;
+      stage.style.setProperty("--ox", `${ox.toFixed(2)}%`);
+      if (Math.abs(tox - ox) > 0.05) schedule();
     };
     const schedule = () => { if (!raf) raf = requestAnimationFrame(render); };
-    render();
+    fit(); render();
     addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    onScreen(fly, (v) => { visible = v; });
-    if (fine) {
-      addEventListener("pointermove", (e) => {
-        if (!visible) return;
-        tx = (e.clientX / innerWidth - 0.5) * 6;
-        ty = -(e.clientY / innerHeight - 0.5) * 4;
-        schedule();
-      }, { passive: true });
-    }
+    addEventListener("resize", () => { fit(); schedule(); });
+    if (fine) addEventListener("pointermove", (e) => { tox = 50 + (e.clientX / innerWidth - 0.5) * 14; schedule(); }, { passive: true });
   })();
 
   /* ---------- Agentic build: an agent writes a letter card while it assembles ---------- */
