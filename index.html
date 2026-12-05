@@ -31,275 +31,199 @@
   </header>
 
   <main id="main">
-    <!-- ========== HOME: one 3D runway flythrough (scroll-driven, CSS 3D). Each section is a floor. ========== -->
-    <section class="runway" id="top" aria-label="Silent Studios Entertainment">
-      <div class="rw-sticky">
-        <svg class="rw-bg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-40 980 C 260 640 300 300 520 -40"/><path d="M-120 860 C 180 560 200 260 380 -40"/><path d="M1640 980 C 1340 640 1300 300 1080 -40"/><path d="M1720 860 C 1420 560 1400 260 1220 -40"/>
-        </svg>
-        <div class="rw-stage">
-          <div class="rw-plane">
-          <div class="rw-floor rw-deco f-studio" data-key="studio" data-label="Studio">
-            <div class="rw-art" aria-hidden="true">
-            <div class="rw-ticks l" aria-hidden="true"><span class="rw-tick" style="bottom:0px">0</span><span class="rw-tick" style="bottom:350px">350</span><span class="rw-tick" style="bottom:700px">700</span><span class="rw-tick" style="bottom:1050px">1050</span></div><div class="rw-ticks r" aria-hidden="true"><span class="rw-tick" style="bottom:0px">0</span><span class="rw-tick" style="bottom:350px">350</span><span class="rw-tick" style="bottom:700px">700</span><span class="rw-tick" style="bottom:1050px">1050</span></div>
-            <span class="rw-name" aria-hidden="true">Studio</span>
-            <div class="rw-stand" aria-hidden="true"><h2 class="rw-title" data-text="Silent Studios">Silent Studios</h2></div>
-            <div class="rw-card rw-apps" style="left:120px;top:560px">
-              <div class="rw-app" data-note="Waitlist open now" data-side="l"><i class="ic ep"></i><b>EpistleChat</b><small>Private chats. Beautiful letters.</small><em>Waitlist open</em></div>
-              <div class="rw-app" data-note="Still a concept" data-side="r"><i class="ic kr"></i><b>Kraylus</b><small>Money, made calm.</small><em class="idle">In concept</em></div>
-            </div>
-            <span class="rw-chip " style="left:150px;top:330px;--r:0deg">Design with intent</span><span class="rw-chip " style="left:560px;top:300px;--r:-4deg">Built in silence</span><span class="rw-chip " style="left:700px;top:470px;--r:6deg">Independent</span><span class="rw-chip " style="left:90px;top:860px;--r:-3deg">No ads, ever</span><span class="rw-chip " style="left:660px;top:800px;--r:-3deg">Made to be felt</span>
-            <i class="rw-mote" style="left:503px;top:986px"></i><i class="rw-mote" style="left:917px;top:793px"></i><i class="rw-mote" style="left:502px;top:880px"></i><i class="rw-mote" style="left:915px;top:1042px"></i><i class="rw-mote" style="left:234px;top:438px"></i><i class="rw-mote" style="left:863px;top:888px"></i><i class="rw-mote" style="left:527px;top:1097px"></i><i class="rw-mote" style="left:852px;top:441px"></i><i class="rw-mote" style="left:136px;top:754px"></i><i class="rw-mote" style="left:350px;top:350px"></i><i class="rw-mote" style="left:132px;top:943px"></i><i class="rw-mote" style="left:869px;top:145px"></i><i class="rw-mote" style="left:649px;top:871px"></i><i class="rw-mote" style="left:503px;top:1100px"></i><i class="rw-mote" style="left:705px;top:382px"></i><i class="rw-mote" style="left:678px;top:90px"></i><i class="rw-mote" style="left:891px;top:922px"></i><i class="rw-mote" style="left:104px;top:181px"></i><i class="rw-mote" style="left:76px;top:449px"></i><i class="rw-mote" style="left:940px;top:555px"></i><i class="rw-mote" style="left:654px;top:121px"></i><i class="rw-mote" style="left:836px;top:790px"></i>
-            </div>
-          </div>
-          <div class="rw-floor rw-real f-work" data-key="work" data-label="Our apps">
-      <!-- ========== PRODUCTS ========== -->
-      <section class="section" id="work">
-        <div class="container">
-          <div class="section-head split">
-            <div>
-              <span class="eyebrow reveal">Our apps</span>
-              <h2 class="section-title reveal" style="--delay:.08s">Two ideas.<br /><span class="serif">One obsession.</span></h2>
-            </div>
-            <p class="lede reveal" style="--delay:.16s" data-c="home.apps_intro">We'd rather ship one thing people love than ten things they forget. Here's what's on our desk right now.</p>
-          </div>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <canvas class="hero-particles" aria-hidden="true"></canvas>
+      <div class="hero-shape-caption" aria-hidden="true"></div>
 
-          <div class="products">
-            <article class="card product reveal" data-note="iPhone first · coming soon" data-side="l">
-              <div class="product-top">
-                <div class="app-icon epistle" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14Z"/><path d="m7.5 8 4.5 3 4.5-3"/></svg>
-                </div>
-                <span class="status"><i></i> <span data-c="home.epistle_status">Waitlist open</span></span>
-              </div>
-              <h3>EpistleChat</h3>
-              <p data-c="home.epistle_card_text">Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you'll love. Coming soon to the App Store.</p>
-              <a class="btn btn-primary btn-sm" href="epistlechat.html" data-magnetic>Explore EpistleChat <span class="arrow" aria-hidden="true">→</span></a>
-              <div class="mock" aria-hidden="true">
-                <div class="bubble them">Did my letter arrive? 💌</div>
-                <div class="bubble me">Message in a bottle?? It washed up this morning 🌊</div>
-                <div class="bubble them">Next one is a time capsule. No peeking.</div>
-                <div class="bubble them typing"><span></span><span></span><span></span></div>
-              </div>
-            </article>
-
-            <article class="card product reveal" style="--delay:.12s" data-note="On the drawing board" data-side="r">
-              <div class="product-top">
-                <div class="app-icon kraylus" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>
-                </div>
-                <span class="status idle"><i></i> <span data-c="home.kraylus_status">In concept</span></span>
-              </div>
-              <h3>Kraylus</h3>
-              <p data-c="home.kraylus_card_text">Our next big idea: a finance app for payments, digital assets and point of sale, built with the same calm and care. Still on the drawing board.</p>
-              <a class="btn btn-ghost btn-sm" href="kraylus.html" data-magnetic>Follow along <span class="arrow" aria-hidden="true">→</span></a>
-              <div class="blueprint" aria-hidden="true">
-                <div class="orb"><span class="dot"></span></div>
-                <small>KRYL-01 / SKETCH</small>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-            <div class="rw-stand" aria-hidden="true"><span class="rw-title">Apps</span></div>
-          </div>
-          <div class="rw-floor rw-deco f-letters" data-key="letters" data-label="Letters">
-            <div class="rw-art" aria-hidden="true">
-            <div class="rw-ticks l" aria-hidden="true"><span class="rw-tick" style="bottom:0px">1400</span><span class="rw-tick" style="bottom:350px">1750</span><span class="rw-tick" style="bottom:700px">2100</span><span class="rw-tick" style="bottom:1050px">2450</span></div><div class="rw-ticks r" aria-hidden="true"><span class="rw-tick" style="bottom:0px">1400</span><span class="rw-tick" style="bottom:350px">1750</span><span class="rw-tick" style="bottom:700px">2100</span><span class="rw-tick" style="bottom:1050px">2450</span></div>
-            <span class="rw-name" aria-hidden="true">Letters</span>
-            <div class="rw-stand" aria-hidden="true"><h2 class="rw-title" data-text="Letters">Letters</h2></div>
-            <div data-note="Sealed in wax" data-side="l" class="rw-card rw-letter" style="left:110px;top:520px"><p>Dear you, thank you for every late-night call and every terrible joke. Some words deserve more than a bubble.</p><span>With love, always</span><i class="seal">S</i></div>
-            <div data-note="Six ways to arrive" data-side="r" class="rw-env" style="left:610px;top:560px"></div><div class="rw-env b" style="left:700px;top:820px"></div>
-            <span class="rw-chip " style="left:560px;top:330px;--r:0deg">💌 Classic Letter</span><span class="rw-chip " style="left:760px;top:300px;--r:4deg">📜 Royal Scroll</span><span class="rw-chip " style="left:130px;top:330px;--r:-3deg">🍾 Message in a Bottle</span><span class="rw-chip " style="left:140px;top:790px;--r:0deg">✈️ Paper Plane</span><span class="rw-chip " style="left:420px;top:860px;--r:3deg">⏳ Time Capsule</span><span class="rw-chip " style="left:700px;top:840px;--r:-4deg">🏛️ Museum</span>
-            <span class="rw-chip soft" style="left:360px;top:1000px;--r:0deg">Open when you miss me</span><span class="rw-chip soft" style="left:640px;top:1020px;--r:2deg">Open on your birthday</span>
-            </div>
-          </div>
-          <div class="rw-floor rw-deco f-chats" data-key="chats" data-label="Chats">
-            <div class="rw-art" aria-hidden="true">
-            <div class="rw-ticks l" aria-hidden="true"><span class="rw-tick" style="bottom:0px">2800</span><span class="rw-tick" style="bottom:350px">3150</span><span class="rw-tick" style="bottom:700px">3500</span><span class="rw-tick" style="bottom:1050px">3850</span></div><div class="rw-ticks r" aria-hidden="true"><span class="rw-tick" style="bottom:0px">2800</span><span class="rw-tick" style="bottom:350px">3150</span><span class="rw-tick" style="bottom:700px">3500</span><span class="rw-tick" style="bottom:1050px">3850</span></div>
-            <span class="rw-name" aria-hidden="true">Chats</span>
-            <div class="rw-stand" aria-hidden="true"><h2 class="rw-title" data-text="Chats">Chats</h2></div>
-            <img data-note="Press &amp; hold to peek" data-side="l" class="rw-phone" style="left:190px;top:250px;--r:-4deg;width:250px" src="assets/epistle/chats.webp" alt="" loading="lazy" />
-            <img data-note="Amara is writing…" data-side="r" class="rw-phone" style="left:560px;top:280px;--r:4deg;width:250px" src="assets/epistle/conversation.webp" alt="" loading="lazy" />
-            <div data-note="Message effects" data-side="l" class="rw-tiles" style="left:110px;top:985px"><span class="t" style="background:linear-gradient(135deg,#1E1B4B,#DB2777)">✨<small>Disco</small></span><span class="t" style="background:linear-gradient(135deg,#7F1D1D,#FACC15)">🔥<small>Fire</small></span><span class="t" style="background:linear-gradient(135deg,#7DD3FC,#0EA5E9)">❄️<small>Ice</small></span><span class="t" style="background:linear-gradient(135deg,#FCE7F3,#E0E7FF)">🎉<small>Confetti</small></span><span class="t" style="background:linear-gradient(135deg,#111827,#374151)">🫥<small>Ink</small></span><span class="t" style="background:linear-gradient(135deg,#FCA5A5,#F472B6)">🎁<small>Present</small></span><span class="t" style="background:linear-gradient(135deg,#30B0C7,#0E7490)">🗳️<small>Decide</small></span><span class="t" style="background:linear-gradient(135deg,#7B61FF,#4F46E5)">🎤<small>Voice</small></span></div>
-            </div>
-          </div>
-          <div class="rw-floor rw-deco f-nearby" data-key="nearby" data-label="Nearby">
-            <div class="rw-art" aria-hidden="true">
-            <div class="rw-ticks l" aria-hidden="true"><span class="rw-tick" style="bottom:0px">4200</span><span class="rw-tick" style="bottom:350px">4550</span><span class="rw-tick" style="bottom:700px">4900</span><span class="rw-tick" style="bottom:1050px">5250</span></div><div class="rw-ticks r" aria-hidden="true"><span class="rw-tick" style="bottom:0px">4200</span><span class="rw-tick" style="bottom:350px">4550</span><span class="rw-tick" style="bottom:700px">4900</span><span class="rw-tick" style="bottom:1050px">5250</span></div>
-            <span class="rw-name" aria-hidden="true">Nearby</span>
-            <div class="rw-stand" aria-hidden="true"><h2 class="rw-title" data-text="Nearby">Nearby</h2></div>
-            <svg data-note="Up to 7 hops over Bluetooth" data-side="r" class="rw-mesh" viewBox="-280 -180 560 360" style="left:220px;top:440px" aria-hidden="true"><g class="ln"><line x1="-230" y1="40" x2="-150" y2="-90"/><line x1="-230" y1="40" x2="-120" y2="110"/><line x1="-150" y1="-90" x2="-30" y2="0"/><line x1="-150" y1="-90" x2="10" y2="-130"/><line x1="-120" y1="110" x2="-30" y2="0"/><line x1="-120" y1="110" x2="40" y2="130"/><line x1="-30" y1="0" x2="10" y2="-130"/><line x1="-30" y1="0" x2="40" y2="130"/><line x1="-30" y1="0" x2="120" y2="-40"/><line x1="10" y1="-130" x2="120" y2="-40"/><line x1="40" y1="130" x2="170" y2="90"/><line x1="120" y1="-40" x2="170" y2="90"/><line x1="120" y1="-40" x2="230" y2="-110"/><line x1="120" y1="-40" x2="250" y2="30"/><line x1="170" y1="90" x2="250" y2="30"/><line x1="230" y1="-110" x2="250" y2="30"/></g><g class="ph"><rect x="-237" y="29" width="14" height="22" rx="3" class="me"/><rect x="-157" y="-101" width="14" height="22" rx="3" class=""/><rect x="-127" y="99" width="14" height="22" rx="3" class=""/><rect x="-37" y="-11" width="14" height="22" rx="3" class=""/><rect x="3" y="-141" width="14" height="22" rx="3" class=""/><rect x="33" y="119" width="14" height="22" rx="3" class=""/><rect x="113" y="-51" width="14" height="22" rx="3" class=""/><rect x="163" y="79" width="14" height="22" rx="3" class=""/><rect x="223" y="-121" width="14" height="22" rx="3" class=""/><rect x="243" y="19" width="14" height="22" rx="3" class=""/></g><circle r="5" class="pk"><animateMotion dur="3.2s" repeatCount="indefinite" path="M-230,40 L-150,-90 L-30,0 L120,-40 L230,-110"/></circle><circle r="38" cx="-230" cy="40" class="rng"/></svg>
-            <div data-note="No signal needed" data-side="l" class="rw-card rw-term" style="left:120px;top:780px"><b>EPISTLE//MESH</b><span>&gt; no towers. no wifi. just people nearby.</span><span class="g">✓ reached 12 people · 5 hops · no signal used</span></div>
-            <span class="rw-chip mono" style="left:680px;top:820px;--r:0deg">🔒 private · X25519</span><span class="rw-chip mono" style="left:700px;top:940px;--r:3deg">🔥 Burn</span>
-            </div>
-          </div>
-          <div class="rw-floor rw-deco f-kraylus" data-key="kraylus" data-label="Kraylus">
-            <div class="rw-art" aria-hidden="true">
-            <div class="rw-ticks l" aria-hidden="true"><span class="rw-tick" style="bottom:0px">5600</span><span class="rw-tick" style="bottom:350px">5950</span><span class="rw-tick" style="bottom:700px">6300</span><span class="rw-tick" style="bottom:1050px">6650</span></div><div class="rw-ticks r" aria-hidden="true"><span class="rw-tick" style="bottom:0px">5600</span><span class="rw-tick" style="bottom:350px">5950</span><span class="rw-tick" style="bottom:700px">6300</span><span class="rw-tick" style="bottom:1050px">6650</span></div>
-            <span class="rw-name" aria-hidden="true">Kraylus</span>
-            <div class="rw-stand" aria-hidden="true"><h2 class="rw-title" data-text="Kraylus">Kraylus</h2></div>
-            <div class="rw-blue" style="left:90px;top:300px"></div>
-            <div data-note="Payments" data-side="l" class="rw-kcard" style="left:150px;top:560px"><i></i><b>KRAYLUS</b><small>•••• 2026</small></div>
-            <div data-note="Point of sale" data-side="r" class="rw-pos" style="left:600px;top:520px"><span>$24.00</span><i></i><i></i><i></i><b>Tap to pay</b></div>
-            <span class="rw-coin" style="left:480px;top:760px">K</span><span class="rw-coin" style="left:560px;top:840px">K</span><span class="rw-coin" style="left:420px;top:900px">K</span><span class="rw-coin" style="left:760px;top:740px">K</span>
-            <span class="rw-chip " style="left:140px;top:780px;--r:0deg">Payments</span><span class="rw-chip " style="left:150px;top:880px;--r:-3deg">Digital assets</span><span class="rw-chip " style="left:160px;top:980px;--r:2deg">Point of sale</span>
-            </div>
-          </div>
-          <div class="rw-floor rw-real f-build" data-key="build" data-label="How we build">
-      <!-- ========== AGENTIC BUILD ========== -->
-      <section class="section build" id="build">
-        <div class="container">
-          <div class="section-head split">
-            <div>
-              <span class="eyebrow reveal">How we build</span>
-              <h2 class="section-title reveal" style="--delay:.08s">Made quietly,<br /><span class="serif">line by line.</span></h2>
-            </div>
-            <p class="lede reveal" style="--delay:.16s">We design every detail by hand, then build alongside AI agents that write, test and polish with us. Here&#8217;s a small piece of EpistleChat, assembling itself.</p>
-          </div>
-          <div class="card build-demo reveal" role="img" aria-label="Illustration: an agent writes the code for an EpistleChat letter card while the card assembles itself, gets styled and animated, passes its checks and ships.">
-            <div class="bd-bar" aria-hidden="true">
-              <span class="bd-dots"><i></i><i></i><i></i></span>
-              <span class="bd-file">letter-card.html</span>
-              <span class="bd-agent"><i class="bd-pulse"></i><b class="bd-status">Agent · planning</b></span>
-            </div>
-            <div class="bd-body" aria-hidden="true">
-              <pre class="bd-code" data-note="An agent writes the code" data-side="l"><code></code></pre>
-              <div class="bd-preview" data-note="The card builds itself" data-side="r">
-                <div class="bd-card">
-                  <div class="p p-frame"></div>
-                  <h4 class="p p-head">Dear Maya,</h4>
-                  <p class="p p-body">Thank you for every late-night call and every terrible joke.</p>
-                  <span class="p p-seal">S</span>
-                  <span class="p p-btn">Send letter</span>
-                </div>
-                <svg class="bd-cursor" viewBox="0 0 24 24"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4H18Z" fill="#fbeef1" stroke="#1f0711" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </div>
-            </div>
-            <div class="bd-log" aria-hidden="true"><span class="bd-log-line"></span><button class="bd-replay" type="button" tabindex="-1">Replay</button></div>
-          </div>
-        </div>
-      </section>
-            <div class="rw-stand" aria-hidden="true"><span class="rw-title">Agentic</span></div>
-          </div>
-          <div class="rw-floor rw-real f-statement" data-key="statement" data-label="Belief">
-      <!-- ========== STATEMENT ========== -->
-      <section class="statement">
-        <div class="container">
-          <p data-c-rich="home.statement" data-note="What we believe" data-side="r">We believe the best technology is <span data-accent="accent">quiet.</span> It respects your attention, earns your trust, and <span data-accent="accent2">gets out of the way</span> so the people you care about can come through.</p>
-        </div>
-      </section>
-            <div class="rw-stand" aria-hidden="true"><span class="rw-title">Belief</span></div>
-          </div>
-          <div class="rw-floor rw-real f-about" data-key="about" data-label="About">
-      <!-- ========== ABOUT ========== -->
-      <section class="section" id="about">
-        <div class="container">
-          <div class="section-head split">
-            <div>
-              <span class="eyebrow reveal">About us</span>
-              <h2 class="section-title reveal" style="--delay:.08s">Small studio.<br /><span class="serif">Loud standards.</span></h2>
-            </div>
-            <p class="lede reveal" style="--delay:.16s" data-c="home.about_intro">Silent Studios Entertainment is a small, independent team designing and building apps end to end. No investors to please and no ads to sell, just products we'd want on our own home screens.</p>
-          </div>
-
-          <div class="about-grid" data-list="home.values" data-note="Three promises" data-side="l">
-            <article class="card value reveal">
-              <span class="num">01</span>
-              <h3>Craft over volume</h3>
-              <p>We sweat the spacing, the timing of every animation and the words on every button, because that's where trust is built.</p>
-            </article>
-            <article class="card value reveal" style="--delay:.1s">
-              <span class="num">02</span>
-              <h3>Privacy by default</h3>
-              <p>Your conversations are yours. We collect what's needed to make the app work and nothing we'd be uncomfortable explaining.</p>
-            </article>
-            <article class="card value reveal" style="--delay:.2s">
-              <span class="num">03</span>
-              <h3>Built in the open</h3>
-              <p>We share what we're making as we make it. Join the waitlist and you'll hear about it first, with no spam.</p>
-            </article>
-          </div>
-
-          <div class="stats reveal" data-list="home.stats" data-note="By the numbers" data-side="r">
-            <div class="stat"><b data-count="2">0</b><span>Apps in the works</span></div>
-            <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Independent</span></div>
-            <div class="stat"><b>0</b><span>Ads, ever</span></div>
-            <div class="stat"><b>∞</b><span>Cups of coffee</span></div>
-          </div>
-        </div>
-      </section>
-            <div class="rw-stand" aria-hidden="true"><span class="rw-title">About</span></div>
-          </div>
-          <div class="rw-floor rw-real f-contact" data-key="contact" data-label="Contact">
-      <!-- ========== CONTACT ========== -->
-      <section class="section" id="contact" style="padding-top:0">
-        <div class="container contact">
-          <div>
-            <span class="eyebrow reveal">Contact</span>
-            <h2 class="section-title reveal" style="--delay:.08s">Say <span class="serif gradient-text">hello.</span></h2>
-            <p class="lede reveal" style="--delay:.16s" data-c="home.contact_intro">Press, partnerships, feedback or just a kind word. We read everything.</p>
-            <ul data-note="Or reach us directly" data-side="l" class="contact-list reveal" style="--delay:.22s">
-              <li><a href="mailto:support@silentstudios.online">support@silentstudios.online <small>Email →</small></a></li>
-              <li><a href="support.html">Help &amp; FAQs <small>Support →</small></a></li>
-              <li><a href="epistlechat.html#join">EpistleChat waitlist <small>Join →</small></a></li>
-            </ul>
-          </div>
-
-          <form data-note="We read everything" data-side="r" class="card form reveal" id="contact-form" style="--delay:.12s" novalidate>
-            <div class="row-2">
-              <div class="field">
-                <label for="c-name">Name</label>
-                <input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your name" required />
-              </div>
-              <div class="field">
-                <label for="c-email">Email</label>
-                <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-              </div>
-            </div>
-            <div class="field">
-              <label for="c-topic">Topic</label>
-              <select class="select input" id="c-topic" name="topic">
-                <option>General</option>
-                <option>EpistleChat</option>
-                <option>Kraylus</option>
-                <option>Press</option>
-                <option>Partnerships</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="c-msg">Message</label>
-              <textarea class="textarea" id="c-msg" name="message" placeholder="What's on your mind?" required></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit" data-magnetic>Send message <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-            <div class="rw-stand" aria-hidden="true"><span class="rw-title">Hello</span></div>
-          </div>
-          </div>
-        </div>
-        <svg class="rw-links" aria-hidden="true"></svg>
-        <div class="rw-notes" aria-hidden="true"></div>
-        <div class="rw-hero">
-          <a class="hero-badge" href="epistlechat.html#join"><b>NEW</b> <span data-c="home.hero_badge">EpistleChat is coming to the App Store</span> <span aria-hidden="true">→</span></a>
-          <h1 class="display"><span data-c="home.hero_line1">Quietly</span> <em class="gradient-text" data-c="home.hero_line2_italic">crafted</em> <span data-c="home.hero_line2">apps</span> <span data-c="home.hero_line3">that speak up.</span></h1>
-          <p class="lede" data-c="home.hero_intro">Silent Studios Entertainment is an independent studio making calm, beautifully built software. Less noise, more meaning, and the details you feel before you notice them.</p>
-          <div class="hero-actions">
+      <div class="container hero-inner">
+        <a class="hero-badge fade-up" href="epistlechat.html#join">
+          <b>NEW</b> <span data-c="home.hero_badge">EpistleChat is coming to the App Store</span> <span aria-hidden="true">→</span>
+        </a>
+        <h1 class="display">
+          <span class="line"><span data-c="home.hero_line1">Quietly</span></span>
+          <span class="line"><span><em class="gradient-text" data-c="home.hero_line2_italic">crafted</em> <span data-c="home.hero_line2">apps</span></span></span>
+          <span class="line"><span data-c="home.hero_line3">that speak up.</span></span>
+        </h1>
+        <div class="hero-sub">
+          <p class="lede fade-up d1" data-c="home.hero_intro">Silent Studios Entertainment is an independent studio making calm, beautifully built software. Less noise, more meaning, and the details you feel before you notice them.</p>
+          <div class="hero-actions fade-up d2">
             <a class="btn btn-primary" href="epistlechat.html#join" data-magnetic>Get early access <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="#work" data-magnetic>See our apps</a>
           </div>
-          <p class="rw-scroll" aria-hidden="true">Scroll to fly through <i>↓</i></p>
         </div>
-        <div class="rw-caps">
-        <div class="rw-cap" data-key="letters"><span class="eyebrow">EpistleChat · Letters</span><h3><span data-c="home.env_title_1">Some words deserve</span> <span class="serif" data-c="home.env_title_2">more than a bubble.</span></h3><p>Write a real letter with stationery, a wax seal and a bouquet, then send it as a paper plane, a royal scroll or a message in a bottle.</p><a class="btn btn-ghost btn-sm" href="epistlechat.html">Explore letters <span class="arrow" aria-hidden="true">→</span></a></div>
-        <div class="rw-cap" data-key="chats"><span class="eyebrow">EpistleChat · Chats</span><h3>Chats with <span class="serif">personality.</span></h3><p>Message effects, voice notes, doodles and decisions. Press and hold to peek or archive. All end-to-end encrypted.</p><a class="btn btn-ghost btn-sm" href="epistlechat.html">See the chats <span class="arrow" aria-hidden="true">→</span></a></div>
-        <div class="rw-cap" data-key="nearby"><span class="eyebrow">EpistleChat · Offline & Nearby</span><h3>No towers. <span class="serif">No Wi-Fi.</span></h3><p>Chat with people around you over Bluetooth. Messages hop from phone to phone, up to 7 hops, even with zero signal.</p><a class="btn btn-ghost btn-sm" href="epistlechat.html#nearby">Try the mesh <span class="arrow" aria-hidden="true">→</span></a></div>
-        <div class="rw-cap" data-key="kraylus"><span class="eyebrow">Next · on the drawing board</span><h3>Kraylus. <span class="serif">Money, made calm.</span></h3><p>Payments, digital assets and point of sale in one secure place. Still a concept.</p><a class="btn btn-ghost btn-sm" href="kraylus.html">Follow Kraylus <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Design</span><span class="serif">with intent</span><span>EpistleChat</span><span class="serif">Kraylus</span><span>Built in silence</span><span class="serif">made to be felt</span><span>Independent</span><span class="serif">since day one</span>
+        <span>Design</span><span class="serif">with intent</span><span>EpistleChat</span><span class="serif">Kraylus</span><span>Built in silence</span><span class="serif">made to be felt</span><span>Independent</span><span class="serif">since day one</span>
+      </div>
+    </div>
+
+    <!-- ========== ENVELOPE SCROLL SCENE ========== -->
+    <section class="envelope-scene" aria-label="EpistleChat letters">
+      <div class="env-sticky">
+        <div class="env-head">
+          <span class="eyebrow" data-c="home.env_eyebrow">EpistleChat</span>
+          <h2 class="section-title"><span data-c="home.env_title_1">Some words deserve</span><br /><span class="serif gradient-text" data-c="home.env_title_2">more than a bubble.</span></h2>
         </div>
-        <nav class="rw-index" aria-label="Jump to a section"><ol><li><button type="button" data-go="studio"><i></i>Studio</button></li><li><button type="button" data-go="work"><i></i>Our apps</button></li><li><button type="button" data-go="letters"><i></i>Letters</button></li><li><button type="button" data-go="chats"><i></i>Chats</button></li><li><button type="button" data-go="nearby"><i></i>Nearby</button></li><li><button type="button" data-go="kraylus"><i></i>Kraylus</button></li><li><button type="button" data-go="build"><i></i>How we build</button></li><li><button type="button" data-go="statement"><i></i>Belief</button></li><li><button type="button" data-go="about"><i></i>About</button></li><li><button type="button" data-go="contact"><i></i>Contact</button></li></ol></nav>
-        <div class="rw-meter" aria-hidden="true"><span class="rw-dist">0</span> m</div>
+        <div class="envelope">
+          <div class="env-back"></div>
+          <div class="letter">
+            <p class="letter-text" data-c="home.letter_text">Dear you, thank you for every late-night call, every terrible joke and every time you showed up. Some words deserve more than a text bubble, so here they are, sealed in wax.</p>
+            <p class="letter-sign" data-c="home.letter_sign">With love, always</p>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="seal" aria-hidden="true"><span class="half l">S</span><span class="half r">S</span></div>
+        </div>
+        <a class="btn btn-primary env-cta" href="epistlechat.html#join" data-magnetic><span data-c="home.env_cta">Write your first letter</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCTS ========== -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="eyebrow reveal">Our apps</span>
+            <h2 class="section-title reveal" style="--delay:.08s">Two ideas.<br /><span class="serif">One obsession.</span></h2>
+          </div>
+          <p class="lede reveal" style="--delay:.16s" data-c="home.apps_intro">We'd rather ship one thing people love than ten things they forget. Here's what's on our desk right now.</p>
+        </div>
+
+        <div class="products">
+          <article class="card product reveal">
+            <div class="product-top">
+              <div class="app-icon epistle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14Z"/><path d="m7.5 8 4.5 3 4.5-3"/></svg>
+              </div>
+              <span class="status"><i></i> <span data-c="home.epistle_status">Waitlist open</span></span>
+            </div>
+            <h3>EpistleChat</h3>
+            <p data-c="home.epistle_card_text">Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you'll love. Coming soon to the App Store.</p>
+            <a class="btn btn-primary btn-sm" href="epistlechat.html" data-magnetic>Explore EpistleChat <span class="arrow" aria-hidden="true">→</span></a>
+            <div class="mock" aria-hidden="true">
+              <div class="bubble them">Did my letter arrive? 💌</div>
+              <div class="bubble me">Message in a bottle?? It washed up this morning 🌊</div>
+              <div class="bubble them">Next one is a time capsule. No peeking.</div>
+              <div class="bubble them typing"><span></span><span></span><span></span></div>
+            </div>
+          </article>
+
+          <article class="card product reveal" style="--delay:.12s">
+            <div class="product-top">
+              <div class="app-icon kraylus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>
+              </div>
+              <span class="status idle"><i></i> <span data-c="home.kraylus_status">In concept</span></span>
+            </div>
+            <h3>Kraylus</h3>
+            <p data-c="home.kraylus_card_text">Our next big idea: a finance app for payments, digital assets and point of sale, built with the same calm and care. Still on the drawing board.</p>
+            <a class="btn btn-ghost btn-sm" href="kraylus.html" data-magnetic>Follow along <span class="arrow" aria-hidden="true">→</span></a>
+            <div class="blueprint" aria-hidden="true">
+              <div class="orb"><span class="dot"></span></div>
+              <small>KRYL-01 / SKETCH</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STATEMENT ========== -->
+    <section class="statement">
+      <div class="container">
+        <p data-c-rich="home.statement">We believe the best technology is <span data-accent="accent">quiet.</span> It respects your attention, earns your trust, and <span data-accent="accent2">gets out of the way</span> so the people you care about can come through.</p>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="eyebrow reveal">About us</span>
+            <h2 class="section-title reveal" style="--delay:.08s">Small studio.<br /><span class="serif">Loud standards.</span></h2>
+          </div>
+          <p class="lede reveal" style="--delay:.16s" data-c="home.about_intro">Silent Studios Entertainment is a small, independent team designing and building apps end to end. No investors to please and no ads to sell, just products we'd want on our own home screens.</p>
+        </div>
+
+        <div class="about-grid" data-list="home.values">
+          <article class="card value reveal">
+            <span class="num">01</span>
+            <h3>Craft over volume</h3>
+            <p>We sweat the spacing, the timing of every animation and the words on every button, because that's where trust is built.</p>
+          </article>
+          <article class="card value reveal" style="--delay:.1s">
+            <span class="num">02</span>
+            <h3>Privacy by default</h3>
+            <p>Your conversations are yours. We collect what's needed to make the app work and nothing we'd be uncomfortable explaining.</p>
+          </article>
+          <article class="card value reveal" style="--delay:.2s">
+            <span class="num">03</span>
+            <h3>Built in the open</h3>
+            <p>We share what we're making as we make it. Join the waitlist and you'll hear about it first, with no spam.</p>
+          </article>
+        </div>
+
+        <div class="stats reveal" data-list="home.stats">
+          <div class="stat"><b data-count="2">0</b><span>Apps in the works</span></div>
+          <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Independent</span></div>
+          <div class="stat"><b>0</b><span>Ads, ever</span></div>
+          <div class="stat"><b>∞</b><span>Cups of coffee</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section" id="contact" style="padding-top:0">
+      <div class="container contact">
+        <div>
+          <span class="eyebrow reveal">Contact</span>
+          <h2 class="section-title reveal" style="--delay:.08s">Say <span class="serif gradient-text">hello.</span></h2>
+          <p class="lede reveal" style="--delay:.16s" data-c="home.contact_intro">Press, partnerships, feedback or just a kind word. We read everything.</p>
+          <ul class="contact-list reveal" style="--delay:.22s">
+            <li><a href="mailto:support@silentstudios.online">support@silentstudios.online <small>Email →</small></a></li>
+            <li><a href="support.html">Help &amp; FAQs <small>Support →</small></a></li>
+            <li><a href="epistlechat.html#join">EpistleChat waitlist <small>Join →</small></a></li>
+          </ul>
+        </div>
+
+        <form class="card form reveal" id="contact-form" style="--delay:.12s" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-topic">Topic</label>
+            <select class="select input" id="c-topic" name="topic">
+              <option>General</option>
+              <option>EpistleChat</option>
+              <option>Kraylus</option>
+              <option>Press</option>
+              <option>Partnerships</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea class="textarea" id="c-msg" name="message" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" data-magnetic>Send message <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
