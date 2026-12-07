@@ -38,7 +38,7 @@
     {
       "category": "account",
       "question": "Is my data private?",
-      "answer": "Yes. Messages, photos, voice notes and files are end-to-end encrypted, and your encryption keys stay on your device. There's also Face ID lock, two-factor sign-in, screenshot alerts and safer defaults for teen accounts. No ads, and your data is never sold."
+      "answer": "Yes. Messages, photos, voice notes and files are end-to-end encrypted, and your encryption keys stay on your device. There's also Face ID lock, two-factor sign-in, screenshot and screen recording alerts and safer defaults for teen accounts. No ads, and your data is never sold."
     },
     {
       "category": "studio",
