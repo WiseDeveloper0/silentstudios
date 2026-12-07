@@ -439,7 +439,8 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
         {
           email: state.email, device: state.device, app: "EpistleChat",
           referral_code: code, referred_by: ref || undefined, invited_by: invitedBy || undefined,
-          _subject: "EpistleChat waitlist signup",
+          // Platform in the subject so the inbox can sort iOS and Android signups apart.
+          _subject: `EpistleChat waitlist signup (${state.device === "android" ? "Android" : "iOS"})`,
         },
         "ss_waitlist"
       );
