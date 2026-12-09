@@ -229,6 +229,6 @@ content:
     format: json
     fields:
       - { name: title, label: Title, type: string }
-      - { name: updated, label: "Last updated (e.g. 22 November 2026)", type: string }
+      - { name: updated, label: "Status line (e.g. Coming before launch, or Last updated 22 November 2026)", type: string }
       - { name: intro, label: Short summary, type: text }
       - { name: body, label: Terms text, type: rich-text }

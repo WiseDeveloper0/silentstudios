@@ -99,6 +99,5 @@
       const data = {};
       files.forEach((f, i) => (data[f] = parts[i]));
       try { apply(data); } catch (e) { console.error("[SilentStudios] content error", e); }
-    })
-    .finally(() => document.documentElement.classList.remove("cms-loading"));
+    });
 })();

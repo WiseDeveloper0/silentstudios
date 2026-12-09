@@ -178,38 +178,43 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
   });
 })();
 
-/* ---------- Waitlist: one email field, one button ---------- */
+/* ---------- Waitlist: one email field, one button (the hero, and again at the close) ---------- */
 (() => {
-  const root = $("[data-waitlist]");
-  if (!root) return;
-  const form = $("#wl-form", root);
-  const done = $("#wl-done", root);
-  const emailInput = $("#wl-email", root);
-  const err = $("#wl-error", root);
-  const submit = $("#wl-submit", root);
-  const label = submit.innerHTML;
+  const roots = $$("[data-waitlist]");
+  if (!roots.length) return;
 
   // Who sent them here? ?ref=<code> comes from a waitlist friend, ?invite=<username> from the app.
   const params = new URLSearchParams(location.search);
   const store = (k, v) => { try { v ? localStorage.setItem(k, v) : 0; return localStorage.getItem(k) || ""; } catch (_) { return v || ""; } };
   const ref = store("ss_wl_ref", /^[a-z0-9]{8}$/.test(params.get("ref") || "") ? params.get("ref") : "");
   const invitedBy = store("ss_wl_invite", (params.get("invite") || "").replace(/[^A-Za-z0-9_.]/g, "").slice(0, 30));
-  const invited = $("#wl-invited", root);
+  roots.forEach((root) => initWaitlist(root, ref, invitedBy));
+})();
+
+function initWaitlist(root, ref, invitedBy) {
+  const form = $(".wl-form", root);
+  const done = $(".wl-done", root);
+  const emailInput = $(".wl-email", root);
+  const err = $(".wl-error", root);
+  const submit = $(".wl-submit", root);
+  const label = submit.innerHTML;
+
+  const invited = $(".wl-invited", root);
   if (invited && (invitedBy || ref)) {
     invited.textContent = invitedBy ? `@${invitedBy} saved you a seat.` : "A friend saved you a seat.";
     invited.hidden = false;
   }
 
   if (!SITE_CONFIG.waitlistEndpoint) {
-    const note = $("#wl-demo", root);
+    const note = $(".wl-demo", root);
     if (note) note.hidden = false;
   }
 
   // "N people are already waiting": the Worker's running total (no names or emails, just a number),
   // plus anyone who joined before the counter existed. Hidden until it reaches the minimum.
-  const social = $("#wl-social", root);
-  const totalEl = $("#wl-total", root);
-  const totalLabel = $("#wl-total-label", root);
+  const social = $(".wl-social", root);
+  const totalEl = $(".wl-total", root);
+  const totalLabel = $(".wl-total-label", root);
   const minimum = Math.max(0, Number(window.SS_SITE?.waitlist_count_min ?? 10));
   let shownTotal = 0;
   const showTotal = (n) => {
@@ -235,7 +240,44 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
   // After joining, the count includes them.
   root.addEventListener("ss:waitlist-joined", (e) => showTotal(e.detail.total));
 
-  emailInput.addEventListener("input", () => { err.textContent = ""; emailInput.removeAttribute("aria-invalid"); });
+  // "Did you mean …@gmail.com?" for common domain slips. Only a suggestion: submitting again keeps what they typed.
+  const hint = document.createElement("p");
+  hint.className = "wl-hint";
+  hint.setAttribute("role", "status");
+  hint.hidden = true;
+  err.after(hint);
+  let hintedFor = "";
+  const showHint = (email) => {
+    const fix = emailTypoFix(email);
+    hint.hidden = !fix;
+    if (!fix) return false;
+    hint.textContent = "Did you mean ";
+    const use = document.createElement("button");
+    use.type = "button";
+    use.className = "wl-hint-fix";
+    use.textContent = fix;
+    use.onclick = () => { emailInput.value = fix; hint.hidden = true; emailInput.focus(); };
+    hint.append(use, "?");
+    hintedFor = email;
+    return true;
+  };
+  emailInput.addEventListener("blur", () => { const v = emailInput.value.trim(); if (isEmail(v)) showHint(v); });
+
+  emailInput.addEventListener("input", () => { err.textContent = ""; hint.hidden = true; emailInput.removeAttribute("aria-invalid"); });
+
+  // "Change email" after joining: reopen the form with their address, and tell us which one it replaces.
+  let savedEmail = "";
+  let replaces = "";
+  $(".wl-change", root)?.addEventListener("click", () => {
+    replaces = savedEmail;
+    done.hidden = true;
+    form.hidden = false;
+    submit.disabled = false;
+    submit.innerHTML = label;
+    emailInput.value = savedEmail;
+    emailInput.focus();
+    emailInput.select();
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -246,6 +288,8 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
       emailInput.focus();
       return;
     }
+    // First submit with a likely typo: show the suggestion and wait. A second submit goes through as typed.
+    if (email !== hintedFor && showHint(email)) return;
     submit.disabled = true;
     submit.textContent = "Saving your seat…";
     try {
@@ -255,16 +299,21 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
         {
           email, device: "ios", app: "EpistleChat",
           referral_code: code, referred_by: ref || undefined, invited_by: invitedBy || undefined,
-          _subject: "EpistleChat waitlist signup (iOS)",
+          replaces: replaces || undefined,
+          _subject: replaces ? "EpistleChat waitlist: email changed" : "EpistleChat waitlist signup (iOS)",
         },
         "ss_waitlist"
       );
-      $("#wl-done-email", root).textContent = email;
+      savedEmail = email;
+      hint.hidden = true;
+      $(".wl-done-email", root).textContent = email;
+      const letterTo = $(".wl-letter-email", root);
+      if (letterTo) letterTo.textContent = email;
       form.hidden = true;
       done.hidden = false;
+      postLetter(root);
       showReferral(root, code, ref);
       $("h2", done)?.focus();
-      confetti();
     } catch (_) {
       submit.disabled = false;
       submit.innerHTML = label;
@@ -276,12 +325,29 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
       err.append(a, " and we'll add you by hand.");
     }
   });
-})();
+}
+
+// Domains people often mistype, and what they meant.
+const DOMAIN_FIXES = {
+  "gmial.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gmai.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com",
+  "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.com",
+  "yahooo.com": "yahoo.com", "yaho.com": "yahoo.com", "yahoo.co": "yahoo.com",
+  "outlok.com": "outlook.com", "outlook.co": "outlook.com",
+  "iclod.com": "icloud.com", "icoud.com": "icloud.com", "icloud.co": "icloud.com",
+};
+/** The corrected address for a likely domain typo ("gmial.com", "….con"), or "" when it looks fine. */
+function emailTypoFix(email) {
+  const at = email.lastIndexOf("@");
+  if (at < 1) return "";
+  const domain = email.slice(at + 1).toLowerCase();
+  const fixed = DOMAIN_FIXES[domain] || (/\.(con|cmo|ocm|vom)$/.test(domain) ? domain.replace(/\.[a-z]+$/, ".com") : "");
+  return fixed ? email.slice(0, at + 1) + fixed : "";
+}
 
 /** Sign-ups from before the live counter existed (set in the site editor). */
 const waitlistOffset = () => Math.max(0, Math.floor(Number(window.SS_SITE?.waitlist_count_offset) || 0));
 
-/* ---------- Waitlist referrals: link, friend counter, share card ---------- */
+/* ---------- Waitlist referrals: link, friend counter, share ---------- */
 const REFERRAL_GOAL = 3;
 const referralLink = (code) => `https://silentstudios.online/epistlechat?ref=${code}`;
 
@@ -302,50 +368,30 @@ async function referralCode(email) {
 function showReferral(root, code, ref) {
   const url = referralLink(code);
   const shareText = "I just saved my seat for EpistleChat: private chats and beautiful letters. Join me on the waitlist:";
-  const note = $("#wl-share-note", root);
+  const note = $(".wl-share-note", root);
   const say = (msg) => { if (note) note.textContent = msg; };
-  $("#wl-ref-url", root).value = url;
+  $(".wl-ref-url", root).value = url;
 
-  const copy = $("#wl-ref-copy", root);
-  copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(url); }
-    catch (_) { const i = $("#wl-ref-url", root); i.select(); document.execCommand("copy"); }
-    copy.textContent = "Copied!";
-    setTimeout(() => { copy.textContent = "Copy"; }, 1600);
-  };
-
-  const open = (href) => window.open(href, "_blank", "noopener");
-  $$("[data-share]", root).forEach((b) => (b.onclick = async () => {
-    const kind = b.dataset.share;
-    if (kind === "x") return open(`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(url)}`);
-    if (kind === "whatsapp") return open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`);
-    if (kind === "imessage") { location.href = `sms:?&body=${encodeURIComponent(`${shareText} ${url}`)}`; return; }
-
-    // Instagram Stories: hand the 9:16 card to the share sheet; otherwise download it.
-    const blob = await shareCard(code);
-    if (!blob) return say("Couldn't draw the card in this browser. Copy the link instead.");
-    const file = new File([blob], "epistlechat-invite.png", { type: "image/png" });
-    if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: `${shareText} ${url}` }); say("Pick Instagram → Story, then add a link sticker with your link."); }
-      catch (_) { /* dismissed */ }
-      return;
+  // One Share button: the system share sheet where there is one, otherwise copy the link.
+  const share = $(".wl-ref-share", root);
+  share.onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: "EpistleChat", text: shareText, url }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
     }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    say("Card saved! Post it to your Instagram Story and add a link sticker with your link.");
-  }));
+    try { await navigator.clipboard.writeText(url); }
+    catch (_) { const i = $(".wl-ref-url", root); i.select(); document.execCommand("copy"); }
+    say("Link copied. Paste it anywhere you talk to your people.");
+  };
 
   // Friend counter (only when the referral Worker is connected).
   const endpoint = SITE_CONFIG.referralEndpoint.replace(/\/+$/, "");
   if (!endpoint) return;
-  const meter = $("#wl-ref-meter", root);
+  const meter = $(".wl-ref-meter", root);
   const render = (count) => {
     meter.hidden = false;
     $$(".wl-ref-dots i", meter).forEach((d, i) => d.classList.toggle("on", i < count));
-    $("#wl-ref-count", meter).textContent = count >= REFERRAL_GOAL
+    $(".wl-ref-count", meter).textContent = count >= REFERRAL_GOAL
       ? "Bouquet unlocked. You're skipping the line!"
       : `${count} of ${REFERRAL_GOAL} friends joined`;
   };
@@ -363,7 +409,7 @@ function showReferral(root, code, ref) {
       // Only new sign-ups get a number (re-joining with the same email keeps quiet).
       if (!d?.new || !Number(d.position)) return;
       const place = Number(d.position) + waitlistOffset();
-      const pos = $("#wl-position", root);
+      const pos = $(".wl-position", root);
       if (pos) { pos.textContent = `You're #${place.toLocaleString()} in line.`; pos.hidden = false; }
       root.dispatchEvent(new CustomEvent("ss:waitlist-joined", { detail: { total: place } }));
     })
@@ -373,149 +419,40 @@ function showReferral(root, code, ref) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 }
 
-// 1080×1920 Instagram-Story card: a wax-sealed envelope under the indigo lamp, and the invite link.
-function shareCard(code) {
-  const W = 1080, H = 1920;
-  const c = document.createElement("canvas");
-  c.width = W; c.height = H;
-  const ctx = c.getContext("2d");
-  if (!ctx) return Promise.resolve(null);
-  const serif = '"Bodoni Moda", "Didot", Georgia, serif';
-  const sans = '"Hanken Grotesk", -apple-system, system-ui, sans-serif';
-
-  ctx.fillStyle = "#07060d"; ctx.fillRect(0, 0, W, H);
-  // Pigeonholes
-  const cw = 150, ch = 105, gap = 10;
-  for (let y = gap; y < H; y += ch + gap) {
-    for (let x = gap - 40; x < W; x += cw + gap) {
-      const g = ctx.createLinearGradient(0, y, 0, y + ch);
-      g.addColorStop(0, "#030208"); g.addColorStop(1, "#14111f");
-      ctx.fillStyle = g; ctx.fillRect(x, y, cw, ch);
+/* ---------- The visitor's envelope: postmarked with their place in line once it's known ---------- */
+function postLetter(root) {
+  const letter = $(".wl-letter", root);
+  if (!letter) return;
+  // CSS writes the address and presses the seal (done by ~2.1s); the stamp waits for both.
+  const sealedAt = performance.now() + (reduceMotion ? 0 : 2100);
+  let posted = false;
+  const post = (place) => {
+    if (posted) return;
+    posted = true;
+    const date = $(".pm-date", letter);
+    if (date && place) {
+      date.textContent = `#${place.toLocaleString()}`;
+      date.closest(".postmark").classList.add("has-place");
     }
-  }
-  // The lamp
-  const glow = ctx.createRadialGradient(W / 2, 780, 40, W / 2, 780, 820);
-  glow.addColorStop(0, "rgba(110,102,255,0.55)"); glow.addColorStop(1, "rgba(110,102,255,0)");
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-  const shade = ctx.createLinearGradient(0, 1050, 0, H);
-  shade.addColorStop(0, "rgba(7,6,13,0)"); shade.addColorStop(0.35, "rgba(7,6,13,0.92)"); shade.addColorStop(1, "#07060d");
-  ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "rgba(239,230,214,0.78)";
-  ctx.font = `600 34px ${sans}`;
-  ctx.fillText("E P I S T L E C H A T", W / 2, 300);
-
-  // Envelope
-  ctx.save();
-  ctx.translate(W / 2, 800);
-  ctx.rotate(-0.04);
-  const ew = 700, eh = 470;
-  ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 70; ctx.shadowOffsetY = 30;
-  ctx.fillStyle = "#f1e8d7";
-  roundRect(ctx, -ew / 2, -eh / 2, ew, eh, 10); ctx.fill();
-  ctx.shadowColor = "transparent";
-  ctx.fillStyle = "#e0d5bf";
-  ctx.beginPath(); ctx.moveTo(-ew / 2, -eh / 2); ctx.lineTo(ew / 2, -eh / 2); ctx.lineTo(0, 50); ctx.closePath(); ctx.fill();
-  // Wax seal
-  const seal = ctx.createRadialGradient(-20, 30, 8, 0, 50, 92);
-  seal.addColorStop(0, "#7f78ff"); seal.addColorStop(0.6, "#3d33c9"); seal.addColorStop(1, "#241c86");
-  ctx.fillStyle = seal;
-  ctx.beginPath();
-  for (let i = 0; i <= 28; i++) {
-    const a = (i / 28) * Math.PI * 2, r = 84 + (i % 2 ? 5 : -2);
-    ctx.lineTo(Math.cos(a) * r, 50 + Math.sin(a) * r);
-  }
-  ctx.fill();
-  ctx.fillStyle = "rgba(236,234,255,0.92)";
-  ctx.font = `italic 600 64px ${serif}`;
-  ctx.fillText("E", 0, 72);
-  ctx.restore();
-
-  ctx.fillStyle = "#efe6d6";
-  ctx.font = `500 96px ${serif}`;
-  ctx.fillText("I saved my seat.", W / 2, 1260);
-  ctx.font = `italic 400 52px ${serif}`;
-  ctx.fillStyle = "#aaa5ff";
-  ctx.fillText("Private chats. Beautiful letters.", W / 2, 1340);
-
-  ctx.font = `500 40px ${sans}`;
-  ctx.fillStyle = "rgba(239,230,214,0.74)";
-  ctx.fillText("Join me on the waitlist", W / 2, 1470);
-
-  // Link pill
-  const link = referralLink(code).replace("https://", "");
-  ctx.font = `600 36px ${sans}`;
-  const pw = Math.min(W - 120, ctx.measureText(link).width + 90);
-  ctx.fillStyle = "#efe6d6";
-  roundRect(ctx, (W - pw) / 2, 1520, pw, 96, 48); ctx.fill();
-  ctx.fillStyle = "#07060d";
-  ctx.fillText(link, W / 2, 1581, W - 160);
-
-  return new Promise((res) => c.toBlob(res, "image/png"));
-}
-
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
-/* ---------- Confetti (tiny, dependency-free) ---------- */
-function confetti() {
-  if (reduceMotion) return;
-  const c = document.createElement("canvas");
-  c.className = "confetti";
-  document.body.appendChild(c);
-  const ctx = c.getContext("2d");
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
-  ctx.scale(dpr, dpr);
-  const colors = ["#efe6d6", "#aaa5ff", "#6e66ff", "#3d33c9", "#ffffff"];
-  const parts = Array.from({ length: 140 }, () => ({
-    x: innerWidth / 2, y: innerHeight * 0.45,
-    vx: (Math.random() - 0.5) * 16, vy: Math.random() * -16 - 4,
-    s: Math.random() * 6 + 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
-    c: colors[(Math.random() * colors.length) | 0],
-  }));
-  const t0 = performance.now();
-  const tick = (t) => {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    parts.forEach((p) => {
-      p.vy += 0.45; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
-      ctx.restore();
-    });
-    if (t - t0 < 2800) requestAnimationFrame(tick); else c.remove();
+    setTimeout(() => letter.classList.add("posted"), Math.max(0, sealedAt - performance.now()));
   };
-  requestAnimationFrame(tick);
+  // Only new sign-ups get a number; without one (or if the Worker is slow), it's stamped "SEALED".
+  root.addEventListener("ss:waitlist-joined", (e) => post(e.detail.total), { once: true });
+  setTimeout(() => post(0), reduceMotion ? 1500 : 4000);
 }
 
-/* ---------- Support: search + filter (Airbnb-inspired) ---------- */
+/* ---------- Support: search ---------- */
 (() => {
   const root = $("#support");
   if (!root) return;
   const input = $("#faq-search", root);
-  const chips = $$(".chip", root);
   const items = $$(".faq-item", root);
   const empty = $(".empty", root);
   const count = $(".result-count", root);
-  let filter = "all";
 
   items.forEach((it) => {
     const q = $("summary .q", it), a = $(".answer", it);
     it._q = q.textContent; it._a = a.innerHTML;
-  });
-  chips.forEach((chip) => {
-    const f = chip.dataset.filter;
-    const n = f === "all" ? items.length : items.filter((i) => i.dataset.cat === f).length;
-    const span = $(".count", chip);
-    if (span) span.textContent = n;
   });
 
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -528,9 +465,7 @@ function confetti() {
     let shown = 0;
     items.forEach((it) => {
       const plainA = it._a.replace(/<[^>]+>/g, "");
-      const matchCat = filter === "all" || it.dataset.cat === filter;
-      const matchText = !lower || it._q.toLowerCase().includes(lower) || plainA.toLowerCase().includes(lower);
-      const show = matchCat && matchText;
+      const show = !lower || it._q.toLowerCase().includes(lower) || plainA.toLowerCase().includes(lower);
       it.hidden = !show;
       $("summary .q", it).innerHTML = highlight(it._q.replace(/</g, "&lt;"), term);
       $(".answer", it).innerHTML = term ? highlight(plainA.replace(/</g, "&lt;"), term) : it._a;
@@ -543,14 +478,6 @@ function confetti() {
 
   input.addEventListener("input", apply);
   $("#faq-form", root).addEventListener("submit", (e) => { e.preventDefault(); apply(); });
-  chips.forEach((chip) =>
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
-      chip.setAttribute("aria-pressed", "true");
-      filter = chip.dataset.filter;
-      apply();
-    })
-  );
   // "/" focuses search
   addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {

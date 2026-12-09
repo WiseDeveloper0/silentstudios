@@ -1,17 +1,17 @@
 {
   "hero_badge": "Coming to the App Store",
-  "hero_line1": "Quietly",
-  "hero_line2_italic": "crafted",
-  "hero_line2": "apps",
-  "hero_line3": "that speak up.",
+  "hero_line1": "We build apps",
+  "hero_line2_italic": "for the people",
+  "hero_line2": "",
+  "hero_line3": "you'd write to.",
   "hero_intro": "Silent Studios Entertainment is an independent studio making calm, beautifully built software. Less noise, more meaning, and the details you feel before you notice them.",
   "apps_intro": "We'd rather ship one thing people love than ten things they forget. Here's what's on our desk right now.",
   "epistle_status": "Waitlist open",
-  "epistle_card_text": "Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you'll love. Coming soon to the App Store.",
+  "epistle_card_text": "Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you'll love. Coming to the App Store.",
   "kraylus_status": "In concept",
   "kraylus_card_text": "Our next big idea: a finance app for payments, digital assets and point of sale, built with the same calm and care. Still on the drawing board.",
-  "statement": "We believe the best technology is *quiet.* It respects your attention, earns your trust, and _gets out of the way_ so the people you care about can come through.",
-  "about_intro": "Silent Studios Entertainment is a small, independent team designing and building apps end to end. No investors to please and no ads to sell, just products we'd want on our own home screens.",
+  "statement": "Most apps compete for your attention. We'd rather you spent it on *someone else:* the friend who'd love a letter, the group chat that _finally makes a plan._",
+  "about_intro": "Silent Studios Entertainment is a small, independent team that designs and builds every app end to end, and only ships what we'd keep on our own home screens.",
   "values": [
     {
       "title": "Craft over volume",
@@ -45,9 +45,9 @@
     }
   ],
   "env_eyebrow": "EpistleChat",
-  "env_title_1": "Some words deserve",
-  "env_title_2": "more than a bubble.",
-  "letter_text": "Dear you, thank you for every late-night call, every terrible joke and every time you showed up. Some words deserve more than a text bubble, so here they are, sealed in wax.",
+  "env_title_1": "Our first app is a messenger",
+  "env_title_2": "with wax seals.",
+  "letter_text": "Dear you, thank you for every late-night call, every terrible joke and every time you showed up. I wanted you to have it on paper, so here it is, sealed in wax.",
   "letter_sign": "With love, always",
   "env_cta": "Write your first letter",
   "contact_intro": "Press, partnerships, feedback or just a kind word. We read everything."

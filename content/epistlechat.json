@@ -1,5 +1,5 @@
 {
-  "status": "Coming soon to the App Store",
+  "status": "Coming to the App Store",
   "tagline": "Private chats. Beautiful letters.",
   "intro": "EpistleChat is an end-to-end encrypted messenger for iPhone that makes talking to your people feel personal again: chats full of personality, letters worth keeping, and communities you'll want to spend time in.",
   "highlights": [
@@ -11,7 +11,7 @@
   "waitlist_title": "Be first in line",
   "waitlist_text": "Drop your email and we'll ping you the moment EpistleChat is ready to pre-download on the App Store.",
   "hero_screenshot": "assets/epistle/letters.webp",
-  "letters_title": "Letters, reimagined.",
+  "letters_title": "Letters that make an entrance.",
   "letters_intro": "Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.",
   "letters_screenshot": "assets/epistle/new-letter.webp",
   "styles": [
@@ -69,38 +69,18 @@
       "text": "Every flower in the bouquet says something."
     },
     {
-      "emoji": "🦫",
-      "title": "Delivered by Pip",
-      "text": "Let Pip the capybara carry it by paper plane or by slow boat."
-    },
-    {
       "emoji": "🗝️",
       "title": "Keepsakes",
       "text": "Letters you receive are saved, so the important words stay."
     }
   ],
-  "chat_title": "Chats with personality.",
+  "chat_title": "Chats that sound like your friends.",
   "chat_intro": "Everyday messages, with the fun turned back on.",
   "features": [
-    {
-      "icon": "sparkle",
-      "title": "Message effects",
-      "text": "Confetti, Fire, Ice, Disco, Invisible Ink, or wrapped as a Present."
-    },
-    {
-      "icon": "archive",
-      "title": "Archive & peek",
-      "text": "Press and hold any chat to peek at its latest messages without opening it, then pin, archive or delete it. Archived chats wait in their own folder and come back when there's a new message."
-    },
     {
       "icon": "pen",
       "title": "Draw together",
       "text": "Doodle with each other right on the chat background."
-    },
-    {
-      "icon": "mic",
-      "title": "Voice, photos & polls",
-      "text": "Voice messages, photos, polls, reactions and @mentions."
     },
     {
       "icon": "smile",
@@ -120,13 +100,13 @@
   ],
   "groups": [
     {
-      "emoji": "🗳️",
-      "title": "Plan things together",
-      "text": "Stop the endless \"so when are we meeting?\" thread.",
+      "emoji": "🏠",
+      "title": "Communities & Lounges",
+      "text": "Places you'll actually want to hang out.",
       "points": [
-        "Decision cards find a time that works for the group",
-        "Vote in order of preference, or rule options out",
-        "Split a bill, right in the chat"
+        "Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club",
+        "Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window",
+        "Host a Stage where the audience raises a hand to speak"
       ]
     },
     {
@@ -137,29 +117,6 @@
         "Send for \"Later\": it waits until their quiet hours are over",
         "Mark something urgent when it really matters",
         "Soft read receipts that don't put pressure on anyone"
-      ]
-    },
-    {
-      "emoji": "🏠",
-      "title": "Communities & Lounges",
-      "text": "Places you'll actually want to hang out.",
-      "points": [
-        "Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club",
-        "Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window",
-        "Host a Stage where the audience raises a hand to speak",
-        "Add bots to keep things running"
-      ]
-    },
-    {
-      "emoji": "✨",
-      "title": "Be yourself",
-      "text": "A profile that actually feels like you.",
-      "points": [
-        "Animated avatar decorations and profile frames",
-        "Styled display names with custom fonts and gradients",
-        "Pocket Notes: a short status that fades after 24 hours",
-        "Link Spotify, Steam, PlayStation, AniList, Twitch and more",
-        "Show as Active, Sleep, Do Not Disturb, or appear offline"
       ]
     }
   ],

@@ -238,10 +238,10 @@
 .am-tabs svg { width: 2.3em; height: 2.3em; }
 .am-tabs span.on { background: rgba(108,92,231,0.12); color: var(--purple); }
 
-/* List rows slide in */
-.phone.reveal .am-list li { opacity: 0; transform: translateX(-1.5em); }
-.phone.reveal.in .am-list li { animation: rowIn 0.6s var(--ease-out) forwards; animation-delay: calc(0.5s + var(--i) * 0.12s); }
-@keyframes rowIn { to { opacity: 1; transform: none; } }
+/* List rows fade and brighten in place, like the room's light (nothing slides) */
+.phone.reveal .am-list li { opacity: 0; filter: brightness(0.55); }
+.phone.reveal.in .am-list li { animation: rowIn 0.9s var(--ease-out) forwards; animation-delay: calc(0.5s + var(--i) * 0.12s); }
+@keyframes rowIn { to { opacity: 1; filter: none; } }
 
 /* Conversation */
 .app-mock.convo {
@@ -278,12 +278,12 @@
 .am-input .mic { width: 4.4em; height: 4.4em; border-radius: 50%; background: var(--purple); color: #fff; display: grid; place-items: center; box-shadow: 0 0.5em 1.2em rgba(108,92,231,0.4); }
 .am-input .mic svg { width: 2em; height: 2em; }
 
-/* Conversation messages pop in one by one */
-.phone.reveal .am-thread > * { opacity: 0; transform: translateY(1.2em) scale(0.96); }
-.phone.reveal.in .am-thread > * { animation: msgPop 0.55s var(--ease-spring) forwards; animation-delay: calc(0.6s + var(--i) * 0.45s); }
-@keyframes msgPop { to { opacity: 1; transform: none; } }
+/* Conversation messages fade and brighten in place, one by one (the spring belongs to the seal alone) */
+.phone.reveal .am-thread > * { opacity: 0; filter: brightness(0.55); }
+.phone.reveal.in .am-thread > * { animation: msgPop 0.8s var(--ease-out) forwards; animation-delay: calc(0.6s + var(--i) * 0.45s); }
+@keyframes msgPop { to { opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .phone.reveal .am-thread > *, .phone.reveal .am-list li { opacity: 1; transform: none; animation: none; }
+  .phone.reveal .am-thread > *, .phone.reveal .am-list li { opacity: 1; filter: none; animation: none; }
 }
 
 /* ---------- Conversation, matched to the app (ConversationView, VoiceBubble, DecisionCard). 1em = 10pt ---------- */
@@ -436,6 +436,15 @@
   border: 1px solid var(--mline); box-shadow: 0 30px 80px -30px rgba(51,255,115,0.25), inset 0 0 60px rgba(51,255,115,0.04);
   font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--mg);
 }
+/* A deliberate scene change: as the bay arrives the lamp dims and the room goes dark, then the
+   terminal powers on and its green is the only light. room.js adds .scene; .lit comes as you reach it. */
+.mesh-sec.scene { transition: background-color 1.4s var(--ease-out); }
+.mesh-sec.scene.lit { background-color: #030207; }
+.mesh-sec.scene.lit::before { opacity: 0; transition-duration: 1.4s; }
+.mesh-sec.scene .mesh-term { transition: border-color 1.2s var(--ease-out) 1.2s, box-shadow 1.6s var(--ease-out) 1.2s; }
+.mesh-sec.scene .mesh-term > * { transition: opacity 0.9s var(--ease-out) 1.3s; }
+.mesh-sec.scene:not(.lit) .mesh-term { border-color: rgba(51,255,115,0.08); box-shadow: 0 30px 80px -30px rgba(51,255,115,0), inset 0 0 60px rgba(51,255,115,0); }
+.mesh-sec.scene:not(.lit) .mesh-term > * { opacity: 0.22; }
 /* Faint scanlines, like the app's terminal look */
 .mesh-term::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
 .mesh-bar { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.08em; }
@@ -463,6 +472,13 @@
 .mesh-input input::placeholder { color: rgba(158,255,184,0.6); }
 .mesh-input button { padding: 4px 12px; border-radius: 7px; border: 0; background: var(--ma); color: var(--mbg); font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; cursor: pointer; }
 .mesh-input button:focus-visible, .mesh-burn:focus-visible { outline: 2px solid var(--mg); outline-offset: 2px; }
+/* Touch: 16px stops iOS zooming into the field; the buttons get a full fingertip */
+@media (pointer: coarse) {
+  .mesh-input { padding: 4px 4px 4px 12px; }
+  .mesh-input input { font-size: 16px; min-height: 44px; }
+  .mesh-input button { min-height: 44px; min-width: 64px; font-size: 14px; border-radius: 8px; }
+  .mesh-burn { min-height: 44px; padding: 0 16px; font-size: 13px; }
+}
 .mesh-note { margin: 8px 2px 0; font-size: 12px; color: rgba(158,255,184,0.62); }
 .mesh-term.burning { animation: meshBurn 0.7s steps(6) 1; }
 @keyframes meshBurn { 0% { filter: none; } 30% { filter: hue-rotate(-80deg) saturate(3) contrast(1.4); transform: translateX(-2px); } 60% { filter: brightness(0.2); transform: translateX(2px); } 100% { filter: none; transform: none; } }
@@ -568,3 +584,6 @@
 .nx-dec-btn { text-align: center; padding: 0.5em; border-radius: 1em; background: #30B0C7; color: #fff; font-size: 1.4em; font-weight: 600; }
 
 .nx-convo .x-row.card { background: none; box-shadow: none; }
+
+/* Looping details (ink nib, halo, hint) rest while their phones are off screen (room.js toggles .resting) */
+.phone-pair.resting * { animation-play-state: paused !important; }
