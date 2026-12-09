@@ -1,7 +1,7 @@
 /* ==========================================================
    EpistleChat page — interactive effects
-   Floating letters, delivery-style animations, message-effects
-   playground and scroll-linked phones. Works with mouse and touch.
+   Message-effects playground, long-press peek and the Nearby
+   mesh simulator. Works with mouse and touch.
    ========================================================== */
 
 (window.SS_CONTENT_READY || Promise.resolve()).then(() => {
@@ -41,92 +41,6 @@
       s.addEventListener("animationend", () => s.remove());
     }
   }
-
-  /* ---------- Floating letters & flowers in the hero ---------- */
-  (() => {
-    const hero = $(".page-hero");
-    if (!hero || reduce) return;
-    const layer = document.createElement("div");
-    layer.className = "float-layer";
-    layer.setAttribute("aria-hidden", "true");
-    hero.prepend(layer);
-    const EMOJI = ["💌", "✉️", "🌸", "💐", "🫧", "✨", "📜", "🌷", "🕊️", "💜"];
-    const n = innerWidth < 700 ? 9 : 16;
-    for (let i = 0; i < n; i++) {
-      const e = document.createElement("span");
-      e.className = "float-emoji";
-      e.textContent = EMOJI[i % EMOJI.length];
-      e.style.setProperty("--x", `${rand(2, 96)}%`);
-      e.style.setProperty("--s", `${rand(18, 38)}px`);
-      e.style.setProperty("--d", `${rand(14, 26)}s`);
-      e.style.setProperty("--delay", `${-rand(0, 26)}s`);
-      e.style.setProperty("--sway", `${rand(-80, 80)}px`);
-      e.style.setProperty("--rot", `${rand(-40, 40)}deg`);
-      e.addEventListener("pointerdown", (ev) => {
-        ev.stopPropagation();
-        const r = e.getBoundingClientRect(), lr = layer.getBoundingClientRect();
-        burst(layer, { x: r.left - lr.left + r.width / 2, y: r.top - lr.top + r.height / 2, items: ["✨", "💖", "🌸", "💫"], count: 10, spread: 80 });
-        e.classList.add("popped");
-        setTimeout(() => {
-          e.classList.remove("popped");
-          e.style.setProperty("--x", `${rand(2, 96)}%`);
-        }, 700);
-      });
-      layer.appendChild(e);
-    }
-  })();
-
-  /* ---------- Delivery styles: each one plays its own animation ---------- */
-  (() => {
-    const cards = $$(".style-card");
-    if (!cards.length || reduce) return;
-    const kind = (name) => {
-      const n = name.toLowerCase();
-      if (n.includes("plane")) return "plane";
-      if (n.includes("bottle")) return "bottle";
-      if (n.includes("scroll")) return "scroll";
-      if (n.includes("capsule") || n.includes("time")) return "capsule";
-      if (n.includes("museum")) return "museum";
-      if (n.includes("letter")) return "letter";
-      return "generic";
-    };
-    const BITS = {
-      letter: ["💌", "❤️", "💗"],
-      scroll: ["🎺", "✨", "🎶", "👑"],
-      bottle: ["🫧", "🫧", "💧", "🌊"],
-      plane: ["☁️", "💨"],
-      capsule: ["🔒", "⏳", "✨"],
-      museum: ["✨", "🖼️", "⭐"],
-      generic: ["✨", "💫"],
-    };
-    const play = (card) => {
-      if (card.classList.contains("playing")) return;
-      const type = card.dataset.anim;
-      card.classList.add("playing", `anim-${type}`);
-      const sw = $(".sw", card);
-      const r = sw.getBoundingClientRect(), cr = card.getBoundingClientRect();
-      const x = r.left - cr.left + r.width / 2, y = r.top - cr.top + r.height / 2;
-      setTimeout(() => burst(card, { x, y, items: BITS[type], count: type === "bottle" ? 12 : 10, spread: 110, up: type === "bottle" ? 50 : 20, gravity: type !== "bottle" }), type === "plane" ? 700 : 250);
-      setTimeout(() => card.classList.remove("playing", `anim-${type}`), 1600);
-    };
-    cards.forEach((card) => {
-      card.dataset.anim = kind($("h3", card)?.textContent || "");
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `Play the ${$("h3", card)?.textContent || ""} animation`);
-      card.addEventListener("click", () => play(card));
-      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(card); } });
-      if (fine) card.addEventListener("pointerenter", () => play(card));
-    });
-    // Play them all in sequence the first time the grid scrolls into view
-    const grid = cards[0].parentElement;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      cards.forEach((c, i) => setTimeout(() => play(c), 600 + i * 420));
-    }, { threshold: 0.4 });
-    io.observe(grid);
-  })();
 
   /* ---------- Message effects playground ----------
      A direct port of EpistleChat/Chat/MessageEffects.swift: the same tile art, bubble styles,
@@ -1020,35 +934,4 @@
     input.addEventListener("focus", stopDemo);
   })();
 
-  /* ---------- Phones move with the scroll ---------- */
-  (() => {
-    const phones = $$(".phone");
-    if (!phones.length || reduce) return;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const mid = innerHeight / 2;
-      phones.forEach((p, i) => {
-        const r = p.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > innerHeight + 200) return;
-        const k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - mid) / innerHeight));
-        const dir = i % 2 ? 1 : -1;
-        p.style.setProperty("--py", `${k * 60 * dir}px`);
-        if (!fine) p.style.setProperty("--ry", `${k * 18 * dir}deg`);
-      });
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
-  })();
-
-  /* ---------- Feature group emojis bounce when they appear ---------- */
-  (() => {
-    if (reduce) return;
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      e.target.classList.add("bounce");
-    }), { threshold: 0.6 });
-    $$(".group-emoji, .extra-emoji").forEach((el) => io.observe(el));
-  })();
 });

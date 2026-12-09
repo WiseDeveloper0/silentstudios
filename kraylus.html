@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Kraylus · Silent Studios Entertainment</title>
-  <meta name="description" content="Kraylus is the next app from Silent Studios Entertainment: one calm, secure place for payments, digital assets and point of sale. Currently in concept." />
-  <meta name="theme-color" content="#1f0711" />
+  <meta name="description" content="Kraylus is the next app from Silent Studios Entertainment: payments, digital assets and point of sale, in the concept stage." />
+  <meta name="theme-color" content="#07060d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <script>document.documentElement.classList.add("cms-loading");setTimeout(function(){document.documentElement.classList.remove("cms-loading")},2500)</script>
 </head>
@@ -18,68 +18,56 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
+      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
       <ul class="nav-links" id="nav-links">
-        <li class="nav-pill" aria-hidden="true"></li>
-        <li><a href="epistlechat.html">EpistleChat <span class="tag live">Soon</span></a></li>
-        <li><a href="kraylus.html" aria-current="page">Kraylus <span class="tag">Concept</span></a></li>
+        <li><a href="epistlechat.html">EpistleChat</a></li>
+        <li><a href="kraylus.html" aria-current="page">Kraylus</a></li>
         <li><a href="support.html">Support</a></li>
+        <li class="mobile-cta"><a href="epistlechat.html#join">Join the waitlist</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" href="epistlechat.html#join" data-magnetic>Join waitlist</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <a class="btn btn-lamp btn-sm nav-cta" href="epistlechat.html#join">Join the waitlist</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="glow cyan" aria-hidden="true"></div>
+    <section class="wall-scene page-hero" data-lamp="80,20" aria-labelledby="hero-title">
+      <div class="wall" data-seed="41" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
       <div class="container">
-        <span class="status idle fade-up"><i></i> <span data-c="kraylus.status">Not yet in development</span></span>
-        <h1 class="display fade-up d1">Kraylus<span class="serif" style="color:var(--cyan-300)">.</span></h1>
-        <p class="tagline cyan fade-up d1" data-c="kraylus.tagline">Money, minus the noise.</p>
-        <p class="lede fade-up d2" data-c="kraylus.intro">Kraylus is our next app: one calm, secure place to pay, get paid and manage your money, from everyday payments and digital assets to a point of sale for your business. It's still on the drawing board, and we'll share more as it takes shape.</p>
-        <div class="hero-actions fade-up d3" style="margin-top:28px">
-          <a class="btn btn-primary" href="index.html#contact" data-magnetic>Get in touch <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="epistlechat.html" data-magnetic>See EpistleChat</a>
+        <h1 class="display" id="hero-title">Kraylus<em>.</em></h1>
+        <p class="tagline" data-c="kraylus.tagline">Money, minus the noise.</p>
+        <span class="status-line" data-c="kraylus.status">Not yet in development</span>
+        <p class="lede" data-c="kraylus.intro">Kraylus is our next app: one calm, secure place to pay, get paid and manage your money, from everyday payments and digital assets to a point of sale for your business. It's still on the drawing board, and we'll share more as it takes shape.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lamp" href="index.html#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="epistlechat.html">See EpistleChat</a>
         </div>
       </div>
     </section>
-
-    <section class="section" style="padding-top:20px;padding-bottom:0">
+    <section class="bay left" aria-labelledby="explore-title">
+      <div class="rail" aria-hidden="true"><span>On the drawing board</span></div>
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">💳 The idea</span>
-          <h2 class="section-title reveal" style="--delay:.08s" data-c="kraylus.explore_title">What we&#x27;re exploring</h2>
-        </div>
-        <div class="features five" data-list="kraylus.explore">
-          <article class="card feature reveal" style="--delay:0.00s"><div class="ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div><h3>Send &amp; receive</h3><p>Pay friends, split costs and get paid in a couple of taps.</p></article>
-          <article class="card feature reveal" style="--delay:0.08s"><div class="ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 9.5h17M16 14h1.5"/><path d="M6 6l9-2.5 1 2.5"/></svg></div><h3>One wallet</h3><p>Your balances and payments together, easy to read at a glance.</p></article>
-          <article class="card feature reveal" style="--delay:0.16s"><div class="ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.9 0 2.8 5.2 1.4 5.2 4.2 0 1.2-1.2 1.9-2.7 1.9-1.2 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/></svg></div><h3>Digital assets</h3><p>Buy, hold and keep track of crypto alongside your everyday money.</p></article>
-          <article class="card feature reveal" style="--delay:.24s"><div class="ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg></div><h3>Point of sale</h3><p>Turn your phone into a checkout and take payments at your shop, café or market stall.</p></article>
-          <article class="card feature reveal" style="--delay:0.24s"><div class="ic cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 3 7.6 7 9.5 4-1.9 7-5.2 7-9.5V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div><h3>Security first</h3><p>The same privacy-first standard as everything we build. Your money, your data.</p></article>
-        </div>
+        <div class="bay-head stack"><h2 class="title" id="explore-title" data-c="kraylus.explore_title">What we&#x27;re exploring</h2></div>
+        <ul class="ledger" data-list="kraylus.explore">
+          <li><h3>Send &amp; receive</h3><p>Pay friends, split costs and get paid in a couple of taps.</p></li>
+          <li><h3>One wallet</h3><p>Your balances and payments together, easy to read at a glance.</p></li>
+          <li><h3>Digital assets</h3><p>Buy, hold and keep track of crypto alongside your everyday money.</p></li>
+          <li><h3>Point of sale</h3><p>Turn your phone into a checkout and take payments at your shop, café or market stall.</p></li>
+          <li><h3>Security first</h3><p>The same privacy-first standard as everything we build. Your money, your data.</p></li>
+        </ul>
       </div>
     </section>
-
-    <section class="section">
-      <div class="container epistle-layout" style="align-items:start">
-        <div class="card reveal" style="padding:clamp(20px,3vw,28px)">
-          <div class="blueprint" aria-hidden="true">
-            <div class="orb"><span class="dot"></span></div>
-            <small>KRYL-01 / SKETCH</small>
-          </div>
-        </div>
-        <div>
-          <span class="eyebrow reveal">Roadmap</span>
-          <h2 class="section-title reveal" style="--delay:.08s;margin-bottom:40px">Where it's <span class="serif">at.</span></h2>
-          <div class="timeline" data-list="kraylus.roadmap">
-            <div class="tl-item done reveal"><small>Now</small><h3>The idea</h3><p>Kraylus has a name, a direction and a very full notebook.</p></div>
-            <div class="tl-item reveal" style="--delay:.08s"><small>Next</small><h3>Research &amp; design</h3><p>Talking to people, sketching flows and testing the concept.</p></div>
-            <div class="tl-item reveal" style="--delay:.16s"><small>Later</small><h3>Development</h3><p>Starts once EpistleChat is out in the world.</p></div>
-            <div class="tl-item reveal" style="--delay:.24s;padding-bottom:0"><small>Someday</small><h3>Launch</h3><p>You'll hear it here first.</p></div>
-          </div>
-          <p class="fine-print reveal" data-c="kraylus.note">Kraylus is in the concept stage and isn&#x27;t available yet. Features and availability may change before launch.</p>
-        </div>
+    <section class="bay" aria-labelledby="road-title">
+      <div class="postmark" data-text="Kraylus" data-date="SOON" aria-hidden="true"></div>
+      <div class="container">
+        <div class="bay-head stack"><h2 class="title" id="road-title">Where it&#x27;s <em>at.</em></h2></div>
+        <ol class="roadmap" data-list="kraylus.roadmap">
+          <li class="done"><small>Now</small><h3>The idea</h3><p>Kraylus has a name, a direction and a very full notebook.</p></li>
+          <li><small>Next</small><h3>Research &amp; design</h3><p>Talking to people, sketching flows and testing the concept.</p></li>
+          <li><small>Later</small><h3>Development</h3><p>Starts once EpistleChat is out in the world.</p></li>
+          <li><small>Someday</small><h3>Launch</h3><p>You'll hear it here first.</p></li>
+        </ol>
+        <p class="fine" style="margin-top:56px" data-c="kraylus.note">Kraylus is in the concept stage and isn&#x27;t available yet. Features and availability may change before launch.</p>
       </div>
     </section>
   </main>
@@ -87,23 +75,24 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
-        <div class="footer-links">
-          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><span class="footer-sub"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span><a href="kraylus.html">Kraylus</a></div>
+        <div>
+          <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
+          <p>An independent studio making calm, carefully built apps. EpistleChat is the first.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><a href="kraylus.html">Kraylus</a></div>
           <div><h4>Studio</h4><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
           <div><h4>Help</h4><a href="support.html">Support</a><a href="mailto:support@silentstudios.online">Email us</a></div>
-        </div>
+          <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+        </nav>
       </div>
-      <div class="footer-mark" aria-hidden="true">
-        <p class="footer-word">SILENT&nbsp;STUDIOS</p>
-        <p class="footer-ent"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span><span>T</span><span>A</span><span>I</span><span>N</span><span>M</span><span>E</span><span>N</span><span>T</span></p>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
+      <p class="footer-word" aria-hidden="true">Silent Studios</p>
+      <div class="footer-bottom"><span>&copy; <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
     </div>
   </footer>
 
   <script src="assets/content.js"></script>
   <script src="assets/main.js"></script>
-  <script src="assets/fx.js"></script>
+  <script src="assets/room.js"></script>
 </body>
 </html>

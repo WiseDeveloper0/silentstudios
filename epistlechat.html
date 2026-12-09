@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EpistleChat — Join the waitlist · Silent Studios Entertainment</title>
-  <meta name="description" content="EpistleChat: private chats, beautiful letters. An end-to-end encrypted messenger for iPhone with letters worth keeping and communities you'll love. Join the waitlist." />
-  <meta name="theme-color" content="#1f0711" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EpistleChat: private chats, beautiful letters · Silent Studios Entertainment</title>
+  <meta name="description" content="EpistleChat is an end-to-end encrypted messenger for iPhone with letters worth keeping and communities you'll love. Join the waitlist." />
+  <meta name="theme-color" content="#07060d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/demos.css" />
   <script>document.documentElement.classList.add("cms-loading");setTimeout(function(){document.documentElement.classList.remove("cms-loading")},2500)</script>
 </head>
 <body data-page="epistlechat">
@@ -18,161 +19,144 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
+      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
       <ul class="nav-links" id="nav-links">
-        <li class="nav-pill" aria-hidden="true"></li>
-        <li><a href="epistlechat.html" aria-current="page">EpistleChat <span class="tag live">Soon</span></a></li>
-        <li><a href="kraylus.html">Kraylus <span class="tag">Concept</span></a></li>
+        <li><a href="epistlechat.html" aria-current="page">EpistleChat</a></li>
+        <li><a href="kraylus.html">Kraylus</a></li>
         <li><a href="support.html">Support</a></li>
+        <li class="mobile-cta"><a href="epistlechat.html#join">Join the waitlist</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" href="epistlechat.html#join" data-magnetic>Join waitlist</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <a class="btn btn-lamp btn-sm nav-cta" href="epistlechat.html#join">Join the waitlist</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="container epistle-layout">
-        <div>
-          <span class="status fade-up"><i></i> <span data-c="epistlechat.status">Coming soon to the App Store</span></span>
-          <h1 class="display fade-up d1">Epistle<span class="serif gradient-text">Chat</span></h1>
-          <p class="tagline fade-up d1" data-c="epistlechat.tagline">Private chats. Beautiful letters.</p>
-          <p class="lede fade-up d2" data-c="epistlechat.intro">EpistleChat is an end-to-end encrypted messenger for iPhone that makes talking to your people feel personal again: chats full of personality, letters worth keeping, and communities you&#x27;ll want to spend time in.</p>
-          <ul class="highlights fade-up d2" data-list="epistlechat.highlights"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>End-to-end encrypted</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Your data is never sold</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free to use</li></ul>
+    <!-- The sorting room: the hero -->
+    <section class="wall-scene hero" data-lamp="74,34" aria-labelledby="hero-title">
+      <div class="wall" data-seed="7" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="display" id="hero-title">Epistle<em>Chat</em></h1>
+          <p class="tagline" data-c="epistlechat.tagline">Private chats. Beautiful letters.</p>
+          <p class="lede" data-c="epistlechat.intro">EpistleChat is an end-to-end encrypted messenger for iPhone that makes talking to your people feel personal again: chats full of personality, letters worth keeping, and communities you&#x27;ll want to spend time in.</p>
 
-          <div class="card waitlist fade-up d3" id="join" data-waitlist style="margin-top:32px">
-            <div class="wl-progress" aria-hidden="true"><span></span></div>
-
-            <!-- Step 1: email -->
-            <form class="wl-step active" id="wl-step-email" novalidate>
-              <p class="wl-invited" id="wl-invited" hidden></p>
-              <h3 data-c="epistlechat.waitlist_title">Be first in line ✉️</h3>
-              <p data-c="epistlechat.waitlist_text">Drop your email and we'll ping you the moment EpistleChat is ready to pre-download on the App Store.</p>
-              <p class="wl-social" id="wl-social" hidden><span class="wl-live" aria-hidden="true"></span><span class="wl-faces" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b id="wl-total">0</b> <span id="wl-total-label">people are already waiting</span></span></p>
-              <div class="field">
-                <label for="wl-email">Email address</label>
-                <input class="input" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+          <div class="waitlist" id="join" data-waitlist>
+            <p class="wl-invited" id="wl-invited" hidden></p>
+            <form class="wl-form" id="wl-form" novalidate>
+              <label class="wl-label" for="wl-email" data-c="epistlechat.waitlist_title">Be first in line</label>
+              <div class="wl-row">
+                <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="wl-error wl-note" />
+                <button class="btn btn-lamp" id="wl-submit" type="submit">Join the waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <p class="form-status err" id="wl-error" role="alert"></p>
-              <div class="wl-actions">
-                <button class="btn btn-chunky" id="wl-email-next" type="submit" disabled>Continue</button>
-                <span class="form-note">No spam. Unsubscribe anytime.</span>
-              </div>
+              <p class="wl-meta">
+                <span class="wl-social" id="wl-social" hidden><span class="wl-live" aria-hidden="true"></span><span><b id="wl-total">0</b> <span id="wl-total-label">people are already waiting</span></span></span>
+                <span id="wl-note">No spam. Unsubscribe anytime.</span>
+              </p>
             </form>
 
-            <!-- Step 2: device -->
-            <div class="wl-step" role="group" aria-labelledby="wl-device-title">
-              <h3 id="wl-device-title">Which phone do you use?</h3>
-              <p>EpistleChat is launching on iOS first, with Android to follow.</p>
-              <div class="choices">
-                <button class="choice" type="button" data-value="ios" aria-pressed="false">
-                  <span class="choice-badge first">Launches first</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 4.5h3"/></svg>
-                  <b>iOS</b><span>iPhone, on the App Store</span>
-                </button>
-                <button class="choice" type="button" data-value="android" aria-pressed="false">
-                  <span class="choice-badge">Coming later</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10a7 7 0 0 1 14 0v7H5Z"/><path d="M7 4l1.5 2.5M17 4l-1.5 2.5"/><circle cx="9.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="11.5" r=".6" fill="currentColor"/></svg>
-                  <b>Android</b><span>We'll tell you when it's ready</span>
-                </button>
-              </div>
-              <p class="form-status err" id="wl-error-2" role="alert"></p>
-              <div class="wl-actions">
-                <button class="link-btn" id="wl-back" type="button">← Back</button>
-                <button class="btn btn-chunky" id="wl-submit" type="button" disabled>Join the waitlist</button>
-              </div>
-            </div>
-
-            <!-- Step 3: done -->
-            <div class="wl-step" aria-live="polite">
-              <div class="success-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-              <h3>You're on the list!</h3>
+            <div class="wl-done" id="wl-done" hidden aria-live="polite">
+              <h2 tabindex="-1">Your seat is saved.</h2>
               <p class="wl-position" id="wl-position" hidden></p>
-              <p>We'll email <b id="wl-done-email"></b> <span id="wl-done-text">as soon as EpistleChat is available to pre-download on the App Store.</span></p>
-
+              <p>We&#x27;ll email <b id="wl-done-email"></b> as soon as EpistleChat is ready to pre-download on the App Store.</p>
               <div class="wl-referral">
-                <p class="wl-ref-title">💐 Invite 3 friends to unlock the <b>Founding Member bouquet</b> &amp; skip the line</p>
+                <p class="wl-ref-title">Invite 3 friends to unlock the Founding Member bouquet and skip the line.</p>
                 <div class="wl-ref-meter" id="wl-ref-meter" hidden>
                   <div class="wl-ref-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                   <span id="wl-ref-count">0 of 3 friends joined</span>
                 </div>
                 <div class="wl-ref-link">
                   <input class="input" id="wl-ref-url" type="text" readonly aria-label="Your referral link" />
-                  <button class="btn btn-chunky btn-sm" id="wl-ref-copy" type="button">Copy</button>
+                  <button class="btn btn-lamp btn-sm" id="wl-ref-copy" type="button">Copy</button>
                 </div>
                 <div class="wl-share" role="group" aria-label="Share your invite">
-                  <button class="wl-share-btn" type="button" data-share="stories"><span aria-hidden="true">📸</span>Stories</button>
-                  <button class="wl-share-btn" type="button" data-share="x"><span aria-hidden="true">𝕏</span>Post</button>
-                  <button class="wl-share-btn" type="button" data-share="imessage"><span aria-hidden="true">💬</span>iMessage</button>
-                  <button class="wl-share-btn" type="button" data-share="whatsapp"><span aria-hidden="true">🟢</span>WhatsApp</button>
+                  <button class="wl-share-btn" type="button" data-share="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Stories</button>
+                  <button class="wl-share-btn" type="button" data-share="x"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg>Post</button>
+                  <button class="wl-share-btn" type="button" data-share="imessage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.5 15 3.5 13.1 3.5 11 3.5 7.1 7.3 4 12 4Z"/></svg>iMessage</button>
+                  <button class="wl-share-btn" type="button" data-share="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8 19Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.4-2-1.4-2.4-2.4l1-1-1-2Z"/></svg>WhatsApp</button>
                 </div>
-                <p class="form-note" id="wl-share-note" role="status"></p>
+                <p class="fine" id="wl-share-note" role="status"></p>
               </div>
-
-              <a class="btn btn-ghost btn-sm" href="index.html" style="justify-self:start">Back to Silent Studios</a>
             </div>
-
-            <p class="form-note" id="wl-demo" hidden style="margin-top:16px">Demo mode: signups are only saved in this browser until a form endpoint is connected.</p>
+            <p class="fine" id="wl-demo" hidden>Demo mode: signups are only saved in this browser until a form endpoint is connected.</p>
           </div>
+
+          <ul class="facts" data-list="epistlechat.highlights"><li>End-to-end encrypted</li><li>No ads</li><li>Your data is never sold</li><li>Free to use</li></ul>
         </div>
 
-        <div class="phone fade-up d2">
-          <div class="phone-screen"><img data-c-src="epistlechat.hero_screenshot" src="assets/epistle/letters.webp" width="440" height="956" alt="EpistleChat Letters screen: the Mailbox, Pip, keepsakes from Amara and Jonah, and letters sent to Amara and Mum" /></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== LETTERS ========== -->
-    <section class="section" style="padding-top:40px">
-      <div class="container">
-        <div class="section-head split">
-          <div>
-            <span class="eyebrow reveal">✉️ Letters</span>
-            <h2 class="section-title reveal" style="--delay:.08s" data-c="epistlechat.letters_title">Letters, reimagined.</h2>
+        <div class="hero-stage">
+          <div class="delivery" aria-hidden="true"><div class="envelope"><span class="seal"></span></div></div>
+          <div class="phone lg">
+            <div class="phone-screen"><img data-c-src="epistlechat.hero_screenshot" src="assets/epistle/letters.webp" width="440" height="956" fetchpriority="high" alt="EpistleChat Letters screen: the Mailbox, Pip, keepsakes from Amara and Jonah, and letters sent to Amara and Mum" /></div>
+            <span class="arrival" aria-hidden="true"></span>
           </div>
-          <p class="lede reveal" style="--delay:.16s" data-c="epistlechat.letters_intro">Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.</p>
-        </div>
-
-        <div class="epistle-layout" style="align-items:center">
-          <div class="styles-grid" data-list="epistlechat.styles">
-            <article class="card style-card reveal" style="--tint:#a99bf0;--delay:0.00s"><span class="sw">✉️</span><div><h3>Classic Letter</h3><p>The seal cracks and the page unfolds.</p></div></article>
-            <article class="card style-card reveal" style="--tint:#d2455a;--delay:0.05s"><span class="sw">📜</span><div><h3>Royal Scroll</h3><p>A fanfare plays and the parchment unrolls.</p></div></article>
-            <article class="card style-card reveal" style="--tint:#3cc7b4;--delay:0.10s"><span class="sw">🍾</span><div><h3>Message in a Bottle</h3><p>It washes ashore and the cork pops.</p></div></article>
-            <article class="card style-card reveal" style="--tint:#f08a3c;--delay:0.15s"><span class="sw">✈️</span><div><h3>Paper Plane</h3><p>It loops in and lands at their feet.</p></div></article>
-            <article class="card style-card reveal" style="--tint:#4aa8e8;--delay:0.20s"><span class="sw">⏳</span><div><h3>Time Capsule</h3><p>Sealed until the day you choose.</p></div></article>
-            <article class="card style-card reveal" style="--tint:#e2b04a;--delay:0.25s"><span class="sw">🏛️</span><div><h3>Museum</h3><p>Your words, framed and exhibited like art.</p></div></article>
-          </div>
-          <div class="phone reveal" style="--ry:8deg">
-            <div class="phone-screen"><img data-c-src="epistlechat.letters_screenshot" src="assets/epistle/new-letter.webp" width="440" height="956" loading="lazy" alt="New Letter screen listing the delivery styles" /></div>
-          </div>
-        </div>
-
-        <div class="extras" data-list="epistlechat.letter_extras">
-          <article class="card extra reveal" style="--delay:0.00s"><span class="extra-emoji">💌</span><h3>Open when…</h3><p>Letters for when you miss me, when you can&#x27;t sleep, or on your birthday.</p></article>
-          <article class="card extra reveal" style="--delay:0.06s"><span class="extra-emoji">🌸</span><h3>Scented letters</h3><p>Add a scent to set the mood before they read a word.</p></article>
-          <article class="card extra reveal" style="--delay:0.12s"><span class="extra-emoji">💐</span><h3>Bouquets with meaning</h3><p>Every flower in the bouquet says something.</p></article>
-          <article class="card extra reveal" style="--delay:0.18s"><span class="extra-emoji">🦫</span><h3>Delivered by Pip</h3><p>Let Pip the capybara carry it by paper plane or by slow boat.</p></article>
-          <article class="card extra reveal" style="--delay:0.24s"><span class="extra-emoji">🗝️</span><h3>Keepsakes</h3><p>Letters you receive are saved, so the important words stay.</p></article>
+          <button class="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Send another letter</button>
         </div>
       </div>
     </section>
 
-    <!-- ========== CHAT ========== -->
-    <section class="section" style="padding-top:0">
+    <!-- Privacy, up front -->
+    <section class="bay seal-band left" id="private" aria-labelledby="private-title">
+      <div class="rail" aria-hidden="true"><span>Sealed</span></div>
+      <div class="postmark" data-text="Private by design" data-date="E2EE" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-head split">
-          <div>
-            <span class="eyebrow reveal">💬 Chat</span>
-            <h2 class="section-title reveal" style="--delay:.08s" data-c="epistlechat.chat_title">Chats with personality.</h2>
+        <h2 class="seal-line" id="private-title">Sealed before it <em>leaves your hands.</em><span class="wax-mark" aria-hidden="true"></span></h2>
+        <ul class="ledger rows">
+          <li><h3>End-to-end encrypted</h3><p>Messages, photos, voice notes and files are encrypted end to end.</p></li>
+          <li><h3>Your keys stay with you</h3><p>Your encryption keys stay on your device.</p></li>
+          <li><h3>Capture alerts</h3><p>Screenshot and screen recording alerts, and chats hidden in the app switcher.</p></li>
+          <li><h3>Locked and never sold</h3><p>Face ID lock, two-factor sign-in, safer defaults for teens. No ads, and your data is never sold.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Letters -->
+    <section class="bay" id="letters" aria-labelledby="letters-title">
+      <div class="rail" aria-hidden="true"><span>Letters</span></div>
+      <div class="postmark" data-text="Air mail" data-date="LETTERS" aria-hidden="true"></div>
+      <div class="container">
+        <div class="bay-head">
+          <h2 class="title" id="letters-title" data-c="epistlechat.letters_title">Letters, reimagined.</h2>
+          <p class="lede" data-c="epistlechat.letters_intro">Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.</p>
+        </div>
+        <div class="rack-wrap">
+          <ul class="rack" data-list="epistlechat.styles" aria-label="Ways a letter can arrive">
+            <li class="rack-slot"><b>Classic Letter</b><span>The seal cracks and the page unfolds.</span></li>
+            <li class="rack-slot"><b>Royal Scroll</b><span>A fanfare plays and the parchment unrolls.</span></li>
+            <li class="rack-slot"><b>Message in a Bottle</b><span>It washes ashore and the cork pops.</span></li>
+            <li class="rack-slot"><b>Paper Plane</b><span>It loops in and lands at their feet.</span></li>
+            <li class="rack-slot"><b>Time Capsule</b><span>Sealed until the day you choose.</span></li>
+            <li class="rack-slot"><b>Museum</b><span>Your words, framed and exhibited like art.</span></li>
+          </ul>
+          <div class="phone sm">
+            <div class="phone-screen crop"><img data-c-src="epistlechat.letters_screenshot" src="assets/epistle/new-letter.webp" width="440" height="956" loading="lazy" alt="New Letter screen listing the delivery styles" /></div>
           </div>
-          <p class="lede reveal" style="--delay:.16s" data-c="epistlechat.chat_intro">Everyday messages, with the fun turned back on.</p>
+        </div>
+        <ul class="ledger five extras" data-list="epistlechat.letter_extras">
+          <li><h3>Open when…</h3><p>Letters for when you miss me, when you can&#x27;t sleep, or on your birthday.</p></li>
+          <li><h3>Scented letters</h3><p>Add a scent to set the mood before they read a word.</p></li>
+          <li><h3>Bouquets with meaning</h3><p>Every flower in the bouquet says something.</p></li>
+          <li><h3>Delivered by Pip</h3><p>Let Pip the capybara carry it by paper plane or by slow boat.</p></li>
+          <li><h3>Keepsakes</h3><p>Letters you receive are saved, so the important words stay.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chats -->
+    <section class="bay left" id="chats" aria-labelledby="chats-title">
+      <div class="rail" aria-hidden="true"><span>Chats</span></div>
+      <div class="postmark" data-text="Delivered" data-date="9:41" aria-hidden="true"></div>
+      <div class="container">
+        <div class="bay-head">
+          <h2 class="title" id="chats-title" data-c="epistlechat.chat_title">Chats with personality.</h2>
+          <p class="lede" data-c="epistlechat.chat_intro">Everyday messages, with the fun turned back on.</p>
         </div>
 
         <div class="phone-pair">
           <!-- Chat list (recreated app screen) -->
-          <div class="phone reveal phone-try" style="--ry:-6deg">
-            <div class="peek-try"><span class="peek-hint" aria-hidden="true">✋ Press and hold a chat</span><button class="peek-reset" type="button" hidden>Reset demo</button></div>
+          <div class="phone reveal phone-try">
+            <div class="peek-try"><span class="peek-hint" aria-hidden="true">Press and hold a chat</span><button class="peek-reset" type="button" hidden>Reset demo</button></div>
             <div class="phone-screen">
               <div class="app-mock am-interactive" role="group" aria-label="Try it: an EpistleChat chat list. Press and hold a chat, or press Enter on it, to peek at its messages and pin, archive or delete it.">
                 <div class="am-status"><b>9:41</b><span class="am-icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
@@ -217,7 +201,7 @@
           </div>
 
           <!-- Conversation (recreated app screen) -->
-          <div class="phone reveal" style="--ry:6deg;--delay:.12s">
+          <div class="phone reveal">
             <div class="phone-screen">
               <div class="app-mock convo nx-convo" role="img" aria-label="An EpistleChat conversation with Amara: messages with read ticks, a heart reaction, a voice note, a Find a Time card picking Friday 8 PM, and Amara writing a reply">
                 <div class="am-status"><b>9:41</b><span class="am-icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
@@ -255,10 +239,9 @@
           </div>
         </div>
 
-        <div class="card playground reveal">
+        <div class="pane playground">
           <div class="pg-info">
-            <span class="eyebrow">Try it</span>
-            <h3>Message effects</h3>
+            <h3 class="title sm">Message effects</h3>
             <p>Type something, pick an effect, and watch it arrive the way it will in EpistleChat.</p>
           </div>
           <div class="pg-controls">
@@ -298,34 +281,36 @@
             <div class="pg-me"><div class="pg-bubble me"><span class="pg-text">I got the job!!</span></div></div>
             <p class="pg-hint"></p>
           </div>
+        
         </div>
 
-        <div class="features" data-list="epistlechat.features" style="margin-top:20px">
-          <article class="card feature reveal" style="--delay:0.00s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m12 8 1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2Z"/></svg></div><h3>Message effects</h3><p>Confetti, Fire, Ice, Disco, Invisible Ink, or wrapped as a Present.</p></article>
-          <article class="card feature reveal" style="--delay:0.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg></div><h3>Draw together</h3><p>Doodle with each other right on the chat background.</p></article>
-          <article class="card feature reveal" style="--delay:0.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>Voice, photos &amp; polls</h3><p>Voice messages, photos, polls, reactions and @mentions.</p></article>
-          <article class="card feature reveal" style="--delay:0.00s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0"/><circle cx="9.5" cy="10" r=".7" fill="currentColor"/><circle cx="14.5" cy="10" r=".7" fill="currentColor"/></svg></div><h3>Your own stickers</h3><p>Make your own stickers and emoji.</p></article>
-          <article class="card feature reveal" style="--delay:0.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></div><h3>Themes &amp; wallpapers</h3><p>Pick a chat theme, or use your own photo as the wallpaper.</p></article>
-          <article class="card feature reveal" style="--delay:0.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg></div><h3>On-device translation</h3><p>Read messages and letters in your own language, translated right on your phone.</p></article>
-        </div>
+        <ul class="ledger four features-ledger" data-list="epistlechat.features">
+          <li><h3>Message effects</h3><p>Confetti, Fire, Ice, Disco, Invisible Ink, or wrapped as a Present.</p></li>
+          <li><h3>Archive &amp; peek</h3><p>Press and hold any chat to peek at its latest messages without opening it, then pin, archive or delete it.</p></li>
+          <li><h3>Draw together</h3><p>Doodle with each other right on the chat background.</p></li>
+          <li><h3>Voice, photos &amp; polls</h3><p>Voice messages, photos, polls, reactions and @mentions.</p></li>
+          <li><h3>Your own stickers</h3><p>Make your own stickers and emoji.</p></li>
+          <li><h3>Themes &amp; wallpapers</h3><p>Pick a chat theme, or use your own photo as the wallpaper.</p></li>
+          <li><h3>On-device translation</h3><p>Read messages and letters in your own language, translated right on your phone.</p></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ========== OFFLINE & NEARBY (Bluetooth mesh) ========== -->
-    <section class="section mesh-sec" id="nearby">
+    <!-- Nearby -->
+    <section class="bay mesh-sec" id="nearby" aria-labelledby="nearby-title">
+      <div class="rail" aria-hidden="true"><span data-c="epistlechat.mesh_eyebrow">Offline &amp; Nearby</span></div>
       <div class="container mesh-wrap">
         <div class="mesh-copy">
-          <span class="eyebrow reveal" data-c="epistlechat.mesh_eyebrow">Offline &amp; Nearby</span>
-          <h2 class="section-title reveal" style="--delay:.08s"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span><br /><span class="serif mesh-green" data-c="epistlechat.mesh_title_2">Just people nearby.</span></h2>
-          <p class="lede reveal" style="--delay:.16s" data-c="epistlechat.mesh_text">Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
-          <ul class="mesh-points reveal" style="--delay:.22s">
+          <h2 class="title" id="nearby-title"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span> <em data-c="epistlechat.mesh_title_2">Just people nearby.</em></h2>
+          <p class="lede" data-c="epistlechat.mesh_text">Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
+          <ul class="mesh-points">
             <li data-c="epistlechat.mesh_point_1">No account, data or Wi-Fi needed</li>
             <li data-c="epistlechat.mesh_point_2">Every message signed; private ones end-to-end encrypted</li>
             <li data-c="epistlechat.mesh_point_3">Kept in memory only. Burn wipes it all and gives you a new identity</li>
           </ul>
         </div>
         <div class="mesh-term reveal" style="--delay:.12s" role="group" aria-label="Try the Bluetooth mesh: type a message to send it to everyone nearby, or pick someone to message privately. It's a simulation.">
-          <div class="mesh-bar"><b>EPISTLE//MESH</b><span class="mesh-nosig" aria-hidden="true"><i class="bars"></i><i class="wifi"></i> NO SIGNAL</span><button class="mesh-burn" type="button" aria-label="Burn: wipe every message and start as someone new">🔥 Burn</button></div>
+          <div class="mesh-bar"><b>EPISTLE//MESH</b><span class="mesh-nosig" aria-hidden="true"><i class="bars"></i><i class="wifi"></i> NO SIGNAL</span><button class="mesh-burn" type="button" aria-label="Burn: wipe every message and start as someone new">Burn</button></div>
           <p class="mesh-status" aria-live="polite"><span class="mesh-stat">12 nearby · 0 links · 0 relayed</span><span class="mesh-you">you: <b>quiet-otter</b></span></p>
           <div class="mesh-field"><canvas class="mesh-canvas" aria-hidden="true"></canvas></div>
           <div class="mesh-tabs" aria-hidden="true"><span class="on mesh-tab-room">#nearby</span><span class="mesh-tab-dm" hidden></span><em class="mesh-tip">Tap someone to message them privately</em></div>
@@ -336,29 +321,30 @@
       </div>
     </section>
 
-    <!-- ========== EVERYTHING ELSE ========== -->
-    <section class="section" style="padding-top:0">
+    <!-- Everything else -->
+    <section class="bay" id="people" aria-labelledby="people-title">
+      <div class="rail" aria-hidden="true"><span>Your people</span></div>
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow reveal">And so much more</span>
-          <h2 class="section-title reveal" style="--delay:.08s">Made for your <span class="serif">people.</span></h2>
+        <div class="bay-head stack">
+          <h2 class="title" id="people-title">Made for <em>your people.</em></h2>
         </div>
-        <div class="groups" data-list="epistlechat.groups">
-          <article class="card group reveal" style="--delay:0.00s"><span class="group-emoji">🗳️</span><h3>Plan things together</h3><p>Stop the endless &quot;so when are we meeting?&quot; thread.</p><ul><li>Decision cards find a time that works for the group</li><li>Vote in order of preference, or rule options out</li><li>Split a bill, right in the chat</li></ul></article>
-          <article class="card group reveal" style="--delay:0.08s"><span class="group-emoji">🔔</span><h3>Messages that respect your time</h3><p>Reach people without stressing them out.</p><ul><li>Send for &quot;Later&quot;: it waits until their quiet hours are over</li><li>Mark something urgent when it really matters</li><li>Soft read receipts that don&#x27;t put pressure on anyone</li></ul></article>
-          <article class="card group reveal" style="--delay:0.16s"><span class="group-emoji">🏠</span><h3>Communities &amp; Lounges</h3><p>Places you&#x27;ll actually want to hang out.</p><ul><li>Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club</li><li>Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window</li><li>Host a Stage where the audience raises a hand to speak</li><li>Add bots to keep things running</li></ul></article>
-          <article class="card group reveal" style="--delay:0.00s"><span class="group-emoji">✨</span><h3>Be yourself</h3><p>A profile that actually feels like you.</p><ul><li>Animated avatar decorations and profile frames</li><li>Styled display names with custom fonts and gradients</li><li>Pocket Notes: a short status that fades after 24 hours</li><li>Link Spotify, Steam, PlayStation, AniList, Twitch and more</li><li>Show as Active, Sleep, Do Not Disturb, or appear offline</li></ul></article>
-          <article class="card group reveal" style="--delay:0.08s"><span class="group-emoji">🔒</span><h3>Private by design</h3><p>Your conversations belong to you.</p><ul><li>End-to-end encrypted messages, photos, voice notes and files</li><li>Your encryption keys stay on your device</li><li>Screenshot and screen recording alerts, and chats hidden in the app switcher</li><li>Face ID lock and two-factor sign-in</li><li>Teen accounts with safer defaults</li><li>No ads, and your data is never sold</li></ul></article>
-        </div>
+        <ul class="ledger rows" data-list="epistlechat.groups">
+          <li><h3>Plan things together</h3><p>Stop the endless &quot;so when are we meeting?&quot; thread.</p><ul><li>Decision cards find a time that works for the group</li><li>Vote in order of preference, or rule options out</li><li>Split a bill, right in the chat</li></ul></li>
+          <li><h3>Messages that respect your time</h3><p>Reach people without stressing them out.</p><ul><li>Send for &quot;Later&quot;: it waits until their quiet hours are over</li><li>Mark something urgent when it really matters</li><li>Soft read receipts that don&#x27;t put pressure on anyone</li></ul></li>
+          <li><h3>Communities &amp; Lounges</h3><p>Places you&#x27;ll actually want to hang out.</p><ul><li>Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club</li><li>Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window</li><li>Host a Stage where the audience raises a hand to speak</li><li>Add bots to keep things running</li></ul></li>
+          <li><h3>Be yourself</h3><p>A profile that actually feels like you.</p><ul><li>Animated avatar decorations and profile frames</li><li>Styled display names with custom fonts and gradients</li><li>Pocket Notes: a short status that fades after 24 hours</li><li>Link Spotify, Steam, PlayStation, AniList, Twitch and more</li><li>Show as Active, Sleep, Do Not Disturb, or appear offline</li></ul></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="card membership reveal">
-          <div>
-            <span class="eyebrow">💎 Memberships</span>
-            <h3 data-c="epistlechat.membership_title">Free, with optional memberships.</h3>
-            <p data-c="epistlechat.membership_text">EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.</p>
-          </div>
-          <a class="btn btn-primary" href="#join" data-magnetic>Join the waitlist <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
+    <!-- Close -->
+    <section class="bay close center" aria-labelledby="close-title">
+      <div class="container">
+        <div class="postmark" data-text="EpistleChat" data-date="SOON" aria-hidden="true"></div>
+        <h2 class="display" id="close-title">Some words deserve <em>more than a bubble.</em></h2>
+        <p class="lede" data-c="epistlechat.waitlist_text">Drop your email and we&#x27;ll ping you the moment EpistleChat is ready to pre-download on the App Store.</p>
+        <div class="actions"><a class="btn btn-lamp" href="#join">Join the waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <p class="fine" style="margin-top:32px" data-c="epistlechat.membership_text">EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.</p>
       </div>
     </section>
   </main>
@@ -366,24 +352,25 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
-        <div class="footer-links">
-          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><span class="footer-sub"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span><a href="kraylus.html">Kraylus</a></div>
+        <div>
+          <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
+          <p>An independent studio making calm, carefully built apps. EpistleChat is the first.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><a href="kraylus.html">Kraylus</a></div>
           <div><h4>Studio</h4><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
           <div><h4>Help</h4><a href="support.html">Support</a><a href="mailto:support@silentstudios.online">Email us</a></div>
-        </div>
+          <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+        </nav>
       </div>
-      <div class="footer-mark" aria-hidden="true">
-        <p class="footer-word">SILENT&nbsp;STUDIOS</p>
-        <p class="footer-ent"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span><span>T</span><span>A</span><span>I</span><span>N</span><span>M</span><span>E</span><span>N</span><span>T</span></p>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
+      <p class="footer-word" aria-hidden="true">Silent Studios</p>
+      <div class="footer-bottom"><span>&copy; <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
     </div>
   </footer>
 
   <script src="assets/content.js"></script>
   <script src="assets/main.js"></script>
-  <script src="assets/fx.js"></script>
+  <script src="assets/room.js"></script>
   <script src="assets/epistle-fx.js"></script>
 </body>
 </html>

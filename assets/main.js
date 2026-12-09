@@ -34,7 +34,7 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* ---------- Header: scrolled state + sliding nav pill + mobile menu ---------- */
+/* ---------- Header: scrolled state + mobile menu ---------- */
 (() => {
   const header = $(".site-header");
   if (!header) return;
@@ -46,6 +46,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   toggle?.addEventListener("click", () => {
     const open = document.body.classList.toggle("menu-open");
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
   $$(".nav-links a").forEach((a) =>
     a.addEventListener("click", () => {
@@ -53,154 +54,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
       toggle?.setAttribute("aria-expanded", "false");
     })
   );
-
-  const list = $(".nav-links");
-  const pill = $(".nav-pill");
-  if (!list || !pill) return;
-  const moveTo = (a) => {
-    if (!a) { pill.style.opacity = "0"; return; }
-    const r = a.getBoundingClientRect();
-    const lr = list.getBoundingClientRect();
-    pill.style.left = `${r.left - lr.left}px`;
-    pill.style.width = `${r.width}px`;
-    pill.style.opacity = "1";
-  };
-  const current = $('.nav-links a[aria-current="page"]');
-  $$(".nav-links a").forEach((a) => a.addEventListener("mouseenter", () => moveTo(a)));
-  list.addEventListener("mouseleave", () => moveTo(current));
-  window.addEventListener("load", () => moveTo(current));
-  window.addEventListener("resize", () => moveTo(current));
-})();
-
-/* ---------- Scroll reveal ---------- */
-(() => {
-  const els = $$(".reveal");
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    els.forEach((el) => el.classList.add("in"));
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-  );
-  els.forEach((el) => io.observe(el));
-})();
-
-/* ---------- Card spotlight (Linear-style) ---------- */
-(() => {
-  if (!finePointer) return;
-  $$(".card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--x", `${e.clientX - r.left}px`);
-      card.style.setProperty("--y", `${e.clientY - r.top}px`);
-    });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) toggle?.click();
   });
-})();
-
-/* ---------- Magnetic buttons (Framer-style) ---------- */
-(() => {
-  if (!finePointer || reduceMotion) return;
-  $$("[data-magnetic]").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25;
-      const y = (e.clientY - r.top - r.height / 2) * 0.35;
-      btn.style.setProperty("--mx", `${x}px`);
-      btn.style.setProperty("--my", `${y}px`);
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.setProperty("--mx", "0px");
-      btn.style.setProperty("--my", "0px");
-    });
-  });
-})();
-
-/* ---------- Cursor glow ---------- */
-(() => {
-  if (!finePointer || reduceMotion) return;
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  document.body.appendChild(glow);
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
-  const loop = () => {
-    cx += (x - cx) * 0.12;
-    cy += (y - cy) * 0.12;
-    glow.style.transform = `translate(${cx - 210}px, ${cy - 210}px)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-})();
-
-/* ---------- Hero: animated gradient mesh (Stripe-inspired) ---------- */
-(() => {
-  const canvas = $(".hero-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const SCALE = 0.35; // render at low res, CSS upscales = free blur
-  const blobs = [
-    { c: [140, 42, 77], r: 0.55, x: 0.2, y: 0.3, sx: 0.00021, sy: 0.00017, p: 0 },
-    { c: [245, 198, 209], r: 0.38, x: 0.75, y: 0.25, sx: 0.00018, sy: 0.00023, p: 1.7 },
-    { c: [168, 236, 240], r: 0.34, x: 0.6, y: 0.75, sx: 0.00025, sy: 0.00014, p: 3.1 },
-    { c: [107, 29, 58], r: 0.6, x: 0.85, y: 0.65, sx: 0.00014, sy: 0.0002, p: 4.4 },
-    { c: [236, 159, 178], r: 0.28, x: 0.35, y: 0.8, sx: 0.0002, sy: 0.00026, p: 5.2 },
-  ];
-  let w, h, mx = 0.5, my = 0.5;
-  const resize = () => {
-    w = canvas.width = Math.ceil(canvas.offsetWidth * SCALE);
-    h = canvas.height = Math.ceil(canvas.offsetHeight * SCALE);
-  };
-  resize();
-  addEventListener("resize", resize);
-  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, { passive: true });
-
-  let visible = true;
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
-
-  const draw = (t) => {
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#1f0711";
-    ctx.fillRect(0, 0, w, h);
-    ctx.globalCompositeOperation = "lighter";
-    const m = Math.max(w, h);
-    blobs.forEach((b, i) => {
-      const bx = (b.x + Math.sin(t * b.sx + b.p) * 0.12 + (mx - 0.5) * 0.06 * (i % 2 ? 1 : -1)) * w;
-      const by = (b.y + Math.cos(t * b.sy + b.p) * 0.12 + (my - 0.5) * 0.06) * h;
-      const r = b.r * m;
-      const g = ctx.createRadialGradient(bx, by, 0, bx, by, r);
-      const a = i === 1 || i === 2 ? 0.38 : 0.7;
-      g.addColorStop(0, `rgba(${b.c.join(",")},${a})`);
-      g.addColorStop(1, `rgba(${b.c.join(",")},0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    });
-  };
-  if (reduceMotion) { draw(0); return; }
-  const loop = (t) => {
-    if (visible) draw(t);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-})();
-
-/* ---------- Hero scroll-out (Apple-style) ---------- */
-(() => {
-  const inner = $(".hero-inner");
-  if (!inner || reduceMotion) return;
-  const hero = inner.closest(".hero");
-  const onScroll = () => {
-    const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1);
-    inner.style.transform = `translateY(${p * 120}px) scale(${1 - p * 0.08})`;
-    inner.style.opacity = String(1 - p * 1.3);
-  };
-  addEventListener("scroll", onScroll, { passive: true });
 })();
 
 /* ---------- Statement: words light up as you scroll ---------- */
@@ -237,36 +93,18 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   addEventListener("scroll", onScroll, { passive: true });
 })();
 
-/* ---------- Count-up stats ---------- */
+/* ---------- "Join the waitlist" links on the EpistleChat page focus the field ---------- */
 (() => {
-  const els = $$("[data-count]");
-  if (!els.length) return;
-  const io = new IntersectionObserver((entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || "";
-      if (reduceMotion) { el.textContent = target + suffix; return; }
-      const t0 = performance.now(), dur = 1400;
-      const tick = (t) => {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }), { threshold: 0.6 });
-  els.forEach((el) => io.observe(el));
-})();
-
-/* ---------- Phone tilt on EpistleChat page ---------- */
-(() => {
-  const phone = $(".phone");
-  if (!phone || !finePointer || reduceMotion) return;
-  addEventListener("pointermove", (e) => {
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    phone.style.setProperty("--ry", `${-8 + x * 14}deg`);
-    phone.style.setProperty("--rx", `${4 - y * 10}deg`);
-  }, { passive: true });
+  const input = $("#wl-email");
+  if (!input) return;
+  $$('a[href="#join"], a[href="epistlechat.html#join"]').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (!$("#join")) return;
+      e.preventDefault();
+      $("#join").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      setTimeout(() => input.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+    })
+  );
 })();
 
 /* ---------- Form helpers ---------- */
@@ -340,18 +178,16 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
   });
 })();
 
-/* ---------- Waitlist: stepped onboarding (Duolingo-style) ---------- */
+/* ---------- Waitlist: one email field, one button ---------- */
 (() => {
   const root = $("[data-waitlist]");
   if (!root) return;
-  const steps = $$(".wl-step", root);
-  const bar = $(".wl-progress span", root);
+  const form = $("#wl-form", root);
+  const done = $("#wl-done", root);
   const emailInput = $("#wl-email", root);
-  const emailNext = $("#wl-email-next", root);
   const err = $("#wl-error", root);
   const submit = $("#wl-submit", root);
-  const state = { email: "", device: "" };
-  let idx = 0;
+  const label = submit.innerHTML;
 
   // Who sent them here? ?ref=<code> comes from a waitlist friend, ?invite=<username> from the app.
   const params = new URLSearchParams(location.search);
@@ -360,7 +196,7 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
   const invitedBy = store("ss_wl_invite", (params.get("invite") || "").replace(/[^A-Za-z0-9_.]/g, "").slice(0, 30));
   const invited = $("#wl-invited", root);
   if (invited && (invitedBy || ref)) {
-    invited.textContent = invitedBy ? `💌 @${invitedBy} saved you a seat` : "💌 A friend saved you a seat";
+    invited.textContent = invitedBy ? `@${invitedBy} saved you a seat.` : "A friend saved you a seat.";
     invited.hidden = false;
   }
 
@@ -399,63 +235,45 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
   // After joining, the count includes them.
   root.addEventListener("ss:waitlist-joined", (e) => showTotal(e.detail.total));
 
-  const go = (i) => {
-    steps[idx].classList.remove("active");
-    idx = i;
-    steps[idx].classList.add("active");
-    bar.style.width = `${((idx + 1) / steps.length) * 100}%`;
-    const focusable = $("input, button.choice", steps[idx]);
-    focusable?.focus({ preventScroll: true });
-  };
+  emailInput.addEventListener("input", () => { err.textContent = ""; emailInput.removeAttribute("aria-invalid"); });
 
-  emailInput.addEventListener("input", () => {
-    emailNext.disabled = !isEmail(emailInput.value);
-    err.textContent = "";
-  });
-  $("#wl-step-email", root).addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!isEmail(emailInput.value)) { err.textContent = "That email doesn't look quite right."; return; }
-    state.email = emailInput.value.trim();
-    go(1);
-  });
-
-  $$(".choice", root).forEach((c) =>
-    c.addEventListener("click", () => {
-      $$(".choice", root).forEach((o) => o.setAttribute("aria-pressed", "false"));
-      c.setAttribute("aria-pressed", "true");
-      state.device = c.dataset.value;
-      submit.disabled = false;
-    })
-  );
-  $("#wl-back", root).addEventListener("click", () => go(0));
-
-  submit.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    if (!isEmail(email)) {
+      err.textContent = email ? "That email doesn't look quite right. Check for a typo?" : "Add your email so we can tell you when it's ready.";
+      emailInput.setAttribute("aria-invalid", "true");
+      emailInput.focus();
+      return;
+    }
     submit.disabled = true;
-    submit.textContent = "Joining…";
+    submit.textContent = "Saving your seat…";
     try {
-      const code = await referralCode(state.email);
+      const code = await referralCode(email);
       await submitTo(
         SITE_CONFIG.waitlistEndpoint,
         {
-          email: state.email, device: state.device, app: "EpistleChat",
+          email, device: "ios", app: "EpistleChat",
           referral_code: code, referred_by: ref || undefined, invited_by: invitedBy || undefined,
-          // Platform in the subject so the inbox can sort iOS and Android signups apart.
-          _subject: `EpistleChat waitlist signup (${state.device === "android" ? "Android" : "iOS"})`,
+          _subject: "EpistleChat waitlist signup (iOS)",
         },
         "ss_waitlist"
       );
+      $("#wl-done-email", root).textContent = email;
+      form.hidden = true;
+      done.hidden = false;
       showReferral(root, code, ref);
-      $("#wl-done-email", root).textContent = state.email;
-      const doneText = $("#wl-done-text", root);
-      if (doneText) doneText.textContent = state.device === "android"
-        ? "as soon as EpistleChat arrives on Android. iOS launches first, so hang tight!"
-        : "as soon as EpistleChat is available to pre-download on the App Store.";
-      go(2);
+      $("h2", done)?.focus();
       confetti();
-    } catch (e) {
-      submit.textContent = "Try again";
+    } catch (_) {
       submit.disabled = false;
-      $("#wl-error-2", root).textContent = "Couldn't join right now. Please try again in a moment.";
+      submit.innerHTML = label;
+      err.innerHTML = "";
+      err.append("We couldn't save your seat just now. Try again in a moment, or email ");
+      const a = document.createElement("a");
+      a.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent("EpistleChat waitlist")}`;
+      a.textContent = SITE_CONFIG.contactEmail;
+      err.append(a, " and we'll add you by hand.");
     }
   });
 })();
@@ -483,7 +301,7 @@ async function referralCode(email) {
 
 function showReferral(root, code, ref) {
   const url = referralLink(code);
-  const shareText = "I just saved my seat for EpistleChat 💌 private chats and beautiful letters. Join me on the waitlist:";
+  const shareText = "I just saved my seat for EpistleChat: private chats and beautiful letters. Join me on the waitlist:";
   const note = $("#wl-share-note", root);
   const say = (msg) => { if (note) note.textContent = msg; };
   $("#wl-ref-url", root).value = url;
@@ -528,7 +346,7 @@ function showReferral(root, code, ref) {
     meter.hidden = false;
     $$(".wl-ref-dots i", meter).forEach((d, i) => d.classList.toggle("on", i < count));
     $("#wl-ref-count", meter).textContent = count >= REFERRAL_GOAL
-      ? "🎉 Bouquet unlocked: you're skipping the line!"
+      ? "Bouquet unlocked. You're skipping the line!"
       : `${count} of ${REFERRAL_GOAL} friends joined`;
   };
   const refresh = () => fetch(`${endpoint}/referral/${code}`)
@@ -546,7 +364,7 @@ function showReferral(root, code, ref) {
       if (!d?.new || !Number(d.position)) return;
       const place = Number(d.position) + waitlistOffset();
       const pos = $("#wl-position", root);
-      if (pos) { pos.textContent = `You're #${place.toLocaleString()} in line 💌`; pos.hidden = false; }
+      if (pos) { pos.textContent = `You're #${place.toLocaleString()} in line.`; pos.hidden = false; }
       root.dispatchEvent(new CustomEvent("ss:waitlist-joined", { detail: { total: place } }));
     })
     .catch(() => {})
@@ -555,95 +373,84 @@ function showReferral(root, code, ref) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 }
 
-// 1080×1920 Instagram-Story card: a wax-sealed envelope and the invite link.
+// 1080×1920 Instagram-Story card: a wax-sealed envelope under the indigo lamp, and the invite link.
 function shareCard(code) {
   const W = 1080, H = 1920;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
   if (!ctx) return Promise.resolve(null);
-  const serif = 'ui-serif, "New York", Georgia, serif';
-  const sans = '-apple-system, "SF Pro Display", "Inter", system-ui, sans-serif';
+  const serif = '"Bodoni Moda", "Didot", Georgia, serif';
+  const sans = '"Hanken Grotesk", -apple-system, system-ui, sans-serif';
 
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#4a1128"); bg.addColorStop(1, "#1f0711");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W / 2, 860, 40, W / 2, 860, 720);
-  glow.addColorStop(0, "rgba(245,198,209,0.32)"); glow.addColorStop(1, "rgba(245,198,209,0)");
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-
-  // Scattered petals
-  const petals = ["#f5c6d1", "#ec9fb2", "#a8ecf0", "#fbeef1"];
-  let seed = parseInt(code, 16) || 7;
-  const rnd = () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822519) >>> 0) % 1000) / 1000;
-  for (let i = 0; i < 26; i++) {
-    ctx.save();
-    ctx.translate(rnd() * W, 280 + rnd() * 1360);
-    ctx.rotate(rnd() * Math.PI);
-    ctx.globalAlpha = 0.35 + rnd() * 0.4;
-    ctx.fillStyle = petals[i % petals.length];
-    ctx.beginPath(); ctx.ellipse(0, 0, 10 + rnd() * 12, 5 + rnd() * 5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+  ctx.fillStyle = "#07060d"; ctx.fillRect(0, 0, W, H);
+  // Pigeonholes
+  const cw = 150, ch = 105, gap = 10;
+  for (let y = gap; y < H; y += ch + gap) {
+    for (let x = gap - 40; x < W; x += cw + gap) {
+      const g = ctx.createLinearGradient(0, y, 0, y + ch);
+      g.addColorStop(0, "#030208"); g.addColorStop(1, "#14111f");
+      ctx.fillStyle = g; ctx.fillRect(x, y, cw, ch);
+    }
   }
-  ctx.globalAlpha = 1;
-  ctx.textAlign = "center";
+  // The lamp
+  const glow = ctx.createRadialGradient(W / 2, 780, 40, W / 2, 780, 820);
+  glow.addColorStop(0, "rgba(110,102,255,0.55)"); glow.addColorStop(1, "rgba(110,102,255,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  const shade = ctx.createLinearGradient(0, 1050, 0, H);
+  shade.addColorStop(0, "rgba(7,6,13,0)"); shade.addColorStop(0.35, "rgba(7,6,13,0.92)"); shade.addColorStop(1, "#07060d");
+  ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "rgba(251,238,241,0.7)";
-  ctx.font = `600 40px ${sans}`;
-  ctx.fillText("EpistleChat", W / 2, 330);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(239,230,214,0.78)";
+  ctx.font = `600 34px ${sans}`;
+  ctx.fillText("E P I S T L E C H A T", W / 2, 300);
 
   // Envelope
   ctx.save();
-  ctx.translate(W / 2, 830);
-  ctx.rotate(-0.05);
-  const ew = 720, eh = 470;
-  ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24;
-  ctx.fillStyle = "#fbf3e6";
-  roundRect(ctx, -ew / 2, -eh / 2, ew, eh, 26); ctx.fill();
+  ctx.translate(W / 2, 800);
+  ctx.rotate(-0.04);
+  const ew = 700, eh = 470;
+  ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 70; ctx.shadowOffsetY = 30;
+  ctx.fillStyle = "#f1e8d7";
+  roundRect(ctx, -ew / 2, -eh / 2, ew, eh, 10); ctx.fill();
   ctx.shadowColor = "transparent";
-  ctx.strokeStyle = "rgba(140,42,77,0.22)"; ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(-ew / 2 + 14, -eh / 2 + 14); ctx.lineTo(0, 40); ctx.lineTo(ew / 2 - 14, -eh / 2 + 14);
-  ctx.moveTo(-ew / 2 + 14, eh / 2 - 14); ctx.lineTo(-90, 10);
-  ctx.moveTo(ew / 2 - 14, eh / 2 - 14); ctx.lineTo(90, 10);
-  ctx.stroke();
+  ctx.fillStyle = "#e0d5bf";
+  ctx.beginPath(); ctx.moveTo(-ew / 2, -eh / 2); ctx.lineTo(ew / 2, -eh / 2); ctx.lineTo(0, 50); ctx.closePath(); ctx.fill();
   // Wax seal
-  const seal = ctx.createRadialGradient(-18, 20, 10, 0, 40, 92);
-  seal.addColorStop(0, "#c2355f"); seal.addColorStop(1, "#7a1734");
+  const seal = ctx.createRadialGradient(-20, 30, 8, 0, 50, 92);
+  seal.addColorStop(0, "#7f78ff"); seal.addColorStop(0.6, "#3d33c9"); seal.addColorStop(1, "#241c86");
   ctx.fillStyle = seal;
   ctx.beginPath();
-  for (let i = 0; i <= 24; i++) {
-    const a = (i / 24) * Math.PI * 2, r = 86 + (i % 2 ? 6 : -2);
-    ctx.lineTo(Math.cos(a) * r, 40 + Math.sin(a) * r);
+  for (let i = 0; i <= 28; i++) {
+    const a = (i / 28) * Math.PI * 2, r = 84 + (i % 2 ? 5 : -2);
+    ctx.lineTo(Math.cos(a) * r, 50 + Math.sin(a) * r);
   }
   ctx.fill();
-  ctx.fillStyle = "rgba(255,220,228,0.9)";
-  ctx.beginPath();
-  ctx.moveTo(0, 82);
-  ctx.bezierCurveTo(-70, 30, -38, -18, 0, 14);
-  ctx.bezierCurveTo(38, -18, 70, 30, 0, 82);
-  ctx.fill();
+  ctx.fillStyle = "rgba(236,234,255,0.92)";
+  ctx.font = `italic 600 64px ${serif}`;
+  ctx.fillText("E", 0, 72);
   ctx.restore();
 
-  ctx.fillStyle = "#fbeef1";
-  ctx.font = `600 84px ${serif}`;
-  ctx.fillText("I saved my seat", W / 2, 1230);
+  ctx.fillStyle = "#efe6d6";
+  ctx.font = `500 96px ${serif}`;
+  ctx.fillText("I saved my seat.", W / 2, 1260);
   ctx.font = `italic 400 52px ${serif}`;
-  ctx.fillStyle = "rgba(251,238,241,0.78)";
-  ctx.fillText("Private chats. Beautiful letters.", W / 2, 1310);
+  ctx.fillStyle = "#aaa5ff";
+  ctx.fillText("Private chats. Beautiful letters.", W / 2, 1340);
 
   ctx.font = `500 40px ${sans}`;
-  ctx.fillStyle = "rgba(251,238,241,0.62)";
-  ctx.fillText("Join me on the waitlist 💐", W / 2, 1450);
+  ctx.fillStyle = "rgba(239,230,214,0.74)";
+  ctx.fillText("Join me on the waitlist", W / 2, 1470);
 
   // Link pill
   const link = referralLink(code).replace("https://", "");
   ctx.font = `600 36px ${sans}`;
   const pw = Math.min(W - 120, ctx.measureText(link).width + 90);
-  ctx.fillStyle = "#f5c6d1";
-  roundRect(ctx, (W - pw) / 2, 1500, pw, 96, 48); ctx.fill();
-  ctx.fillStyle = "#1f0711";
-  ctx.fillText(link, W / 2, 1561, W - 160);
+  ctx.fillStyle = "#efe6d6";
+  roundRect(ctx, (W - pw) / 2, 1520, pw, 96, 48); ctx.fill();
+  ctx.fillStyle = "#07060d";
+  ctx.fillText(link, W / 2, 1581, W - 160);
 
   return new Promise((res) => c.toBlob(res, "image/png"));
 }
@@ -668,7 +475,7 @@ function confetti() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   c.width = innerWidth * dpr; c.height = innerHeight * dpr;
   ctx.scale(dpr, dpr);
-  const colors = ["#f5c6d1", "#a8ecf0", "#8c2a4d", "#fbeef1", "#ec9fb2"];
+  const colors = ["#efe6d6", "#aaa5ff", "#6e66ff", "#3d33c9", "#ffffff"];
   const parts = Array.from({ length: 140 }, () => ({
     x: innerWidth / 2, y: innerHeight * 0.45,
     vx: (Math.random() - 0.5) * 16, vy: Math.random() * -16 - 4,
@@ -744,7 +551,7 @@ function confetti() {
       apply();
     })
   );
-  // "/" focuses search, like Linear/Notion
+  // "/" focuses search
   addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {
       e.preventDefault(); input.focus();

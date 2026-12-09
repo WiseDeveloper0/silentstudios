@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Support · Silent Studios Entertainment</title>
-  <meta name="description" content="Help articles and answers about EpistleChat, the waitlist and Silent Studios Entertainment." />
-  <meta name="theme-color" content="#1f0711" />
+  <meta name="description" content="Answers about EpistleChat, the waitlist, your privacy and Silent Studios Entertainment." />
+  <meta name="theme-color" content="#07060d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <script>document.documentElement.classList.add("cms-loading");setTimeout(function(){document.documentElement.classList.remove("cms-loading")},2500)</script>
 </head>
@@ -18,86 +18,83 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
+      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
       <ul class="nav-links" id="nav-links">
-        <li class="nav-pill" aria-hidden="true"></li>
-        <li><a href="epistlechat.html">EpistleChat <span class="tag live">Soon</span></a></li>
-        <li><a href="kraylus.html">Kraylus <span class="tag">Concept</span></a></li>
+        <li><a href="epistlechat.html">EpistleChat</a></li>
+        <li><a href="kraylus.html">Kraylus</a></li>
         <li><a href="support.html" aria-current="page">Support</a></li>
+        <li class="mobile-cta"><a href="epistlechat.html#join">Join the waitlist</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" href="epistlechat.html#join" data-magnetic>Join waitlist</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <a class="btn btn-lamp btn-sm nav-cta" href="epistlechat.html#join">Join the waitlist</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page-hero" id="support">
-      <div class="glow" aria-hidden="true"></div>
+    <section class="wall-scene page-hero" id="support" data-lamp="82,18" aria-labelledby="hero-title">
+      <div class="wall" data-seed="5" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
       <div class="container">
-        <span class="eyebrow fade-up">Support</span>
-        <h1 class="display fade-up d1">How can we <span class="serif gradient-text">help?</span></h1>
-
-        <form class="search-bar fade-up d2" id="faq-form" role="search" style="margin-top:36px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="faq-search" type="search" placeholder="Search help articles…  (press / )" aria-label="Search help articles" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Search</button>
+        <h1 class="display" id="hero-title">How can we <em>help?</em></h1>
+        <form class="search-bar" id="faq-form" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="faq-search" type="search" placeholder="Search help articles" aria-label="Search help articles" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+          <button class="btn btn-lamp btn-sm" type="submit">Search</button>
         </form>
-
-        <div class="filters fade-up d3" role="group" aria-label="Filter by topic">
+        <div class="filters" role="group" aria-label="Filter by topic">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
           <button class="chip" type="button" data-filter="epistle" aria-pressed="false">EpistleChat <span class="count"></span></button>
           <button class="chip" type="button" data-filter="waitlist" aria-pressed="false">Waitlist <span class="count"></span></button>
           <button class="chip" type="button" data-filter="account" aria-pressed="false">Account &amp; privacy <span class="count"></span></button>
           <button class="chip" type="button" data-filter="studio" aria-pressed="false">Studio <span class="count"></span></button>
         </div>
-
         <p class="result-count" aria-live="polite"></p>
         <div class="faq" data-list="support.faqs">
-          <details class="card faq-item" data-cat="waitlist">
+          <details class="faq-item" data-cat="waitlist">
             <summary><span class="q">How do I join the EpistleChat waitlist?</span><span class="plus" aria-hidden="true"></span></summary>
-            <div class="answer">Head to the <a href="epistlechat.html#join">EpistleChat page</a>, enter your email and pick your device. That's it. We'll email you when it's ready to pre-download.</div>
+            <div class="answer">Head to the <a href="epistlechat.html#join">EpistleChat page</a>, enter your email and tap Join the waitlist. That's it. We'll email you when it's ready to pre-download.</div>
           </details>
-          <details class="card faq-item" data-cat="waitlist">
+          <details class="faq-item" data-cat="waitlist">
             <summary><span class="q">When will I hear from you?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">We'll only email you when there's real news: when pre-download opens on the App Store, and on launch day. No newsletters you didn't ask for.</div>
           </details>
-          <details class="card faq-item" data-cat="waitlist">
+          <details class="faq-item" data-cat="waitlist">
             <summary><span class="q">How do I leave the waitlist?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">Every email we send has an unsubscribe link. You can also email support@silentstudios.online and we'll remove you right away.</div>
           </details>
-          <details class="card faq-item" data-cat="epistle">
+          <details class="faq-item" data-cat="epistle">
             <summary><span class="q">What is EpistleChat?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">EpistleChat is an end-to-end encrypted messenger for iPhone: private chats and beautiful letters. Write real letters delivered as a classic letter, royal scroll, message in a bottle, paper plane, time capsule or museum exhibit, and chat, call and hang out in communities in the same app.</div>
           </details>
-          <details class="card faq-item" data-cat="epistle">
+          <details class="faq-item" data-cat="epistle">
             <summary><span class="q">Which devices will EpistleChat support?</span><span class="plus" aria-hidden="true"></span></summary>
-            <div class="answer">EpistleChat launches first on iOS through the App Store, with Android coming later. Pick Android when you join the waitlist and we'll email you the moment it's ready.</div>
+            <div class="answer">EpistleChat launches first on iOS through the App Store, with Android coming later. Join the waitlist and we'll email you when Android is ready too.</div>
           </details>
-          <details class="card faq-item" data-cat="epistle">
+          <details class="faq-item" data-cat="epistle">
             <summary><span class="q">Will EpistleChat be free?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">Yes. EpistleChat is free. Optional memberships unlock extra cosmetics and bigger limits.</div>
           </details>
-          <details class="card faq-item" data-cat="account">
+          <details class="faq-item" data-cat="account">
             <summary><span class="q">What do you do with my email?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">We use it only to tell you about EpistleChat's availability. We never sell or share it with advertisers.</div>
           </details>
-          <details class="card faq-item" data-cat="account">
+          <details class="faq-item" data-cat="account">
             <summary><span class="q">Is my data private?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">Yes. Messages, photos, voice notes and files are end-to-end encrypted, and your encryption keys stay on your device. There&#x27;s also Face ID lock, two-factor sign-in, screenshot and screen recording alerts and safer defaults for teen accounts. No ads, and your data is never sold.</div>
           </details>
-          <details class="card faq-item" data-cat="studio">
+          <details class="faq-item" data-cat="studio">
             <summary><span class="q">What is Kraylus?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">Kraylus is our next app: a finance app for sending and receiving money, managing digital assets, and taking payments in person with a point of sale for your business. It&#x27;s still in the concept stage and development hasn&#x27;t started yet. Follow along on the <a href="kraylus.html">Kraylus page</a>.</div>
           </details>
-          <details class="card faq-item" data-cat="studio">
+          <details class="faq-item" data-cat="studio">
             <summary><span class="q">How do I contact Silent Studios Entertainment?</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="answer">Use the <a href="index.html#contact">contact form</a> or email support@silentstudios.online. We usually reply within two working days.</div>
           </details>
         </div>
         <div class="empty" hidden>
-          <p style="margin:0 0 12px;font-size:18px;color:var(--text)">No articles match that.</p>
-          <p style="margin:0 0 20px">Try another word, or ask us directly.</p>
-          <a class="btn btn-ghost btn-sm" href="index.html#contact">Contact us</a>
+          <p class="big">No articles match that.</p>
+          <p>Try another word, or ask us directly.</p>
+          <a class="btn btn-line btn-sm" href="index.html#contact">Contact us</a>
         </div>
       </div>
     </section>
@@ -106,23 +103,24 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
-        <div class="footer-links">
-          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><span class="footer-sub"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span><a href="kraylus.html">Kraylus</a></div>
+        <div>
+          <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
+          <p>An independent studio making calm, carefully built apps. EpistleChat is the first.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><a href="kraylus.html">Kraylus</a></div>
           <div><h4>Studio</h4><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
           <div><h4>Help</h4><a href="support.html">Support</a><a href="mailto:support@silentstudios.online">Email us</a></div>
-        </div>
+          <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+        </nav>
       </div>
-      <div class="footer-mark" aria-hidden="true">
-        <p class="footer-word">SILENT&nbsp;STUDIOS</p>
-        <p class="footer-ent"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span><span>T</span><span>A</span><span>I</span><span>N</span><span>M</span><span>E</span><span>N</span><span>T</span></p>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
+      <p class="footer-word" aria-hidden="true">Silent Studios</p>
+      <div class="footer-bottom"><span>&copy; <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
     </div>
   </footer>
 
   <script src="assets/content.js"></script>
   <script src="assets/main.js"></script>
-  <script src="assets/fx.js"></script>
+  <script src="assets/room.js"></script>
 </body>
 </html>

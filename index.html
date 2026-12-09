@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Silent Studios Entertainment — Quietly crafted apps</title>
-  <meta name="description" content="Silent Studios Entertainment is an independent studio building calm, beautifully crafted apps. Home of EpistleChat and Kraylus." />
-  <meta name="theme-color" content="#1f0711" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Silent Studios Entertainment · Makers of EpistleChat</title>
+  <meta name="description" content="Silent Studios Entertainment is an independent studio building calm, beautifully crafted apps. Our first, EpistleChat, is coming to the App Store." />
+  <meta name="theme-color" content="#07060d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <script>document.documentElement.classList.add("cms-loading");setTimeout(function(){document.documentElement.classList.remove("cms-loading")},2500)</script>
 </head>
@@ -18,210 +18,125 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
+      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
       <ul class="nav-links" id="nav-links">
-        <li class="nav-pill" aria-hidden="true"></li>
-        <li><a href="epistlechat.html">EpistleChat <span class="tag live">Soon</span></a></li>
-        <li><a href="kraylus.html">Kraylus <span class="tag">Concept</span></a></li>
+        <li><a href="epistlechat.html">EpistleChat</a></li>
+        <li><a href="kraylus.html">Kraylus</a></li>
         <li><a href="support.html">Support</a></li>
+        <li class="mobile-cta"><a href="epistlechat.html#join">Join the waitlist</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" href="epistlechat.html#join" data-magnetic>Join waitlist</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <a class="btn btn-lamp btn-sm nav-cta" href="epistlechat.html#join">Join the waitlist</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ========== HERO ========== -->
-    <section class="hero">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-fade" aria-hidden="true"></div>
-      <canvas class="hero-particles" aria-hidden="true"></canvas>
-      <div class="hero-shape-caption" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <a class="hero-badge fade-up" href="epistlechat.html#join">
-          <b>NEW</b> <span data-c="home.hero_badge">EpistleChat is coming to the App Store</span> <span aria-hidden="true">→</span>
-        </a>
-        <h1 class="display">
-          <span class="line"><span data-c="home.hero_line1">Quietly</span></span>
-          <span class="line"><span><em class="gradient-text" data-c="home.hero_line2_italic">crafted</em> <span data-c="home.hero_line2">apps</span></span></span>
-          <span class="line"><span data-c="home.hero_line3">that speak up.</span></span>
-        </h1>
-        <div class="hero-sub">
-          <p class="lede fade-up d1" data-c="home.hero_intro">Silent Studios Entertainment is an independent studio making calm, beautifully built software. Less noise, more meaning, and the details you feel before you notice them.</p>
-          <div class="hero-actions fade-up d2">
-            <a class="btn btn-primary" href="epistlechat.html#join" data-magnetic>Get early access <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#work" data-magnetic>See our apps</a>
+    <section class="wall-scene hero home-hero" data-lamp="76,40" aria-labelledby="hero-title">
+      <div class="wall" data-seed="23" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="display" id="hero-title">
+            <span class="ln" data-c="home.hero_line1">Quietly</span>
+            <span class="ln"><em data-c="home.hero_line2_italic">crafted</em> <span data-c="home.hero_line2">apps</span></span>
+            <span class="ln" data-c="home.hero_line3">that speak up.</span>
+          </h1>
+          <p class="lede" data-c="home.hero_intro">Silent Studios Entertainment is an independent studio making calm, beautifully built software. Less noise, more meaning, and the details you feel before you notice them.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lamp" href="epistlechat.html#join">Join the waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-line" href="epistlechat.html">Meet EpistleChat</a>
           </div>
         </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
-    </section>
-
-    <!-- ========== MARQUEE ========== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Design</span><span class="serif">with intent</span><span>EpistleChat</span><span class="serif">Kraylus</span><span>Built in silence</span><span class="serif">made to be felt</span><span>Independent</span><span class="serif">since day one</span>
-        <span>Design</span><span class="serif">with intent</span><span>EpistleChat</span><span class="serif">Kraylus</span><span>Built in silence</span><span class="serif">made to be felt</span><span>Independent</span><span class="serif">since day one</span>
-      </div>
-    </div>
-
-    <!-- ========== ENVELOPE SCROLL SCENE ========== -->
-    <section class="envelope-scene" aria-label="EpistleChat letters">
-      <div class="env-sticky">
-        <div class="env-head">
-          <span class="eyebrow" data-c="home.env_eyebrow">EpistleChat</span>
-          <h2 class="section-title"><span data-c="home.env_title_1">Some words deserve</span><br /><span class="serif gradient-text" data-c="home.env_title_2">more than a bubble.</span></h2>
-        </div>
-        <div class="envelope">
-          <div class="env-back"></div>
-          <div class="letter">
-            <p class="letter-text" data-c="home.letter_text">Dear you, thank you for every late-night call, every terrible joke and every time you showed up. Some words deserve more than a text bubble, so here they are, sealed in wax.</p>
-            <p class="letter-sign" data-c="home.letter_sign">With love, always</p>
+        <div class="feature-slot">
+          <a class="phone" href="epistlechat.html" tabindex="-1" aria-hidden="true">
+            <div class="phone-screen"><img src="assets/epistle/conversation.webp" width="440" height="956" fetchpriority="high" alt="" /></div>
+          </a>
+          <div class="caption">
+            <a href="epistlechat.html"><b>Epistle<em>Chat</em></b></a>
+            <span>Private chats. Beautiful letters.<br />Our first app, for iPhone.</span>
+            <a class="news-link" href="epistlechat.html"><span class="dot wax" aria-hidden="true"></span><span data-c="home.hero_badge">Coming to the App Store</span></a>
           </div>
-          <div class="env-front"></div>
-          <div class="env-flap"></div>
-          <div class="seal" aria-hidden="true"><span class="half l">S</span><span class="half r">S</span></div>
-        </div>
-        <a class="btn btn-primary env-cta" href="epistlechat.html#join" data-magnetic><span data-c="home.env_cta">Write your first letter</span> <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <!-- ========== PRODUCTS ========== -->
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-head split">
-          <div>
-            <span class="eyebrow reveal">Our apps</span>
-            <h2 class="section-title reveal" style="--delay:.08s">Two ideas.<br /><span class="serif">One obsession.</span></h2>
-          </div>
-          <p class="lede reveal" style="--delay:.16s" data-c="home.apps_intro">We'd rather ship one thing people love than ten things they forget. Here's what's on our desk right now.</p>
-        </div>
-
-        <div class="products">
-          <article class="card product reveal">
-            <div class="product-top">
-              <div class="app-icon epistle" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14Z"/><path d="m7.5 8 4.5 3 4.5-3"/></svg>
-              </div>
-              <span class="status"><i></i> <span data-c="home.epistle_status">Waitlist open</span></span>
-            </div>
-            <h3>EpistleChat</h3>
-            <p data-c="home.epistle_card_text">Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you'll love. Coming soon to the App Store.</p>
-            <a class="btn btn-primary btn-sm" href="epistlechat.html" data-magnetic>Explore EpistleChat <span class="arrow" aria-hidden="true">→</span></a>
-            <div class="mock" aria-hidden="true">
-              <div class="bubble them">Did my letter arrive? 💌</div>
-              <div class="bubble me">Message in a bottle?? It washed up this morning 🌊</div>
-              <div class="bubble them">Next one is a time capsule. No peeking.</div>
-              <div class="bubble them typing"><span></span><span></span><span></span></div>
-            </div>
-          </article>
-
-          <article class="card product reveal" style="--delay:.12s">
-            <div class="product-top">
-              <div class="app-icon kraylus" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1f0711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>
-              </div>
-              <span class="status idle"><i></i> <span data-c="home.kraylus_status">In concept</span></span>
-            </div>
-            <h3>Kraylus</h3>
-            <p data-c="home.kraylus_card_text">Our next big idea: a finance app for payments, digital assets and point of sale, built with the same calm and care. Still on the drawing board.</p>
-            <a class="btn btn-ghost btn-sm" href="kraylus.html" data-magnetic>Follow along <span class="arrow" aria-hidden="true">→</span></a>
-            <div class="blueprint" aria-hidden="true">
-              <div class="orb"><span class="dot"></span></div>
-              <small>KRYL-01 / SKETCH</small>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== STATEMENT ========== -->
     <section class="statement">
       <div class="container">
         <p data-c-rich="home.statement">We believe the best technology is <span data-accent="accent">quiet.</span> It respects your attention, earns your trust, and <span data-accent="accent2">gets out of the way</span> so the people you care about can come through.</p>
       </div>
     </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head split">
-          <div>
-            <span class="eyebrow reveal">About us</span>
-            <h2 class="section-title reveal" style="--delay:.08s">Small studio.<br /><span class="serif">Loud standards.</span></h2>
+    <section class="bay left" id="work" aria-labelledby="epistle-title">
+      <div class="rail" aria-hidden="true"><span>First from the studio</span></div>
+      <div class="postmark" data-text="EpistleChat" data-date="2026" aria-hidden="true"></div>
+      <div class="container letter-desk">
+        <div class="letter-copy">
+          <h2 class="title" id="epistle-title"><span data-c="home.env_title_1">Some words deserve</span> <em data-c="home.env_title_2">more than a bubble.</em></h2>
+          <p class="lede" data-c="home.epistle_card_text">Private chats. Beautiful letters. An end-to-end encrypted messenger for iPhone, with letters worth keeping and communities you&#x27;ll love. Coming soon to the App Store.</p>
+          <p class="status-line live" data-c="home.epistle_status">Waitlist open</p>
+          <div class="hero-actions">
+            <a class="btn btn-lamp" href="epistlechat.html#join">Join the waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="link-arrow" href="epistlechat.html">Explore EpistleChat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <p class="lede reveal" style="--delay:.16s" data-c="home.about_intro">Silent Studios Entertainment is a small, independent team designing and building apps end to end. No investors to please and no ads to sell, just products we'd want on our own home screens.</p>
         </div>
+        <figure class="paper" style="margin:0">
+          <p data-c="home.letter_text">Dear you, thank you for every late-night call, every terrible joke and every time you showed up. Some words deserve more than a text bubble, so here they are, sealed in wax.</p>
+          <p class="sign" data-c="home.letter_sign">With love, always</p>
+          <span class="seal" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
 
-        <div class="about-grid" data-list="home.values">
-          <article class="card value reveal">
-            <span class="num">01</span>
-            <h3>Craft over volume</h3>
-            <p>We sweat the spacing, the timing of every animation and the words on every button, because that's where trust is built.</p>
-          </article>
-          <article class="card value reveal" style="--delay:.1s">
-            <span class="num">02</span>
-            <h3>Privacy by default</h3>
-            <p>Your conversations are yours. We collect what's needed to make the app work and nothing we'd be uncomfortable explaining.</p>
-          </article>
-          <article class="card value reveal" style="--delay:.2s">
-            <span class="num">03</span>
-            <h3>Built in the open</h3>
-            <p>We share what we're making as we make it. Join the waitlist and you'll hear about it first, with no spam.</p>
-          </article>
-        </div>
-
-        <div class="stats reveal" data-list="home.stats">
-          <div class="stat"><b data-count="2">0</b><span>Apps in the works</span></div>
-          <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Independent</span></div>
-          <div class="stat"><b>0</b><span>Ads, ever</span></div>
-          <div class="stat"><b>∞</b><span>Cups of coffee</span></div>
+    <section class="bay dim" aria-labelledby="kraylus-title">
+      <div class="container">
+        <div class="next-slot">
+          <div>
+            <h3 id="kraylus-title">Kraylus</h3>
+            <span class="status-line" data-c="home.kraylus_status">In concept</span>
+          </div>
+          <p data-c="home.kraylus_card_text">Our next big idea: a finance app for payments, digital assets and point of sale, built with the same calm and care. Still on the drawing board.</p>
+          <a class="link-arrow" href="kraylus.html">Follow along <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact" style="padding-top:0">
+    <section class="bay" id="about" aria-labelledby="about-title">
+      <div class="rail" aria-hidden="true"><span>The studio</span></div>
+      <div class="container">
+        <div class="bay-head">
+          <h2 class="title" id="about-title">Small studio. <em>Loud standards.</em></h2>
+          <p class="lede" data-c="home.about_intro">Silent Studios Entertainment is a small, independent team designing and building apps end to end. No investors to please and no ads to sell, just products we&#x27;d want on our own home screens.</p>
+        </div>
+        <ul class="ledger" data-list="home.values">
+          <li><h3>Craft over volume</h3><p>We sweat the spacing, the timing of every animation and the words on every button, because that&#x27;s where trust is built.</p></li>
+          <li><h3>Privacy by default</h3><p>Your data is yours. We collect what&#x27;s needed to make the app work and nothing we&#x27;d be uncomfortable explaining.</p></li>
+          <li><h3>Built in the open</h3><p>We share what we&#x27;re making as we make it. Join the waitlist and you&#x27;ll hear about it first, with no spam.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bay left" id="contact" aria-labelledby="contact-title">
+      <div class="postmark" data-text="Write to us" data-date="REPLY" aria-hidden="true"></div>
       <div class="container contact">
-        <div>
-          <span class="eyebrow reveal">Contact</span>
-          <h2 class="section-title reveal" style="--delay:.08s">Say <span class="serif gradient-text">hello.</span></h2>
-          <p class="lede reveal" style="--delay:.16s" data-c="home.contact_intro">Press, partnerships, feedback or just a kind word. We read everything.</p>
-          <ul class="contact-list reveal" style="--delay:.22s">
-            <li><a href="mailto:support@silentstudios.online">support@silentstudios.online <small>Email →</small></a></li>
-            <li><a href="support.html">Help &amp; FAQs <small>Support →</small></a></li>
-            <li><a href="epistlechat.html#join">EpistleChat waitlist <small>Join →</small></a></li>
+        <div class="contact-copy">
+          <h2 class="title" id="contact-title">Say <em>hello.</em></h2>
+          <p class="lede" data-c="home.contact_intro">Press, partnerships, feedback or just a kind word. We read everything.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:support@silentstudios.online">support@silentstudios.online <small>Email</small></a></li>
+            <li><a href="support.html">Help &amp; FAQs <small>Support</small></a></li>
+            <li><a href="epistlechat.html#join">EpistleChat waitlist <small>Join</small></a></li>
           </ul>
         </div>
-
-        <form class="card form reveal" id="contact-form" style="--delay:.12s" novalidate>
+        <form class="form" id="contact-form" novalidate>
           <div class="row-2">
-            <div class="field">
-              <label for="c-name">Name</label>
-              <input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="c-email">Email</label>
-              <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-            </div>
+            <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your name" required /></div>
+            <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
           </div>
           <div class="field">
             <label for="c-topic">Topic</label>
-            <select class="select input" id="c-topic" name="topic">
-              <option>General</option>
-              <option>EpistleChat</option>
-              <option>Kraylus</option>
-              <option>Press</option>
-              <option>Partnerships</option>
-            </select>
+            <select class="input" id="c-topic" name="topic"><option>General</option><option>EpistleChat</option><option>Kraylus</option><option>Press</option><option>Partnerships</option></select>
           </div>
-          <div class="field">
-            <label for="c-msg">Message</label>
-            <textarea class="textarea" id="c-msg" name="message" placeholder="What's on your mind?" required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit" data-magnetic>Send message <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="field"><label for="c-msg">Message</label><textarea class="input" id="c-msg" name="message" placeholder="What&#x27;s on your mind?" required></textarea></div>
+          <button class="btn btn-lamp" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -231,23 +146,24 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
-        <div class="footer-links">
-          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><span class="footer-sub"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span><a href="kraylus.html">Kraylus</a></div>
+        <div>
+          <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
+          <p>An independent studio making calm, carefully built apps. EpistleChat is the first.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><a href="kraylus.html">Kraylus</a></div>
           <div><h4>Studio</h4><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
           <div><h4>Help</h4><a href="support.html">Support</a><a href="mailto:support@silentstudios.online">Email us</a></div>
-        </div>
+          <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+        </nav>
       </div>
-      <div class="footer-mark" aria-hidden="true">
-        <p class="footer-word">SILENT&nbsp;STUDIOS</p>
-        <p class="footer-ent"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span><span>T</span><span>A</span><span>I</span><span>N</span><span>M</span><span>E</span><span>N</span><span>T</span></p>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
+      <p class="footer-word" aria-hidden="true">Silent Studios</p>
+      <div class="footer-bottom"><span>&copy; <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
     </div>
   </footer>
 
   <script src="assets/content.js"></script>
   <script src="assets/main.js"></script>
-  <script src="assets/fx.js"></script>
+  <script src="assets/room.js"></script>
 </body>
 </html>

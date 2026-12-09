@@ -8,7 +8,7 @@
     "Your data is never sold",
     "Free to use"
   ],
-  "waitlist_title": "Be first in line ✉️",
+  "waitlist_title": "Be first in line",
   "waitlist_text": "Drop your email and we'll ping you the moment EpistleChat is ready to pre-download on the App Store.",
   "hero_screenshot": "assets/epistle/letters.webp",
   "letters_title": "Letters, reimagined.",
@@ -160,19 +160,6 @@
         "Pocket Notes: a short status that fades after 24 hours",
         "Link Spotify, Steam, PlayStation, AniList, Twitch and more",
         "Show as Active, Sleep, Do Not Disturb, or appear offline"
-      ]
-    },
-    {
-      "emoji": "🔒",
-      "title": "Private by design",
-      "text": "Your conversations belong to you.",
-      "points": [
-        "End-to-end encrypted messages, photos, voice notes and files",
-        "Your encryption keys stay on your device",
-        "Screenshot and screen recording alerts, and chats hidden in the app switcher",
-        "Face ID lock and two-factor sign-in",
-        "Teen accounts with safer defaults",
-        "No ads, and your data is never sold"
       ]
     }
   ],

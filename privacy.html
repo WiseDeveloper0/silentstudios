@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Privacy Policy · Silent Studios Entertainment</title>
-  <meta name="description" content="Silent Studios Entertainment Privacy Policy." />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#1f0711" />
+  <meta name="description" content="How Silent Studios Entertainment handles your data across the website, EpistleChat and Kraylus." />
+  <meta name="theme-color" content="#07060d" />
+  <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <script>document.documentElement.classList.add("cms-loading");setTimeout(function(){document.documentElement.classList.remove("cms-loading")},2500)</script>
 </head>
@@ -19,26 +18,29 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
+      <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
       <ul class="nav-links" id="nav-links">
-        <li class="nav-pill" aria-hidden="true"></li>
-        <li><a href="epistlechat.html">EpistleChat <span class="tag live">Soon</span></a></li>
-        <li><a href="kraylus.html">Kraylus <span class="tag">Concept</span></a></li>
+        <li><a href="epistlechat.html">EpistleChat</a></li>
+        <li><a href="kraylus.html">Kraylus</a></li>
         <li><a href="support.html">Support</a></li>
+        <li class="mobile-cta"><a href="epistlechat.html#join">Join the waitlist</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm nav-cta" href="epistlechat.html#join" data-magnetic>Join waitlist</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <a class="btn btn-lamp btn-sm nav-cta" href="epistlechat.html#join">Join the waitlist</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page-hero legal-hero">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="container legal-wrap">
-        <span class="eyebrow">Legal</span>
-        <h1 class="display legal-title" data-c="privacy.title">Privacy Policy</h1>
-        <p class="legal-updated">Last updated: <span data-c="privacy.updated">[Placeholder: date]</span></p>
+    <section class="wall-scene page-hero" data-lamp="86,10" aria-labelledby="hero-title">
+      <div class="wall" data-seed="31" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+      <div class="container">
+        <h1 class="display" id="hero-title" data-c="privacy.title">Privacy Policy</h1>
+        <p class="fine">Last updated: <span data-c="privacy.updated">[Placeholder: date]</span></p>
         <p class="lede" data-c="privacy.intro">[Placeholder: a short summary of your privacy promise.]</p>
+      </div>
+    </section>
+    <section>
+      <div class="container">
         <article class="legal" data-c-html="privacy.body">
 <h2>1. Introduction</h2>
 <p>[Placeholder: who you are (Silent Studios Entertainment), what this policy covers (the Silent Studios Entertainment website, EpistleChat and Kraylus) and how to contact you]</p>
@@ -72,22 +74,24 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><span class="logo-mark" aria-hidden="true"></span><span class="logo-name">SILENT STUDIOS<small>ENTERTAINMENT</small></span></a>
-        <div class="footer-links">
-          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><span class="footer-sub"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></span><a href="kraylus.html">Kraylus</a></div>
+        <div>
+          <a class="logo" href="index.html" aria-label="Silent Studios Entertainment home"><b>Silent Studios</b><small>ENTERTAINMENT</small></a>
+          <p>An independent studio making calm, carefully built apps. EpistleChat is the first.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <div><h4>Apps</h4><a href="epistlechat.html">EpistleChat</a><a href="kraylus.html">Kraylus</a></div>
           <div><h4>Studio</h4><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div>
           <div><h4>Help</h4><a href="support.html">Support</a><a href="mailto:support@silentstudios.online">Email us</a></div>
-        </div>
+          <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+        </nav>
       </div>
-      <div class="footer-mark" aria-hidden="true">
-        <p class="footer-word">SILENT&nbsp;STUDIOS</p>
-        <p class="footer-ent"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span><span>T</span><span>A</span><span>I</span><span>N</span><span>M</span><span>E</span><span>N</span><span>T</span></p>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
+      <p class="footer-word" aria-hidden="true">Silent Studios</p>
+      <div class="footer-bottom"><span>&copy; <span data-year></span> Silent Studios Entertainment. All rights reserved.</span><span data-c-tagline>Made quietly.</span></div>
     </div>
   </footer>
 
   <script src="assets/content.js"></script>
   <script src="assets/main.js"></script>
+  <script src="assets/room.js"></script>
 </body>
 </html>

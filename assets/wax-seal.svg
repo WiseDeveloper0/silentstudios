@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Poured indigo wax: an irregular rim, a pressed flat disc, and an "E" monogram stamped into it. Drawn by hand for the Silent Studios site. -->
+  <defs>
+    <radialGradient id="pool" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#6a62f0"/>
+      <stop offset=".55" stop-color="#3d33c9"/>
+      <stop offset="1" stop-color="#231b88"/>
+    </radialGradient>
+    <radialGradient id="disc" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#3a30c2"/>
+      <stop offset=".8" stop-color="#2d24a6"/>
+      <stop offset="1" stop-color="#4b42d8"/>
+    </radialGradient>
+  </defs>
+  <!-- the spill: lumpy where the wax ran past the stamp -->
+  <path fill="url(#pool)" d="M61 6c9 0 13 4 20 5 8 2 14 1 19 7 5 6 3 12 7 19 4 8 9 12 8 22-1 9-7 12-9 20-2 9 1 14-5 21-6 6-12 4-20 8-8 4-12 9-22 9-9 0-13-6-21-9-8-3-15-2-20-9-5-6-2-12-5-20-3-8-10-12-10-22 0-9 6-13 9-21 3-8 1-14 7-20 6-6 13-4 21-8 8-4 12-12 22-12Z"/>
+  <!-- a lip of thicker wax catching the lamp -->
+  <path fill="none" stroke="#8f89ff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" d="M30 22c7-6 15-9 24-10M20 36c-2 4-4 8-4 13"/>
+  <!-- the pressed disc -->
+  <circle cx="60" cy="61" r="33" fill="url(#disc)"/>
+  <circle cx="60" cy="61" r="33" fill="none" stroke="#1b1470" stroke-width="2.4" stroke-opacity=".7"/>
+  <circle cx="60" cy="61" r="28" fill="none" stroke="#6e66ff" stroke-width="1" stroke-opacity=".55"/>
+  <!-- the monogram, pressed in: dark inset with a light lower edge -->
+  <text x="60" y="76" text-anchor="middle" font-family="Bodoni Moda, Didot, Bodoni 72, Georgia, serif" font-style="italic" font-weight="600" font-size="42" fill="#8f89ff" fill-opacity=".55">E</text>
+  <text x="60" y="74.5" text-anchor="middle" font-family="Bodoni Moda, Didot, Bodoni 72, Georgia, serif" font-style="italic" font-weight="600" font-size="42" fill="#1b1470">E</text>
+</svg>
