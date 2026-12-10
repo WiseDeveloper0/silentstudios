@@ -1,14 +1,14 @@
 {
   "status": "Coming to the App Store",
   "tagline": "Private chats. Beautiful letters.",
-  "intro": "An end-to-end encrypted iPhone messenger for chats full of personality, letters worth keeping and communities worth joining.",
+  "intro": "An end-to-end encrypted iPhone messenger where chats stay fun and letters arrive sealed in wax, carried by Pip the capybara.",
   "waitlist_title": "Be first in line",
   "waitlist_text": "Drop your email and we'll ping you the moment EpistleChat is ready to pre-order on the App Store.",
   "hero_screenshot": "assets/epistle/letters.webp",
   "letters_title": "Letters that make an entrance.",
-  "letters_intro": "Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.",
+  "letters_intro": "Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives. Try one:",
   "pip_line": "However it arrives, Pip the capybara carries it there.",
-  "letters_screenshot": "assets/epistle/new-letter.webp",
+  "letters_coda": "Write “Open when…” letters for the hard nights and the birthdays, add a scent or a bouquet where every flower means something, and keep the letters you receive as keepsakes.",
   "styles": [
     {
       "emoji": "✉️",
@@ -47,74 +47,21 @@
       "color": "#f08a3c"
     }
   ],
-  "letter_extras": [
-    {
-      "emoji": "💌",
-      "title": "Open when…",
-      "text": "Letters for when you miss me, when you can't sleep, or on your birthday."
-    },
-    {
-      "emoji": "🌸",
-      "title": "Scented letters",
-      "text": "Add a scent to set the mood before they read a word."
-    },
-    {
-      "emoji": "💐",
-      "title": "Bouquets with meaning",
-      "text": "Every flower in the bouquet says something."
-    },
-    {
-      "emoji": "🗝️",
-      "title": "Keepsakes",
-      "text": "Letters you receive are saved, so the important words stay."
-    }
-  ],
   "chat_title": "Chats that sound like your friends.",
   "chat_intro": "Everyday messages, with the fun turned back on.",
-  "features": [
-    {
-      "icon": "pen",
-      "title": "Draw together",
-      "text": "Doodle with each other right on the chat background."
-    },
-    {
-      "icon": "smile",
-      "title": "Your own stickers",
-      "text": "Make your own stickers and emoji."
-    },
-    {
-      "icon": "image",
-      "title": "Themes & wallpapers",
-      "text": "Pick a chat theme, or use your own photo as the wallpaper."
-    },
-    {
-      "icon": "globe",
-      "title": "On-device translation",
-      "text": "Read messages and letters in your own language, translated right on your phone."
-    }
-  ],
   "groups": [
     {
       "emoji": "🏠",
       "title": "Communities & Lounges",
-      "text": "Places you'll actually want to hang out.",
-      "points": [
-        "Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club",
-        "Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window",
-        "Host a Stage where the audience raises a hand to speak"
-      ]
+      "text": "Start a community from a template, hang out in voice lounges set in animated rooms, or host a Stage where the audience raises a hand to speak."
     },
     {
       "emoji": "🔔",
       "title": "Messages that respect your time",
-      "text": "Reach people without stressing them out.",
-      "points": [
-        "Send for \"Later\": it waits until their quiet hours are over",
-        "Mark something urgent when it really matters",
-        "Soft read receipts that don't put pressure on anyone"
-      ]
+      "text": "Send it for later so it lands after their quiet hours, mark what's really urgent, and keep read receipts soft."
     }
   ],
+  "chat_coda": "Also: draw together on the chat background, make your own stickers, pick a theme, and translate messages right on your phone.",
   "membership_title": "Free, with optional memberships.",
   "membership_text": "EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.",
   "mesh_eyebrow": "Offline & Nearby",

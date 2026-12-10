@@ -6,6 +6,8 @@
    ========================================================== */
 
 (() => {
+  // Hidden "before" states (demo rows waiting to fade in) only apply when scripts actually run.
+  document.documentElement.classList.add("js");
   const page = document.body.dataset.page; // home | epistlechat | kraylus | support
   const files = ["site", page].filter(Boolean);
 
@@ -30,8 +32,8 @@
     "epistlechat.letter_extras": (items) =>
       items.map((x) => `<li><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join(""),
     "epistlechat.groups": (items) =>
-      items.map((g) => `<li><h3>${esc(g.title)}</h3>${g.text ? `<p>${esc(g.text)}</p>` : ""}
-        <ul>${(g.points || []).map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul></li>`).join(""),
+      items.map((g) => `<li><h3>${esc(g.title)}</h3>${g.text ? `<p>${esc(g.text)}</p>` : ""}${
+        g.points?.length ? `<ul>${g.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>` : ""}</li>`).join(""),
     "kraylus.explore": (items) =>
       items.map((f) => `<li><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></li>`).join(""),
     "kraylus.roadmap": (items) =>
@@ -94,10 +96,18 @@
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}));
 
-  window.SS_CONTENT_READY = Promise.all(files.map(load))
+  // The page never waits more than 2.5s: after that it runs on the copy already in the HTML,
+  // and a late answer is dropped so it can't re-render lists the scripts have already wired up.
+  let gaveUp = false;
+  const content = Promise.all(files.map(load))
     .then((parts) => {
+      if (gaveUp) return;
       const data = {};
       files.forEach((f, i) => (data[f] = parts[i]));
       try { apply(data); } catch (e) { console.error("[SilentStudios] content error", e); }
     });
+  window.SS_CONTENT_READY = Promise.race([
+    content,
+    new Promise((done) => setTimeout(() => { gaveUp = true; done(); }, 2500)),
+  ]);
 })();

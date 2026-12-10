@@ -38,14 +38,14 @@
         <div class="hero-copy">
           <h1 class="display" id="hero-title">Epistle<em>Chat</em></h1>
           <p class="tagline" data-c="epistlechat.tagline">Private chats. Beautiful letters.</p>
-          <p class="lede" data-c="epistlechat.intro">An end-to-end encrypted iPhone messenger for chats full of personality, letters worth keeping and communities worth joining.</p>
+          <p class="lede" data-c="epistlechat.intro">An end-to-end encrypted iPhone messenger where chats stay fun and letters arrive sealed in wax, carried by Pip the capybara.</p>
 
           <div class="waitlist" id="join" data-waitlist>
             <p class="wl-invited" id="wl-invited" hidden></p>
             <form class="wl-form" id="wl-form" novalidate>
-              <label class="wl-label" for="wl-email" data-c="epistlechat.waitlist_title">Be first in line</label>
+              <p class="wl-label" data-c="epistlechat.waitlist_title">Be first in line</p>
               <div class="wl-row">
-                <input class="wl-email" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="wl-error wl-note" />
+                <input class="wl-email" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-label="Your email" aria-describedby="wl-error wl-note" />
                 <button class="btn btn-lamp wl-submit" id="wl-submit" type="submit">Join the waitlist <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <p class="form-status err wl-error" id="wl-error" role="alert"></p>
@@ -64,7 +64,7 @@
                 <span class="seal"></span>
                 <img class="wl-pip" src="assets/epistle/pip-sit.webp" width="276" height="250" alt="" />
               </div>
-              <h2 tabindex="-1">Your seat is saved.</h2>
+              <h2 tabindex="-1">You&#x27;re in line.</h2>
               <p class="wl-position" hidden></p>
               <p>We&#x27;ll email <b class="wl-done-email"></b> as soon as EpistleChat is ready to pre-order on the App Store. <button class="wl-change" type="button">Change email</button></p>
               <div class="wl-referral">
@@ -88,7 +88,7 @@
             <div class="phone-screen"><img data-c-src="epistlechat.hero_screenshot" src="assets/epistle/letters.webp" width="440" height="956" fetchpriority="high" alt="EpistleChat Letters screen: the Mailbox, Pip, keepsakes from Amara and Jonah, and letters sent to Amara and Mum" /></div>
             <span class="arrival" aria-hidden="true"></span>
           </div>
-          <button class="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Send another letter</button>
+          <button class="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Watch it arrive again</button>
         </div>
       </div>
     </section>
@@ -100,11 +100,9 @@
       <div class="container">
         <h2 class="seal-line" id="private-title">Sealed before it <em>leaves your hands.</em><span class="wax-mark" aria-hidden="true"></span></h2>
         <ul class="ledger rows">
-          <li><h3>End-to-end encrypted</h3><p>Only you and the people in the chat can read your messages, photos, voice notes and files. Not even us.</p></li>
-          <li><h3>Your keys stay with you</h3><p>The keys that unlock your chats live on your iPhone. If you back them up, they&#x27;re locked with a passcode only you know.</p></li>
-          <li><h3>Capture alerts</h3><p>If someone screenshots or records your chat, you&#x27;ll know. Your chats are also hidden in the app switcher.</p></li>
-          <li><h3>Locked to you</h3><p>Lock the app with Face ID and add two-factor sign-in. Teens get safer defaults.</p></li>
-          <li><h3>No ads, nothing sold</h3><p>There are no ads, and we never sell your data. EpistleChat is free.</p></li>
+          <li><h3>End-to-end encrypted</h3><p>Only the people in the chat can read your messages, photos, voice notes and files. The keys live on your iPhone, so not even we can.</p></li>
+          <li><h3>You&#x27;ll know about screenshots</h3><p>If someone screenshots or records your chat, you&#x27;ll be told, and your chats stay hidden in the app switcher.</p></li>
+          <li><h3>Locked to you, never sold</h3><p>Face ID lock, two-factor sign-in and safer defaults for teens. No ads, and we never sell your data.</p></li>
         </ul>
       </div>
     </section>
@@ -112,14 +110,13 @@
     <!-- Letters -->
     <section class="bay" id="letters" aria-labelledby="letters-title">
       <div class="rail" aria-hidden="true"><span>Letters</span></div>
-      <div class="postmark" data-text="Air mail" data-date="LETTERS" aria-hidden="true"></div>
       <div class="container">
         <div class="bay-head">
           <h2 class="title" id="letters-title" data-c="epistlechat.letters_title">Letters that make an entrance.</h2>
-          <p class="lede" data-c="epistlechat.letters_intro">Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.</p>
+          <p class="lede" data-c="epistlechat.letters_intro">Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives. Try one:</p>
         </div>
         <div class="rack-wrap">
-          <ul class="rack" data-list="epistlechat.styles" aria-label="Ways a letter can arrive">
+          <ul class="rack" data-list="epistlechat.styles" aria-label="Ways a letter can arrive. Pick one to watch it arrive.">
             <li class="rack-slot"><b>Letter</b><span>The seal cracks and the page unfolds.</span></li>
             <li class="rack-slot"><b>Museum</b><span>Your words, framed and exhibited like art.</span></li>
             <li class="rack-slot"><b>Royal Scroll</b><span>A fanfare plays and the parchment unrolls.</span></li>
@@ -127,30 +124,30 @@
             <li class="rack-slot"><b>Message in a Bottle</b><span>It washes ashore and the cork pops.</span></li>
             <li class="rack-slot"><b>Paper Plane</b><span>It loops in and lands at their feet.</span></li>
           </ul>
-          <div class="phone sm">
-            <div class="phone-screen"><img data-c-src="epistlechat.letters_screenshot" src="assets/epistle/new-letter.webp" width="440" height="956" loading="lazy" alt="New Letter screen listing the delivery styles" /></div>
+          <!-- The letter arrives here in whichever style is picked (template art from the app) -->
+          <div class="phone sm arrive-phone">
+            <div class="phone-screen arrive-screen" aria-live="polite">
+              <img class="arrive-bg" src="assets/epistle/arrivals/letter-bg.jpg" width="560" height="1213" loading="lazy" alt="" />
+              <img class="arrive-letter" src="assets/epistle/arrivals/letter.jpg" width="600" height="903" loading="lazy" alt="A letter as it arrives in the Letter style in EpistleChat." />
+            </div>
           </div>
         </div>
         <p class="pip-line"><img src="assets/epistle/pip-walk.webp" width="276" height="250" alt="Pip the capybara, mid-stroll" /><span data-c="epistlechat.pip_line">However it arrives, Pip the capybara carries it there.</span></p>
-        <ul class="ledger four extras" data-list="epistlechat.letter_extras">
-          <li><h3>Open when…</h3><p>Letters for when you miss me, when you can&#x27;t sleep, or on your birthday.</p></li>
-          <li><h3>Scented letters</h3><p>Add a scent to set the mood before they read a word.</p></li>
-          <li><h3>Bouquets with meaning</h3><p>Every flower in the bouquet says something.</p></li>
-          <li><h3>Keepsakes</h3><p>Letters you receive are saved, so the important words stay.</p></li>
-        </ul>
+        <p class="lede letters-coda" data-c="epistlechat.letters_coda">Write “Open when…” letters for the hard nights and the birthdays, add a scent or a bouquet where every flower means something, and keep the letters you receive as keepsakes.</p>
       </div>
     </section>
 
     <!-- Chats -->
     <section class="bay left" id="chats" aria-labelledby="chats-title">
       <div class="rail" aria-hidden="true"><span>Chats</span></div>
-      <div class="postmark" data-text="Delivered" data-date="9:41" aria-hidden="true"></div>
       <div class="container">
         <div class="bay-head">
           <h2 class="title" id="chats-title" data-c="epistlechat.chat_title">Chats that sound like your friends.</h2>
           <p class="lede" data-c="epistlechat.chat_intro">Everyday messages, with the fun turned back on.</p>
         </div>
+        <a class="skip-inline" href="#close">Skip the demos and join the waitlist</a>
 
+        <div class="chat-stage">
         <div class="phone-pair">
           <!-- Chat list (recreated app screen) -->
           <div class="phone reveal phone-try">
@@ -164,13 +161,13 @@
                   <span class="nx-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M16.5 14.5c2.4 0 4 1.3 4.5 4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></span>
                 </div>
                 <div class="nx-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search chats</div>
-                <div class="nx-notes"><span class="nx-n"><i class="nx-bubble ask">Leave a note</i><span class="av" style="--a:#ff7ab6;--b:#8c2a4d">M</span><small>Your note</small><b class=nx-plus>+</b></span><span class="nx-n"><i class="nx-bubble">friday 🍿</i><span class="av" style="--a:#a78bfa;--b:#7c3aed">A</span><small>Amara</small></span><span class="nx-n"><i class="nx-bubble">ch. 12 📖</i><span class="av" style="--a:#f7a072;--b:#e85d75">L</span><small>Leah</small></span><span class="nx-n"><i class="nx-bubble">lo-fi 🎧</i><span class="av" style="--a:#fbbf24;--b:#f97316">J</span><small>Jonah</small></span></div>
+                <div class="nx-notes"><span class="nx-n"><i class="nx-bubble ask">Leave a note</i><span class="av" style="--a:#ff7ab6;--b:#8c2a4d">M</span><small>Your note</small><b class=nx-plus>+</b></span><span class="nx-n"><i class="nx-bubble">friday 🍿</i><span class="av" style="--a:#a78bfa;--b:#7c3aed">A</span><small>Amara</small></span><span class="nx-n"><i class="nx-bubble">ch. 12 📖</i><span class="av lt" style="--a:#f7a072;--b:#e85d75">L</span><small>Leah</small></span><span class="nx-n"><i class="nx-bubble">lo-fi 🎧</i><span class="av lt" style="--a:#fbbf24;--b:#f97316">J</span><small>Jonah</small></span></div>
                 <div class="nx-tabs"><span class="on">Messages</span><span>Communities</span></div>
                 <ul class="am-list nx-list">
-                  <li style="--i:0" data-chat="bookclub" data-order="0" tabindex="0" role="button" aria-label="Book Club. Press and hold to peek." class="unread"><span class="av" style="--a:#f7a072;--b:#e85d75">BC</span><div><span class="nx-top"><b>Book Club 📚</b><time>9:38 PM</time></span><span class="nx-bot"><p>Leah: Chapter 12 tonight?</p><em class="nx-badge">2</em></span></div></li>
+                  <li style="--i:0" data-chat="bookclub" data-order="0" tabindex="0" role="button" aria-label="Book Club. Press and hold to peek." class="unread"><span class="av lt" style="--a:#f7a072;--b:#e85d75">BC</span><div><span class="nx-top"><b>Book Club 📚</b><time>9:38 PM</time></span><span class="nx-bot"><p>Leah: Chapter 12 tonight?</p><em class="nx-badge">2</em></span></div></li>
                   <li style="--i:1" data-chat="amara" data-order="1" tabindex="0" role="button" aria-label="Amara. Press and hold to peek."><span class="av halo" style="--a:#a78bfa;--b:#7c3aed">A</span><div><span class="nx-top"><b class="fancy">Amara</b><time>9:20 PM</time></span><span class="nx-bot"><p class="nx-note">♪ Coming up roses · Harry Styles</p></span></div></li>
-                  <li style="--i:2" data-chat="trip" data-order="2" tabindex="0" role="button" aria-label="Weekend Trip. Press and hold to peek." class="unread"><span class="av" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><span class="nx-top"><b>Weekend Trip 🏕️</b><time>8:02 PM</time></span><span class="nx-bot"><p>Priya: 🗳️ Saturday or Sunday?</p><em class="nx-dot"></em></span></div></li>
-                  <li style="--i:3" data-chat="jonah" data-order="3" tabindex="0" role="button" aria-label="Jonah. Press and hold to peek."><span class="av" style="--a:#fbbf24;--b:#f97316">J</span><div><span class="nx-top"><b>Jonah</b><time>Thu</time></span><span class="nx-bot"><p>See you Saturday!</p></span></div></li>
+                  <li style="--i:2" data-chat="trip" data-order="2" tabindex="0" role="button" aria-label="Weekend Trip. Press and hold to peek." class="unread"><span class="av lt" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><span class="nx-top"><b>Weekend Trip 🏕️</b><time>8:02 PM</time></span><span class="nx-bot"><p>Priya: 🗳️ Saturday or Sunday?</p><em class="nx-dot"></em></span></div></li>
+                  <li style="--i:3" data-chat="jonah" data-order="3" tabindex="0" role="button" aria-label="Jonah. Press and hold to peek."><span class="av lt" style="--a:#fbbf24;--b:#f97316">J</span><div><span class="nx-top"><b>Jonah</b><time>Thu</time></span><span class="nx-bot"><p>See you Saturday!</p></span></div></li>
                   <li style="--i:4" data-chat="mum" data-order="4" tabindex="0" role="button" aria-label="Mum. Press and hold to peek."><span class="av" style="--a:#f5c6d1;--b:#d2455a">M</span><div><span class="nx-top"><b>Mum ❤️</b><time>Tue</time></span><span class="nx-bot"><p>🎤 Voice message (0:12)</p></span></div></li>
                 </ul>
                 <button class="am-folder" type="button" hidden aria-label="Open archived chats">
@@ -241,15 +238,14 @@
             <div class="pg-me"><div class="pg-bubble me"><span class="pg-text">I got the job!!</span></div></div>
             <p class="pg-hint"></p>
           </div>
-        
+        </div>
         </div>
 
-        <ul class="ledger four features-ledger" data-list="epistlechat.features">
-          <li><h3>Draw together</h3><p>Doodle with each other right on the chat background.</p></li>
-          <li><h3>Your own stickers</h3><p>Make your own stickers and emoji.</p></li>
-          <li><h3>Themes &amp; wallpapers</h3><p>Pick a chat theme, or use your own photo as the wallpaper.</p></li>
-          <li><h3>On-device translation</h3><p>Read messages and letters in your own language, translated right on your phone.</p></li>
+        <ul class="ledger two chat-coda" data-list="epistlechat.groups">
+          <li><h3>Communities &amp; Lounges</h3><p>Start a community from a template, hang out in voice lounges set in animated rooms, or host a Stage where the audience raises a hand to speak.</p></li>
+          <li><h3>Messages that respect your time</h3><p>Send it for later so it lands after their quiet hours, mark what&#x27;s really urgent, and keep read receipts soft.</p></li>
         </ul>
+        <p class="fine chat-extras" data-c="epistlechat.chat_coda">Also: draw together on the chat background, make your own stickers, pick a theme, and translate messages right on your phone.</p>
       </div>
     </section>
 
@@ -258,7 +254,7 @@
       <div class="rail" aria-hidden="true"><span data-c="epistlechat.mesh_eyebrow">Offline &amp; Nearby</span></div>
       <div class="container mesh-wrap">
         <div class="mesh-copy">
-          <h2 class="title" id="nearby-title"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span> <em data-c="epistlechat.mesh_title_2">Just people nearby.</em></h2>
+          <h2 class="title" id="nearby-title"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span> <span class="ln2" data-c="epistlechat.mesh_title_2">Just people nearby.</span></h2>
           <p class="lede" data-c="epistlechat.mesh_text">Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
           <ul class="mesh-points">
             <li data-c="epistlechat.mesh_point_1">No account, data or Wi-Fi needed</li>
@@ -267,33 +263,19 @@
           </ul>
         </div>
         <div class="mesh-term reveal" style="--delay:.12s" role="group" aria-label="Try the Bluetooth mesh: type a message to send it to everyone nearby, or pick someone to message privately. It's a simulation.">
-          <div class="mesh-bar"><b>EPISTLE//MESH</b><span class="mesh-nosig" aria-hidden="true"><i class="bars"></i><i class="wifi"></i> NO SIGNAL</span><button class="mesh-burn" type="button" aria-label="Burn: wipe every message and start as someone new">Burn</button></div>
-          <p class="mesh-status"><span class="mesh-stat">12 nearby · 0 links · 0 relayed</span><span class="mesh-you">you: <b>quiet-otter</b></span></p>
+          <div class="mesh-bar"><b>Nearby</b><span class="mesh-nosig" aria-hidden="true"><i class="bars"></i><i class="wifi"></i> No signal</span><button class="mesh-burn" type="button" aria-label="Burn: wipe every message and start as someone new">Burn</button></div>
+          <p class="mesh-status"><span class="mesh-on"><i class="mesh-dot" aria-hidden="true"></i><span class="mesh-stat">12 nearby · 0 links · 0 relayed</span></span><span class="mesh-you">you: <b>quiet-otter</b></span></p>
           <div class="mesh-field"><canvas class="mesh-canvas" aria-hidden="true"></canvas></div>
           <div class="mesh-tabs" aria-hidden="true"><span class="on mesh-tab-room">#nearby</span><span class="mesh-tab-dm" hidden></span><em class="mesh-tip">Tap someone to message them privately</em></div>
           <pre class="mesh-log"></pre>
-          <form class="mesh-input" autocomplete="off"><span aria-hidden="true">&gt;</span><input type="text" maxlength="60" placeholder="say hi to everyone nearby…" aria-label="Message" /><button type="submit">send</button></form>
+          <form class="mesh-input" autocomplete="off"><input type="text" maxlength="60" placeholder="say hi to everyone nearby…" aria-label="Message" /><button type="submit">send</button></form>
           <p class="mesh-note">A simulation of how Nearby works. In the app it runs over Bluetooth between real phones.</p>
         </div>
       </div>
     </section>
 
-    <!-- Everything else -->
-    <section class="bay" id="people" aria-labelledby="people-title">
-      <div class="rail" aria-hidden="true"><span>Your people</span></div>
-      <div class="container">
-        <div class="bay-head stack">
-          <h2 class="title" id="people-title">Made for <em>your people.</em></h2>
-        </div>
-        <ul class="ledger rows" data-list="epistlechat.groups">
-          <li><h3>Communities &amp; Lounges</h3><p>Places you&#x27;ll actually want to hang out.</p><ul><li>Start from a template: Hangout, Gaming, Study Hall, Creators, Book Club</li><li>Voice lounges in animated rooms: a campfire, a café, outer space, a rainy window</li><li>Host a Stage where the audience raises a hand to speak</li></ul></li>
-          <li><h3>Messages that respect your time</h3><p>Reach people without stressing them out.</p><ul><li>Send for &quot;Later&quot;: it waits until their quiet hours are over</li><li>Mark something urgent when it really matters</li><li>Soft read receipts that don&#x27;t put pressure on anyone</li></ul></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Close -->
-    <section class="bay close center" aria-labelledby="close-title">
+    <section class="bay close center" id="close" aria-labelledby="close-title">
       <div class="container">
         <div class="postmark" data-text="EpistleChat" data-date="SOON" aria-hidden="true"></div>
         <h2 class="display" id="close-title">Some words deserve <em>more than a bubble.</em></h2>
@@ -317,7 +299,7 @@
               <span class="seal"></span>
               <img class="wl-pip" src="assets/epistle/pip-sit.webp" width="276" height="250" alt="" />
             </div>
-            <h2 tabindex="-1">Your seat is saved.</h2>
+            <h2 tabindex="-1">You&#x27;re in line.</h2>
             <p class="wl-position" hidden></p>
             <p>We&#x27;ll email <b class="wl-done-email"></b> as soon as EpistleChat is ready to pre-order on the App Store. <button class="wl-change" type="button">Change email</button></p>
             <div class="wl-referral">

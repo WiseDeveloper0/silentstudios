@@ -95,7 +95,7 @@ content:
       - { name: intro, label: "Top: intro paragraph", type: text }
       - { name: mesh_eyebrow, label: "Offline & Nearby: small label", type: string }
       - { name: mesh_title_1, label: "Offline & Nearby: heading line 1", type: string }
-      - { name: mesh_title_2, label: "Offline & Nearby: heading line 2 (italic, green)", type: string }
+      - { name: mesh_title_2, label: "Offline & Nearby: heading line 2", type: string }
       - { name: mesh_text, label: "Offline & Nearby: paragraph", type: text }
       - { name: mesh_point_1, label: "Offline & Nearby: point 1", type: string }
       - { name: mesh_point_2, label: "Offline & Nearby: point 2", type: string }
@@ -106,7 +106,6 @@ content:
       - { name: letters_title, label: "Letters: heading", type: string }
       - { name: letters_intro, label: "Letters: intro", type: text }
       - { name: pip_line, label: "Letters: line beside Pip", type: string }
-      - { name: letters_screenshot, label: "Letters: screenshot", type: image }
       - name: styles
         label: "Letters: delivery styles"
         type: object
@@ -116,40 +115,18 @@ content:
           - { name: name, label: Name, type: string }
           - { name: text, label: Description, type: text }
           - { name: color, label: "Colour (hex, e.g. #a99bf0)", type: string }
-      - name: letter_extras
-        label: "Letters: extras (Open when…, scents, Pip…)"
-        type: object
-        list: true
-        fields:
-          - { name: emoji, label: Emoji, type: string }
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
+      - { name: letters_coda, label: "Letters: closing line (Open when…, scents, keepsakes)", type: text }
       - { name: chat_title, label: "Chat: heading", type: string }
       - { name: chat_intro, label: "Chat: intro", type: text }
-      - name: features
-        label: "Chat: features"
-        type: object
-        list: true
-        fields:
-          - name: icon
-            label: Icon
-            type: select
-            options:
-              values: [sparkle, pen, mic, smile, image, globe, mailbox, pip, check, people, music, heart, lock, star, clock]
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
       - name: groups
-        label: "More: feature groups (Plan, Communities, Privacy…)"
+        label: "Chat: two closing notes (Communities, Messages…)"
         type: object
         list: true
         fields:
           - { name: emoji, label: Emoji, type: string }
           - { name: title, label: Title, type: string }
-          - { name: text, label: Short intro, type: string }
-          - name: points
-            label: Bullet points
-            type: string
-            list: true
+          - { name: text, label: Text, type: text }
+      - { name: chat_coda, label: "Chat: one-line list of extras", type: text }
       - { name: membership_title, label: "Memberships: heading", type: string }
       - { name: membership_text, label: "Memberships: text", type: text }
 

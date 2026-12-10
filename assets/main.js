@@ -48,20 +48,27 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // The open menu holds the page still and keeps focus inside it; closing hands focus back to the toggle.
   const toggle = $(".menu-toggle");
-  toggle?.addEventListener("click", () => {
-    const open = document.body.classList.toggle("menu-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  $$(".nav-links a").forEach((a) =>
-    a.addEventListener("click", () => {
-      document.body.classList.remove("menu-open");
-      toggle?.setAttribute("aria-expanded", "false");
-    })
-  );
+  const links = $$(".nav-links a");
+  const setOpen = (open, { refocus = false } = {}) => {
+    document.body.classList.toggle("menu-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // The links are only focusable once the menu's visibility has flipped on.
+    if (open) setTimeout(() => links[0]?.focus({ preventScroll: true }), 60);
+    else if (refocus) toggle?.focus({ preventScroll: true });
+  };
+  toggle?.addEventListener("click", () => setOpen(!document.body.classList.contains("menu-open"), { refocus: true }));
+  links.forEach((a) => a.addEventListener("click", () => setOpen(false)));
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && document.body.classList.contains("menu-open")) toggle?.click();
+    if (!document.body.classList.contains("menu-open")) return;
+    if (e.key === "Escape") { setOpen(false, { refocus: true }); return; }
+    if (e.key !== "Tab") return;
+    const ring = [toggle, ...links].filter(Boolean);
+    const at = ring.indexOf(document.activeElement);
+    if (e.shiftKey && at <= 0) { e.preventDefault(); ring[ring.length - 1].focus(); }
+    else if (!e.shiftKey && at === ring.length - 1) { e.preventDefault(); ring[0].focus(); }
   });
 })();
 
@@ -111,11 +118,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
       setTimeout(() => input.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
     })
   );
+  // Arriving from another page at #join: the field is ready to type into.
+  if (location.hash === "#join") setTimeout(() => { if (!$("#wl-form")?.hidden) input.focus({ preventScroll: true }); }, 400);
 })();
 
-/* ---------- The header's "Join the waitlist" steps aside while the hero form is on screen ---------- */
+/* ---------- The header's "Join the waitlist" steps aside while the hero's own is on screen ---------- */
 (() => {
-  const join = $("#join"), cta = $(".nav-cta");
+  const join = $("#join") || $(".hero .hero-actions"), cta = $(".nav-cta");
   if (!join || !cta || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([e]) => document.documentElement.classList.toggle("join-visible", e.isIntersecting)).observe(join);
 })();
@@ -233,7 +242,7 @@ function initWaitlist(root, ref, invitedBy) {
 
   const invited = $(".wl-invited", root);
   if (invited && (invitedBy || ref)) {
-    invited.textContent = invitedBy ? `@${invitedBy} saved you a seat.` : "A friend saved you a seat.";
+    invited.textContent = invitedBy ? `@${invitedBy} saved you a place in line.` : "A friend saved you a place in line.";
     invited.hidden = false;
   }
 
@@ -323,7 +332,7 @@ function initWaitlist(root, ref, invitedBy) {
     // First submit with a likely typo: show the suggestion and wait. A second submit goes through as typed.
     if (email !== hintedFor && showHint(email)) return;
     submit.disabled = true;
-    submit.textContent = "Saving your seat…";
+    submit.textContent = "Saving your place…";
     try {
       const code = await referralCode(email);
       await submitTo(
@@ -353,7 +362,7 @@ function initWaitlist(root, ref, invitedBy) {
       submit.disabled = false;
       submit.innerHTML = label;
       err.innerHTML = "";
-      err.append("We couldn't save your seat just now. Try again in a moment, or email ");
+      err.append("We couldn't save your place just now. Try again in a moment, or email ");
       const a = document.createElement("a");
       a.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent("EpistleChat waitlist")}`;
       a.textContent = SITE_CONFIG.contactEmail;
@@ -405,7 +414,7 @@ async function referralCode(email) {
 
 function showReferral(root, code, ref, { restored = false } = {}) {
   const url = referralLink(code);
-  const shareText = "I just saved my seat for EpistleChat: private chats and beautiful letters. Join me on the waitlist:";
+  const shareText = "I just joined the EpistleChat waitlist: private chats and beautiful letters. Join me:";
   const note = $(".wl-share-note", root);
   const say = (msg) => { if (note) note.textContent = msg; };
   $(".wl-ref-url", root).value = url;

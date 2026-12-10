@@ -37,7 +37,17 @@
 .pg-info p { margin: 0; color: var(--text-muted); }
 .pg-label { font-size: 13px; color: var(--text-muted); }
 .pg-effects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; margin-top: 8px; justify-items: center; }
-@media (max-width: 420px) { .pg-effects { grid-template-columns: repeat(2, 1fr); } }
+/* Phones: three smaller tiles to a row, and the chat speaks for itself */
+@media (max-width: 560px) {
+  .playground .pg-effects { gap: 12px 6px; }
+  .playground .pg-tile-art { width: 74px; height: 74px; border-radius: 15px; }
+  .playground .pg-tile-art svg { width: 38px; height: 38px; }
+  .playground .pg-tile-bubble { width: 40px; height: 14px; right: 6px; bottom: 6px; }
+  .playground .pg-tile-ring { border-radius: 18px; }
+  .playground .pg-tile { font-size: 13.5px; }
+  .playground .pg-info p { display: none; }
+  .playground .pg-chat { min-height: 230px; }
+}
 
 /* Effect tiles: same art as EffectTile in MessageEffects.swift (gradient, big symbol, tiny bubble). */
 .pg-tile {
@@ -48,7 +58,7 @@
 .pg-tile-art {
   position: relative; display: block;
   width: 92px; height: 92px; border-radius: 18px;
-  transition: transform 0.35s var(--ease-spring);
+  transition: transform 0.35s var(--ease-out), filter 0.35s var(--ease-out);
 }
 .pg-tile-art svg {
   position: absolute; left: 50%; top: 50%; width: 46px; height: 46px;
@@ -69,10 +79,10 @@
 .pg-tile[aria-pressed="true"] { color: var(--text); }
 .pg-tile[aria-pressed="true"] .pg-tile-art { transform: scale(1.05); }
 .pg-tile[aria-pressed="true"] .pg-tile-ring { padding: 4px; background: linear-gradient(135deg, #7B61FF, #4F46E5); }
-.pg-tile[aria-pressed="true"] svg { animation: pgBounce 0.5s var(--ease-spring); }
+.pg-tile[aria-pressed="true"] .pg-tile-art { animation: pgLit 0.6s var(--ease-out); }
 .pg-tile:focus-visible { outline: none; }
 .pg-tile:focus-visible .pg-tile-art { box-shadow: 0 0 0 3px var(--lamp-hi); }
-@keyframes pgBounce { 0% { transform: translate(-50%, calc(-50% - 8px)) scale(1); } 40% { transform: translate(-50%, calc(-50% - 8px)) scale(1.22); } 100% { transform: translate(-50%, calc(-50% - 8px)) scale(1); } }
+@keyframes pgLit { from { filter: brightness(1.35); } to { filter: none; } }
 
 .pg-chat {
   position: relative;
@@ -105,8 +115,8 @@
 
 /* My bubble: BubbleStyle.myGradient, 20pt corners, 14 x 9 padding, up to 240 wide. */
 .pg-me { align-self: flex-end; display: flex; justify-content: flex-end; }
-.pg-me.swap > * { animation: pgSwap 0.35s var(--ease-spring); }
-@keyframes pgSwap { from { transform: scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.pg-me.swap > * { animation: pgSwap 0.45s var(--ease-out); }
+@keyframes pgSwap { from { opacity: 0; filter: brightness(1.4); } to { opacity: 1; filter: none; } }
 .pg-bubble.me {
   max-width: 240px; padding: 9px 14px; border-radius: 20px;
   background: linear-gradient(135deg, #7B61FF, #4F46E5); color: #fff;
@@ -139,7 +149,7 @@
 }
 .pg-gift-lid {
   position: absolute; left: 6px; top: 17px; width: 108px; height: 36px;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease-out;
+  transition: transform 0.45s var(--ease-out), opacity 0.45s ease-out;
 }
 .pg-gift.lid-off .pg-gift-lid { transform: translateY(-60px) rotate(-25deg); opacity: 0; }
 .pg-gift-cap {
@@ -161,6 +171,7 @@
 .app-mock {
   --ink: #1d1418; --muted: #8d8388; --line: rgba(29,20,24,0.07); --purple: #6c5ce7;
   position: relative; width: 100%; height: 100%;
+  font-size: 6.6px; /* iOS 15 and older ignore cqw: a 260px screen / 39 */
   font-size: calc(100cqw / 39);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
   color: var(--ink);
@@ -222,6 +233,7 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .app-mock .av { font-size: 1em; }
+.app-mock .av.lt { color: #2a1a14; text-shadow: none; }
 .am-list .av { font-size: 1.05em; }
 .app-mock .av.halo::before {
   content: ""; position: absolute; top: -1em; left: 50%; transform: translateX(-50%);
@@ -241,7 +253,7 @@
 .am-tabs span.on { background: rgba(108,92,231,0.12); color: var(--purple); }
 
 /* List rows fade and brighten in place, like the room's light (nothing slides) */
-.phone.reveal .am-list li { opacity: 0; filter: brightness(0.55); }
+.js .phone.reveal .am-list li { opacity: 0; filter: brightness(0.55); }
 .phone.reveal.in .am-list li { animation: rowIn 0.9s var(--ease-out) forwards; animation-delay: calc(0.5s + var(--i) * 0.12s); }
 @keyframes rowIn { to { opacity: 1; filter: none; } }
 
@@ -281,11 +293,11 @@
 .am-input .mic svg { width: 2em; height: 2em; }
 
 /* Conversation messages fade and brighten in place, one by one (the spring belongs to the seal alone) */
-.phone.reveal .am-thread > * { opacity: 0; filter: brightness(0.55); }
+.js .phone.reveal .am-thread > * { opacity: 0; filter: brightness(0.55); }
 .phone.reveal.in .am-thread > * { animation: msgPop 0.8s var(--ease-out) forwards; animation-delay: calc(0.6s + var(--i) * 0.45s); }
 @keyframes msgPop { to { opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .phone.reveal .am-thread > *, .phone.reveal .am-list li { opacity: 1; filter: none; animation: none; }
+  .js .phone.reveal .am-thread > *, .js .phone.reveal .am-list li { opacity: 1; filter: none; animation: none; }
 }
 
 /* ---------- Conversation, matched to the app (ConversationView, VoiceBubble, DecisionCard). 1em = 10pt ---------- */
@@ -390,8 +402,8 @@
 .am-peek { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; padding: 3em 1.6em; background: rgba(40,30,40,0.22); backdrop-filter: blur(1.6em) saturate(1.2); -webkit-backdrop-filter: blur(1.6em) saturate(1.2); animation: peekFade 0.25s ease-out; }
 .am-peek.closing { animation: peekFade 0.2s ease-in reverse forwards; }
 @keyframes peekFade { from { opacity: 0; } to { opacity: 1; } }
-.am-peek-card { width: 34em; max-width: 100%; height: 40em; border-radius: 2em; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #fbf7f2, #f7f1ea); box-shadow: 0 2em 5em rgba(0,0,0,0.35); animation: peekPop 0.4s var(--ease-spring); }
-@keyframes peekPop { from { transform: scale(0.86); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.am-peek-card { width: 34em; max-width: 100%; height: 40em; border-radius: 2em; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #fbf7f2, #f7f1ea); box-shadow: 0 2em 5em rgba(0,0,0,0.35); animation: peekPop 0.35s var(--ease-out); }
+@keyframes peekPop { from { transform: scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
 .am-peek-head { display: flex; align-items: center; gap: 1em; padding: 1em 1.4em; background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(29,20,24,0.08); }
 .am-peek-head .av { width: 3.4em !important; height: 3.4em !important; font-size: 0.85em !important; flex: none; }
 .am-peek-head b { font-size: 1.7em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -403,7 +415,7 @@
 .pk span { font-size: 1.5em; line-height: 1.3; padding: 0.55em 0.8em; border-radius: 1.1em; }
 .pk.them span { background: #efecf2; color: var(--ink); }
 .pk.me span { background: #3D3A8F; color: #fff; }
-.am-menu { width: 25em; border-radius: 1.4em; overflow: hidden; background: rgba(250,248,252,0.92); box-shadow: 0 1.4em 3.6em rgba(0,0,0,0.28); animation: peekPop 0.4s var(--ease-spring) 0.04s both; }
+.am-menu { width: 25em; border-radius: 1.4em; overflow: hidden; background: rgba(250,248,252,0.92); box-shadow: 0 1.4em 3.6em rgba(0,0,0,0.28); animation: peekPop 0.35s var(--ease-out) 0.04s both; }
 .am-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 1.1em 1.5em; border: 0; background: none; font: inherit; font-size: 1.6em; color: var(--ink); cursor: pointer; text-align: left; }
 .am-menu button + button { border-top: 1px solid rgba(29,20,24,0.08); }
 .am-menu button.sep { border-top: 0.5em solid rgba(29,20,24,0.06); }
@@ -429,68 +441,66 @@
 /* These pieces set their own display, so make the hidden attribute win. */
 .am-interactive [hidden], .peek-try [hidden] { display: none !important; }
 
-/* ---------- Offline & Nearby: Bluetooth mesh simulator (palette from NearbyTheme.swift) ---------- */
-.mesh-sec { --mg: #9EFFB8; --ma: #33FF73; --mdim: rgba(158,255,184,0.55); --mline: rgba(51,255,115,0.28); --mbg: #010905; --mpanel: rgba(8,23,13,0.88); --mdanger: #FF5C54; }
+/* ---------- Offline & Nearby: Bluetooth mesh simulator ----------
+   Drawn in the room's own materials (ink, paper, the lamp's indigo, site type). The only green is
+   the small "on" dot: the mesh is live. */
+.mesh-sec { --mg: var(--paper); --ma: var(--lamp-hi); --mdim: rgba(239,230,214,0.62); --mline: rgba(170,165,255,0.2); --mbg: #0b0a13; --mpanel: rgba(7,6,13,0.7); --mdanger: #ff8f86; --mon: #3ddc84; }
 
 .mesh-term {
-  position: relative; border-radius: 18px; overflow: hidden; padding: 14px 14px 12px;
-  background: radial-gradient(500px 300px at 50% 0%, rgba(51,255,115,0.08), transparent), var(--mbg);
-  border: 1px solid var(--mline); box-shadow: 0 30px 80px -30px rgba(51,255,115,0.25), inset 0 0 60px rgba(51,255,115,0.04);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--mg);
+  position: relative; border-radius: 8px; overflow: hidden; padding: 16px 16px 14px;
+  background: radial-gradient(520px 300px at 50% 0%, rgba(110,102,255,0.12), transparent), var(--mbg);
+  border: 1px solid var(--mline); box-shadow: 0 30px 80px -34px rgba(110,102,255,0.5), 0 30px 60px -30px rgba(0,0,0,0.9);
+  font-family: var(--font-body); color: var(--mg);
 }
 /* A deliberate scene change: as the bay arrives the lamp dims and the room goes dark, then the
-   terminal powers on and its green is the only light. room.js adds .scene; .lit comes as you reach it. */
+   simulator comes up as the only light. room.js adds .scene; .lit comes as you reach it. */
 .mesh-sec.scene { transition: background-color 1.4s var(--ease-out); }
 .mesh-sec.scene.lit { background-color: #030207; }
 .mesh-sec.scene.lit::before { opacity: 0; transition-duration: 1.4s; }
 .mesh-sec.scene .mesh-term { transition: border-color 1.2s var(--ease-out) 1.2s, box-shadow 1.6s var(--ease-out) 1.2s; }
 .mesh-sec.scene .mesh-term > * { transition: opacity 0.9s var(--ease-out) 1.3s; }
-.mesh-sec.scene:not(.lit) .mesh-term { border-color: rgba(51,255,115,0.08); box-shadow: 0 30px 80px -30px rgba(51,255,115,0), inset 0 0 60px rgba(51,255,115,0); }
+.mesh-sec.scene:not(.lit) .mesh-term { border-color: rgba(170,165,255,0.06); box-shadow: 0 30px 80px -34px rgba(110,102,255,0), 0 30px 60px -30px rgba(0,0,0,0.9); }
 .mesh-sec.scene:not(.lit) .mesh-term > * { opacity: 0.22; }
-/* Faint scanlines, like the app's terminal look */
-.mesh-term::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
-.mesh-bar { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.08em; }
-.mesh-bar b { color: var(--ma); font-size: 14px; letter-spacing: 0.12em; }
+.mesh-bar { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.mesh-bar b { font: 500 1.4rem/1 var(--font-display); color: var(--paper); letter-spacing: -0.01em; }
 .mesh-nosig { display: inline-flex; align-items: center; gap: 6px; color: var(--mdim); }
-.mesh-nosig .bars { width: 14px; height: 10px; background: linear-gradient(90deg, var(--mdim) 0 2px, transparent 2px 4px, var(--mdim) 4px 6px, transparent 6px 8px, rgba(158,255,184,0.2) 8px 10px, transparent 10px 12px, rgba(158,255,184,0.2) 12px 14px); clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%); }
-.mesh-nosig .wifi { width: 12px; height: 12px; border-radius: 50% 50% 0 0; border: 2px solid rgba(158,255,184,0.25); border-bottom: 0; position: relative; }
+.mesh-nosig .bars { width: 14px; height: 10px; background: linear-gradient(90deg, var(--mdim) 0 2px, transparent 2px 4px, var(--mdim) 4px 6px, transparent 6px 8px, rgba(239,230,214,0.2) 8px 10px, transparent 10px 12px, rgba(239,230,214,0.2) 12px 14px); clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%); }
+.mesh-nosig .wifi { width: 12px; height: 12px; border-radius: 50% 50% 0 0; border: 2px solid rgba(239,230,214,0.25); border-bottom: 0; position: relative; }
 .mesh-nosig .wifi::after { content: ""; position: absolute; left: -3px; right: -3px; top: 4px; height: 2px; background: var(--mdanger); transform: rotate(-40deg); }
-.mesh-burn { margin-left: auto; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255,92,84,0.45); background: rgba(255,92,84,0.08); color: var(--mdanger); font: inherit; font-size: 12px; cursor: pointer; }
-.mesh-burn:hover { background: rgba(255,92,84,0.16); }
-.mesh-status { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 8px; font-size: 12px; color: var(--mdim); }
+.mesh-burn { margin-left: auto; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,143,134,0.45); background: none; color: var(--mdanger); font: 600 13px var(--font-body); cursor: pointer; transition: background 0.3s; }
+.mesh-burn:hover { background: rgba(255,143,134,0.1); }
+.mesh-status { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; font-size: 13px; color: var(--mdim); }
 .mesh-status b { color: var(--mg); font-weight: 600; }
-.mesh-field { position: relative; height: clamp(260px, 34vw, 340px); border-radius: 12px; border: 1px solid var(--mline); background: rgba(8,23,13,0.6); overflow: hidden; }
+.mesh-on { display: inline-flex; align-items: center; gap: 8px; }
+.mesh-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mon); flex: none; }
+.mesh-field { position: relative; height: clamp(260px, 34vw, 340px); border-radius: 6px; border: 1px solid var(--mline); background: rgba(7,6,13,0.55); overflow: hidden; }
 .mesh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
-.mesh-tip { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; color: var(--mdim); }
-.mesh-tabs span { cursor: pointer; }
-.mesh-tabs { display: flex; gap: 6px; margin: 10px 0 6px; font-size: 12px; }
-.mesh-tabs span { padding: 3px 9px; border-radius: 6px; border: 1px solid var(--mline); color: var(--mdim); }
-.mesh-tabs span.on { color: var(--mbg); background: var(--ma); border-color: var(--ma); font-weight: 700; }
-.mesh-log { margin: 0; height: 104px; overflow: hidden; padding: 8px 10px; border-radius: 10px; background: var(--mpanel); border: 1px solid var(--mline); font: 12px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--mg); white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
-.mesh-log .dim { color: var(--mdim); } .mesh-log .acc { color: var(--ma); } .mesh-log .lock { color: #ffd36b; } .mesh-log .bad { color: var(--mdanger); }
-.mesh-input { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--mline); background: rgba(8,23,13,0.75); }
-.mesh-input > span { color: var(--ma); font-weight: 700; }
-.mesh-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mg); font: 16px ui-monospace, "SF Mono", Menlo, monospace; caret-color: var(--ma); }
-.mesh-input input::placeholder { color: rgba(158,255,184,0.6); }
-.mesh-input button { padding: 4px 12px; border-radius: 7px; border: 0; background: var(--ma); color: var(--mbg); font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; cursor: pointer; }
-.mesh-input button:focus-visible, .mesh-burn:focus-visible { outline: 2px solid var(--mg); outline-offset: 2px; }
+.mesh-tip { margin-left: auto; align-self: center; font-style: normal; font-size: 12px; color: var(--mdim); }
+.mesh-tabs { display: flex; gap: 6px; margin: 12px 0 8px; font-size: 13px; }
+.mesh-tabs span { cursor: pointer; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--mline); color: var(--mdim); }
+.mesh-tabs span.on { color: var(--paper); background: rgba(110,102,255,0.22); border-color: rgba(170,165,255,0.5); font-weight: 600; }
+.mesh-log { margin: 0; height: 112px; overflow: hidden; padding: 10px 12px; border-radius: 6px; background: var(--mpanel); border: 1px solid var(--mline); font: 13.5px/1.5 var(--font-body); color: var(--mg); white-space: pre-wrap; display: flex; flex-direction: column; justify-content: flex-end; }
+.mesh-log .dim { color: var(--mdim); } .mesh-log .acc { color: var(--ma); font-weight: 600; } .mesh-log .lock { color: #f3e3c3; font-weight: 600; } .mesh-log .bad { color: var(--mdanger); }
+.mesh-input { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; border: 1px solid var(--mline); background: rgba(7,6,13,0.6); transition: border-color 0.3s, box-shadow 0.3s; }
+.mesh-input:focus-within { border-color: var(--lamp-hi); box-shadow: 0 0 0 4px rgba(110,102,255,0.22); }
+.mesh-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mg); font: 500 16px var(--font-body); caret-color: var(--ma); }
+.mesh-input input::placeholder { color: rgba(239,230,214,0.55); }
+.mesh-input button { min-height: 38px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--paper); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; }
+.mesh-input button:focus-visible, .mesh-burn:focus-visible { outline: 2px solid var(--lamp-hi); outline-offset: 2px; }
 /* Touch: 16px stops iOS zooming into the field; the buttons get a full fingertip */
 @media (pointer: coarse) {
-  .mesh-input { padding: 4px 4px 4px 12px; }
-  .mesh-input input { font-size: 16px; min-height: 44px; }
-  .mesh-input button { min-height: 44px; min-width: 64px; font-size: 14px; border-radius: 8px; }
-  .mesh-burn { min-height: 44px; padding: 0 16px; font-size: 13px; }
+  .mesh-input button { min-height: 44px; min-width: 64px; }
+  .mesh-burn { min-height: 44px; padding: 0 16px; }
 }
-.mesh-note { margin: 8px 2px 0; font-size: 12px; color: rgba(158,255,184,0.62); }
-.mesh-term.burning { animation: meshBurn 0.7s steps(6) 1; }
-@keyframes meshBurn { 0% { filter: none; } 30% { filter: hue-rotate(-80deg) saturate(3) contrast(1.4); transform: translateX(-2px); } 60% { filter: brightness(0.2); transform: translateX(2px); } 100% { filter: none; transform: none; } }
+.mesh-note { margin: 10px 2px 0; font-size: 13px; color: var(--mdim); }
+/* Burn: everything dims out and comes back as someone new */
+.mesh-term.burning { animation: meshBurn 0.7s var(--ease-out) 1; }
+@keyframes meshBurn { 40% { filter: brightness(0.25); } 100% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .mesh-term.burning { animation: none; } }
 @media (max-width: 560px) {
   .mesh-term { padding: 12px 10px 10px; }
-  .mesh-bar { gap: 8px; }
-  .mesh-bar b { font-size: 12.5px; letter-spacing: 0.06em; }
-  .mesh-nosig { font-size: 10.5px; white-space: nowrap; }
-  .mesh-burn { padding: 3px 8px; font-size: 11px; white-space: nowrap; }
+  .mesh-bar { gap: 10px; }
+  .mesh-nosig { font-size: 12px; white-space: nowrap; }
   .mesh-status { flex-direction: column; gap: 2px; }
   .mesh-field { height: 300px; }
   .mesh-tip { display: none; }

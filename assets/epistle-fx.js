@@ -12,6 +12,99 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 
+  /* One tab stop per group: arrow keys (and Home/End) move between items, Tab moves on to the next thing.
+     Returns sync(), to call again after the group's items change. */
+  const roving = (root, items) => {
+    const sync = (active) => {
+      const all = items();
+      active = active || all.find((el) => el === document.activeElement) || all.find((el) => el.tabIndex === 0 && el.dataset.rove) || all[0];
+      all.forEach((el) => { el.tabIndex = el === active ? 0 : -1; el.dataset.rove = "1"; });
+    };
+    root.addEventListener("focusin", (e) => { if (items().includes(e.target)) sync(e.target); });
+    root.addEventListener("keydown", (e) => {
+      const all = items(), i = all.indexOf(document.activeElement);
+      if (i < 0) return;
+      const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = all[(to + all.length) % all.length];
+      sync(next);
+      next.focus();
+    });
+    sync();
+    return sync;
+  };
+
+  /* ---------- Letters: pick a delivery style and watch the letter arrive in it ----------
+     The art is the app's own letter templates; each style has its own short arrival. */
+  (() => {
+    const screen = $(".arrive-screen");
+    const rack = $(".rack");
+    if (!screen || !rack) return;
+    const bg = $(".arrive-bg", screen), letter = $(".arrive-letter", screen);
+    const KEYS = { "letter": "letter", "museum": "museum", "royal scroll": "royalScroll", "time capsule": "timeCapsule", "message in a bottle": "bottle", "paper plane": "paperPlane" };
+    const src = (key, part = "") => `assets/epistle/arrivals/${key}${part}.jpg`;
+
+    // Each style in the list becomes a button (the list itself may come from the site editor).
+    const picks = [];
+    $$(".rack-slot", rack).forEach((li) => {
+      const name = $("b", li)?.textContent.trim() || "";
+      const key = KEYS[name.toLowerCase()];
+      if (!key) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rack-pick";
+      btn.dataset.key = key;
+      btn.dataset.name = name;
+      btn.setAttribute("aria-pressed", "false");
+      btn.append(...li.childNodes);
+      li.append(btn);
+      picks.push(btn);
+    });
+    if (!picks.length) return;
+    rack.classList.add("is-live");
+
+    let current = null;
+    const play = (btn, { animate = true } = {}) => {
+      const key = btn.dataset.key;
+      picks.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const show = () => {
+        letter.alt = `A letter as it arrives in the ${btn.dataset.name} style in EpistleChat.`;
+        screen.dataset.arrive = key;
+        screen.classList.remove("go");
+        if (animate && !reduce) { void screen.offsetWidth; screen.classList.add("go"); }
+      };
+      if (current === key) { show(); return; }
+      current = key;
+      // Swap both images once they've loaded, so the arrival never plays over a half-drawn picture.
+      const nextBg = new Image(), nextLetter = new Image();
+      nextBg.src = src(key, "-bg"); nextLetter.src = src(key);
+      Promise.all([nextBg, nextLetter].map((im) => im.decode().catch(() => {}))).then(() => {
+        if (current !== key) return;
+        bg.src = nextBg.src; letter.src = nextLetter.src;
+        show();
+      });
+    };
+    picks.forEach((btn) => btn.addEventListener("click", () => play(btn)));
+    roving(rack, () => picks);
+    play(picks[0], { animate: false });
+
+    // First time the phone is properly in view, the default letter arrives on its own; then the rest are fetched.
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        play(picks.find((b) => b.dataset.key === current) || picks[0]);
+        picks.forEach((b) => { new Image().src = src(b.dataset.key); new Image().src = src(b.dataset.key, "-bg"); });
+      }, { threshold: 0.55 });
+      io.observe(screen);
+    }
+  })();
+
+  /* The six effect tiles are one stop on the way through the page */
+  const fxTiles = $(".pg-effects");
+  if (fxTiles) roving(fxTiles, () => $$(".pg-tile", fxTiles));
+
   /* Emoji / shape burst inside a container (container must be position:relative) */
   function burst(container, { x, y, items = ["✨"], count = 14, spread = 140, up = 0, gravity = true, size = [14, 24], life = 1100 } = {}) {
     if (reduce) return;
@@ -479,6 +572,7 @@
     const hint = $(".peek-hint");
     const reset = $(".peek-reset");
     const original = list.innerHTML;
+    const rove = roving(list, () => $$("li", list));
 
     // What the peek shows for each chat (the same kind of short lines the app shows).
     const PEEKS = {
@@ -571,6 +665,7 @@
         await fold(row);
         updateFolder();
       }
+      rove();
     };
     menu.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { stopDemo(); act(b.dataset.act); } });
     peek.addEventListener("click", (e) => { if (e.target === peek) close(); });
@@ -611,6 +706,7 @@
       $$("li", list).forEach((li) => { li.style.opacity = "1"; li.style.transform = "none"; li.style.animation = "none"; });
       panelList.innerHTML = "";
       updateFolder();
+      rove();
       reset.hidden = true;
     });
 
@@ -678,7 +774,8 @@
     const tabDm = $(".mesh-tab-dm", term);
     const tip = $(".mesh-tip", term);
     const burn = $(".mesh-burn", term);
-    const C = { g: "#9EFFB8", a: "#33FF73", dim: "rgba(158,255,184,0.55)", line: "rgba(51,255,115,0.22)", lock: "#ffd36b" };
+    // Drawn in the room's own materials: paper phones, lamp-indigo links and messages; private ones in warm paper.
+    const C = { g: "#efe6d6", a: "#aaa5ff", dim: "rgba(239,230,214,0.55)", line: "rgba(170,165,255,0.24)", lock: "#f3e3c3" };
     const TTL = 7, RANGE = 0.27, HOP_MS = reduce ? 0 : 520;
 
     // Same callsigns as the app: "amber-heron-27".
@@ -751,11 +848,11 @@
       const { w, h } = size();
       ctx.clearRect(0, 0, w, h);
       // faint grid
-      ctx.fillStyle = "rgba(158,255,184,0.07)";
+      ctx.fillStyle = "rgba(239,230,214,0.06)";
       for (let x = 12; x < w; x += 24) for (let y = 12; y < h; y += 24) ctx.fillRect(x, y, 1, 1);
       // your Bluetooth range
       const [yx, yy] = P(nodes[0], w, h);
-      ctx.strokeStyle = "rgba(51,255,115,0.16)"; ctx.setLineDash([3, 5]);
+      ctx.strokeStyle = "rgba(170,165,255,0.22)"; ctx.setLineDash([3, 5]);
       ctx.beginPath(); ctx.arc(yx, yy, RANGE * w, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       // links
       ctx.lineWidth = 1;
@@ -768,7 +865,7 @@
       packets = packets.filter((p) => {
         const t = HOP_MS ? (now - p.t0) / HOP_MS : 1;
         if (t < 0) { moving = true; return true; }
-        if (t >= 1) { p.done?.(); pulses.push({ n: p.to, t0: now, color: p.color }); return false; }
+        if (t >= 1) { p.done?.(); if (!reduce) pulses.push({ n: p.to, t0: now, color: p.color }); return false; }
         moving = true;
         const [ax, ay] = P(nodes[p.from], w, h), [bx, by] = P(nodes[p.to], w, h);
         const x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
@@ -790,10 +887,10 @@
       });
       // phones (on narrow screens only you and whoever you're messaging get a name, so labels don't pile up)
       const narrow = w < 420;
-      ctx.font = `${narrow ? 9 : 10}px ui-monospace, Menlo, monospace`; ctx.textAlign = "center";
+      ctx.font = `500 ${narrow ? 10 : 11}px "Hanken Grotesk", system-ui, sans-serif`; ctx.textAlign = "center";
       nodes.forEach((n, i) => {
         const [x, y] = P(n, w, h), sel = i === dmTarget, hov = i === hover;
-        ctx.fillStyle = "#010905"; ctx.strokeStyle = n.me || sel ? C.a : hov ? C.g : C.dim; ctx.lineWidth = n.me || sel ? 1.8 : 1.2;
+        ctx.fillStyle = "#0e0c17"; ctx.strokeStyle = n.me || sel ? C.a : hov ? C.g : C.dim; ctx.lineWidth = n.me || sel ? 1.8 : 1.2;
         ctx.beginPath(); ctx.roundRect(x - 6, y - 10, 12, 20, 3); ctx.fill(); ctx.stroke();
         ctx.fillStyle = n.me || sel ? C.a : C.dim; ctx.fillRect(x - 3, y + 6, 6, 1.2);
         if (sel) { ctx.strokeStyle = C.lock; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
@@ -924,13 +1021,15 @@
     };
 
     build();
-    log(`<span class="dim">&gt; no towers. no wifi. just people nearby.</span>`);
-    log(`<span class="dim">${nodes.length - 1} phones in the mesh · bluetooth only</span>`);
+    log(`<span class="dim">${nodes.length - 1} phones nearby, linked over Bluetooth. No signal needed.</span>`);
+    // Reduced motion: one finished exchange, already in the log (hops resolve instantly).
+    if (reduce) send("anyone near the stage?");
     new ResizeObserver(() => { if (!busy) relink(); schedule(); }).observe(canvas);
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible) schedule();
-      if (visible && !touched && !demoOn) { touched = true; setTimeout(demo, 800); }
+      // With reduced motion it doesn't type by itself; the log already shows what happens.
+      if (visible && !touched && !demoOn && !reduce) { touched = true; setTimeout(demo, 800); }
     }, { threshold: 0.5 }).observe(term);
     input.addEventListener("focus", stopDemo);
   })();
