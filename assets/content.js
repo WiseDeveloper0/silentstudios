@@ -35,7 +35,7 @@
     "kraylus.explore": (items) =>
       items.map((f) => `<li><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></li>`).join(""),
     "kraylus.roadmap": (items) =>
-      items.map((r) => `<li${r.done ? ' class="done"' : ""}><small>${esc(r.when)}</small><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></li>`).join(""),
+      items.map((r) => `<li${r.done ? ' class="done"' : ""}><h3>${esc(r.title)} <small>${esc(String(r.when || "").toLowerCase())}</small></h3><p>${esc(r.text)}</p></li>`).join(""),
     "support.faqs": (items) =>
       items.map((f) => `<details class="faq-item" data-cat="${esc(f.category)}">
         <summary><span class="q">${esc(f.question)}</span><span class="plus" aria-hidden="true"></span></summary>
@@ -76,7 +76,7 @@
     const email = get(data, "site.contact_email");
     if (email) {
       document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
-        if (a.textContent.includes("@")) a.firstChild.textContent = email + " ";
+        if (a.textContent.includes("@")) a.firstChild.textContent = a.children.length ? email + " " : email;
         a.href = `mailto:${email}`;
       });
       document.querySelectorAll(".answer").forEach((el) => {

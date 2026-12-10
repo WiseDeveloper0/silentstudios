@@ -218,6 +218,8 @@
 .app-mock .av {
   width: 5.2em; height: 5.2em; border-radius: 50%; display: grid; place-items: center; position: relative;
   background: linear-gradient(145deg, var(--a), var(--b)); color: #fff; font-weight: 700; font-size: 1em;
+  /* Keeps white initials legible on the light avatar gradients (yellow, peach) */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .app-mock .av { font-size: 1em; }
 .am-list .av { font-size: 1.05em; }
@@ -420,8 +422,8 @@
 /* "Press and hold a chat" + reset, pinned above the phone */
 .phone-try { overflow: visible; }
 .peek-try { position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translateX(-50%); display: flex; gap: 8px; align-items: center; white-space: nowrap; z-index: 2; }
-.peek-hint { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--text); background: rgba(124,116,255,0.14); border: 1px solid rgba(124,116,255,0.45); animation: hintBob 2.4s ease-in-out infinite; }
-@keyframes hintBob { 50% { transform: translateY(-3px); } }
+.peek-hint { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--text); background: rgba(124,116,255,0.14); border: 1px solid rgba(124,116,255,0.45); animation: hintIn 0.8s var(--ease-out) 0.6s both; }
+@keyframes hintIn { from { opacity: 0; } to { opacity: 1; } }
 .peek-reset { padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; color: var(--text-muted); background: none; border: 1px solid var(--border-strong); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .peek-hint, .am-peek, .am-peek-card, .am-menu, .am-archived { animation: none; } .am-finger { display: none; } }
 /* These pieces set their own display, so make the hidden attribute win. */
@@ -468,7 +470,7 @@
 .mesh-log .dim { color: var(--mdim); } .mesh-log .acc { color: var(--ma); } .mesh-log .lock { color: #ffd36b; } .mesh-log .bad { color: var(--mdanger); }
 .mesh-input { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--mline); background: rgba(8,23,13,0.75); }
 .mesh-input > span { color: var(--ma); font-weight: 700; }
-.mesh-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mg); font: 13px ui-monospace, "SF Mono", Menlo, monospace; caret-color: var(--ma); }
+.mesh-input input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--mg); font: 16px ui-monospace, "SF Mono", Menlo, monospace; caret-color: var(--ma); }
 .mesh-input input::placeholder { color: rgba(158,255,184,0.6); }
 .mesh-input button { padding: 4px 12px; border-radius: 7px; border: 0; background: var(--ma); color: var(--mbg); font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; cursor: pointer; }
 .mesh-input button:focus-visible, .mesh-burn:focus-visible { outline: 2px solid var(--mg); outline-offset: 2px; }
@@ -495,7 +497,7 @@
 }
 
 /* ---------- App mocks refreshed to the Dec 2026 UI (Messenger-style chats). 1em = 10pt ---------- */
-.app-mock.am-interactive, .app-mock.nx-convo { --ink: #1c1a22; --muted: #8a8792; --purple: #3D3A8F; }
+.app-mock.am-interactive, .app-mock.nx-convo { --ink: #1c1a22; --muted: #6a6774; --purple: #3D3A8F; }
 .am-interactive { background: linear-gradient(180deg, #fdfaf6, #fbf7f2); }
 .nx-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0.6em 1.6em 0.4em; }
 .nx-head h3 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; font-weight: 700; }
@@ -531,7 +533,7 @@
 .nx-badge { flex: none; min-width: 2em; height: 2em; padding: 0 0.6em; border-radius: 1em; background: var(--purple); color: #fff; font: 700 1.1em/2em system-ui, sans-serif; text-align: center; font-style: normal; }
 .nx-dot { flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--purple); }
 .nx-list li.pinned time::before { content: "📌 "; }
-.nx-invite { display: flex; align-items: center; justify-content: center; gap: 0.5em; margin: 0.8em 0 0; font-size: 1.3em; color: #8d86c9; }
+.nx-invite { display: flex; align-items: center; justify-content: center; gap: 0.5em; margin: 0.8em 0 0; font-size: 1.3em; color: #605aa8; }
 .nx-invite svg { width: 1.2em; height: 1.2em; }
 .am-interactive .am-tabs .on { background: rgba(29,20,24,0.07); color: var(--purple); }
 
@@ -569,7 +571,7 @@
 .nx-input { display: flex; align-items: center; gap: 1.2em; padding: 0.8em 1.4em 3em; }
 .nx-tool { color: var(--purple); display: grid; place-items: center; }
 .nx-tool svg { width: 2.3em; height: 2.3em; }
-.nx-field { flex: 1; min-width: 0; height: 4.2em; border-radius: 2.2em; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.07); display: flex; align-items: center; justify-content: space-between; padding: 0 1em 0 1.4em; font-size: 1em; color: #a19dab; }
+.nx-field { flex: 1; min-width: 0; height: 4.2em; border-radius: 2.2em; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.07); display: flex; align-items: center; justify-content: space-between; padding: 0 1em 0 1.4em; font-size: 1em; color: #6a6774; }
 .nx-field { font-size: 1.45em; height: 2.9em; } .nx-field i { display: grid; } .nx-field svg { width: 1.2em; height: 1.2em; }
 .nx-mic { width: 4.4em; height: 4.4em; flex: none; border-radius: 50%; background: var(--purple); color: #fff; display: grid; place-items: center; }
 .nx-mic svg { width: 2em; height: 2em; }

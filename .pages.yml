@@ -93,10 +93,6 @@ content:
       - { name: status, label: "Top: status pill", type: string }
       - { name: tagline, label: "Top: tagline (under the title)", type: string }
       - { name: intro, label: "Top: intro paragraph", type: text }
-      - name: highlights
-        label: "Top: highlight pills"
-        type: string
-        list: true
       - { name: mesh_eyebrow, label: "Offline & Nearby: small label", type: string }
       - { name: mesh_title_1, label: "Offline & Nearby: heading line 1", type: string }
       - { name: mesh_title_2, label: "Offline & Nearby: heading line 2 (italic, green)", type: string }
@@ -109,6 +105,7 @@ content:
       - { name: hero_screenshot, label: "Top: phone screenshot", type: image }
       - { name: letters_title, label: "Letters: heading", type: string }
       - { name: letters_intro, label: "Letters: intro", type: text }
+      - { name: pip_line, label: "Letters: line beside Pip", type: string }
       - { name: letters_screenshot, label: "Letters: screenshot", type: image }
       - name: styles
         label: "Letters: delivery styles"

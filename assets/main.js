@@ -12,10 +12,11 @@
 window.SS_BUILD = "contact-formsubmit-v2";
 const SITE_CONFIG = {
   // Prefer setting these in the /admin editor (Site settings). Values here are a fallback.
-  waitlistEndpoint: "", // e.g. "https://formspree.io/f/xxxxxxx"
+  // Real endpoints as the fallback, so a failed content load can't turn signups into browser-only saves.
+  waitlistEndpoint: "https://formspree.io/f/xljbweqa",
   contactEndpoint: "",  // optional; when empty, contact messages go to contactEmail via FormSubmit
   contactEmail: "support@silentstudios.online",
-  referralEndpoint: "", // EpistleChat Worker, e.g. "https://…workers.dev/v1/waitlist"
+  referralEndpoint: "https://epistle-files.epistle-app.workers.dev/v1/waitlist", // EpistleChat Worker
 };
 
 (window.SS_CONTENT_READY || Promise.resolve()).then(() => {
@@ -24,6 +25,11 @@ if (window.SS_SITE) {
   SITE_CONFIG.contactEndpoint = window.SS_SITE.contact_endpoint || SITE_CONFIG.contactEndpoint;
   SITE_CONFIG.contactEmail = window.SS_SITE.contact_email || SITE_CONFIG.contactEmail;
   SITE_CONFIG.referralEndpoint = window.SS_SITE.referral_endpoint || SITE_CONFIG.referralEndpoint;
+}
+// Demo mode (signups kept in this browser only) is opt-in: local previews, or ?demo on any URL.
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || new URLSearchParams(location.search).has("demo")) {
+  SITE_CONFIG.waitlistEndpoint = "";
+  SITE_CONFIG.referralEndpoint = "";
 }
 // No custom contact endpoint? Deliver messages straight to the contact inbox via FormSubmit.
 if (!SITE_CONFIG.contactEndpoint && SITE_CONFIG.contactEmail) {
@@ -107,6 +113,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   );
 })();
 
+/* ---------- The header's "Join the waitlist" steps aside while the hero form is on screen ---------- */
+(() => {
+  const join = $("#join"), cta = $(".nav-cta");
+  if (!join || !cta || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => document.documentElement.classList.toggle("join-visible", e.isIntersecting)).observe(join);
+})();
+
 /* ---------- Form helpers ---------- */
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
@@ -165,7 +178,7 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
       status.innerHTML = "";
       // Surface FormSubmit's own explanation (e.g. "This form needs Activation…")
       if (/activat/i.test(err.message)) status.append(err.message + " ");
-      status.append("Something went wrong. Please email us at ");
+      status.append("We couldn't send your message. It's still here, so you can try again, or email us at ");
       const a = document.createElement("a");
       a.href = `mailto:${SITE_CONFIG.contactEmail}`;
       a.textContent = SITE_CONFIG.contactEmail;
@@ -177,6 +190,11 @@ async function submitTo(endpoint, data, storageKey, { allowDemo = true } = {}) {
     }
   });
 })();
+
+// Someone who already joined sees their sealed letter again, not an empty form (both blocks stay in step).
+const JOINED_KEY = "ss_wl_joined";
+const joinedRecord = () => { try { return JSON.parse(localStorage.getItem(JOINED_KEY) || "null"); } catch (_) { return null; } };
+const rememberJoined = (email, code) => { try { localStorage.setItem(JOINED_KEY, JSON.stringify({ email, code })); } catch (_) {} };
 
 /* ---------- Waitlist: one email field, one button (the hero, and again at the close) ---------- */
 (() => {
@@ -198,6 +216,20 @@ function initWaitlist(root, ref, invitedBy) {
   const err = $(".wl-error", root);
   const submit = $(".wl-submit", root);
   const label = submit.innerHTML;
+
+  // Show the saved state without replaying the sealing animation.
+  const restore = (email, code) => {
+    savedEmail = email;
+    $(".wl-done-email", root).textContent = email;
+    const to = $(".wl-letter-email", root);
+    if (to) to.textContent = email;
+    form.hidden = true;
+    done.hidden = false;
+    done.classList.add("restored");
+    $(".wl-letter", root)?.classList.add("posted");
+    showReferral(root, code, ref, { restored: true });
+  };
+  document.addEventListener("ss:waitlist-saved", (e) => { if (e.detail.from !== root) restore(e.detail.email, e.detail.code); });
 
   const invited = $(".wl-invited", root);
   if (invited && (invitedBy || ref)) {
@@ -306,6 +338,8 @@ function initWaitlist(root, ref, invitedBy) {
       );
       savedEmail = email;
       hint.hidden = true;
+      rememberJoined(email, code);
+      done.classList.remove("restored");
       $(".wl-done-email", root).textContent = email;
       const letterTo = $(".wl-letter-email", root);
       if (letterTo) letterTo.textContent = email;
@@ -314,6 +348,7 @@ function initWaitlist(root, ref, invitedBy) {
       postLetter(root);
       showReferral(root, code, ref);
       $("h2", done)?.focus();
+      document.dispatchEvent(new CustomEvent("ss:waitlist-saved", { detail: { email, code, from: root } }));
     } catch (_) {
       submit.disabled = false;
       submit.innerHTML = label;
@@ -325,6 +360,10 @@ function initWaitlist(root, ref, invitedBy) {
       err.append(a, " and we'll add you by hand.");
     }
   });
+
+  // Deferred so the helpers declared further down this file (referralLink etc.) exist first.
+  const joined = joinedRecord();
+  if (joined?.email && joined?.code) queueMicrotask(() => restore(joined.email, joined.code));
 }
 
 // Domains people often mistype, and what they meant.
@@ -348,7 +387,6 @@ function emailTypoFix(email) {
 const waitlistOffset = () => Math.max(0, Math.floor(Number(window.SS_SITE?.waitlist_count_offset) || 0));
 
 /* ---------- Waitlist referrals: link, friend counter, share ---------- */
-const REFERRAL_GOAL = 3;
 const referralLink = (code) => `https://silentstudios.online/epistlechat?ref=${code}`;
 
 // Same email always gets the same 8-character code, so re-joining shows the same link.
@@ -365,7 +403,7 @@ async function referralCode(email) {
   }
 }
 
-function showReferral(root, code, ref) {
+function showReferral(root, code, ref, { restored = false } = {}) {
   const url = referralLink(code);
   const shareText = "I just saved my seat for EpistleChat: private chats and beautiful letters. Join me on the waitlist:";
   const note = $(".wl-share-note", root);
@@ -389,16 +427,16 @@ function showReferral(root, code, ref) {
   if (!endpoint) return;
   const meter = $(".wl-ref-meter", root);
   const render = (count) => {
+    if (!count) return;
     meter.hidden = false;
-    $$(".wl-ref-dots i", meter).forEach((d, i) => d.classList.toggle("on", i < count));
-    $(".wl-ref-count", meter).textContent = count >= REFERRAL_GOAL
-      ? "Bouquet unlocked. You're skipping the line!"
-      : `${count} of ${REFERRAL_GOAL} friends joined`;
+    $(".wl-ref-count", meter).textContent = count === 1 ? "1 friend has joined with your link." : `${count} friends have joined with your link.`;
   };
   const refresh = () => fetch(`${endpoint}/referral/${code}`)
     .then((r) => (r.ok ? r.json() : null))
-    .then((d) => d && render(Math.min(Number(d.count) || 0, REFERRAL_GOAL)))
+    .then((d) => d && render(Number(d.count) || 0))
     .catch(() => {});
+  // A returning visitor is already registered: just read their count.
+  if (restored) { refresh(); return; }
   fetch(`${endpoint}/referral`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -456,8 +494,28 @@ function postLetter(root) {
   });
 
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const highlight = (text, term) =>
-    term ? text.replace(new RegExp(`(${esc(term)})`, "gi"), "<mark>$1</mark>") : text;
+  // Wrap matches in <mark> inside the existing text nodes, so links in the answers keep working.
+  const markIn = (el, term) => {
+    if (!term) return;
+    const find = new RegExp(esc(term), "i"), all = new RegExp(esc(term), "gi");
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (find.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const text = n.nodeValue, frag = document.createDocumentFragment();
+      let last = 0;
+      text.replace(all, (m, at) => {
+        frag.append(text.slice(last, at));
+        const mark = document.createElement("mark");
+        mark.textContent = m;
+        frag.append(mark);
+        last = at + m.length;
+        return m;
+      });
+      frag.append(text.slice(last));
+      n.replaceWith(frag);
+    });
+  };
 
   const apply = () => {
     const term = input.value.trim();
@@ -467,8 +525,11 @@ function postLetter(root) {
       const plainA = it._a.replace(/<[^>]+>/g, "");
       const show = !lower || it._q.toLowerCase().includes(lower) || plainA.toLowerCase().includes(lower);
       it.hidden = !show;
-      $("summary .q", it).innerHTML = highlight(it._q.replace(/</g, "&lt;"), term);
-      $(".answer", it).innerHTML = term ? highlight(plainA.replace(/</g, "&lt;"), term) : it._a;
+      const qEl = $("summary .q", it), aEl = $(".answer", it);
+      qEl.textContent = it._q;
+      aEl.innerHTML = it._a;
+      markIn(qEl, term);
+      markIn(aEl, term);
       if (show) shown++;
       if (show && lower && !it.open && plainA.toLowerCase().includes(lower)) it.open = true;
     });

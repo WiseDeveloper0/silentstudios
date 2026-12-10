@@ -812,7 +812,7 @@
       const now = performance.now();
       let maxD = 0;
       log(`<span class="acc">&lt;${esc(nodes[0].name)}&gt;</span> ${esc(text)}`);
-      log(`<span class="dim">signed (Ed25519) · broadcast to #nearby · ttl ${TTL}</span>`);
+      log(`<span class="dim">signed, so nobody can fake it · sent to #nearby</span>`);
       const relays = new Set();
       order.slice(1).forEach((n) => {
         const d = depth[n]; maxD = Math.max(maxD, d);
@@ -845,7 +845,7 @@
       const to = dmTarget, path = pathTo(to);
       if (!path) { log(`<span class="bad">! ${esc(nodes[to].name)} is out of reach right now</span>`); return; }
       log(`<span class="lock">🔒 to ${esc(nodes[to].name)}</span> ${esc(text)}`);
-      log(`<span class="dim">encrypted for them only (X25519 + ChaChaPoly)</span>`);
+      log(`<span class="dim">encrypted so only they can read it</span>`);
       const t0 = performance.now();
       path.slice(0, -1).forEach((n, i) => packets.push({ from: n, to: path[i + 1], t0: t0 + i * HOP_MS, color: C.lock }));
       schedule();
@@ -871,7 +871,8 @@
       input.value = "";
       try { await (dmTarget ? direct(text) : flood(text)); } finally { busy = false; }
     };
-    form.addEventListener("submit", (e) => { e.preventDefault(); stopDemo(); send(input.value); });
+    // The log only speaks to screen readers once the visitor sends something themselves.
+    form.addEventListener("submit", (e) => { e.preventDefault(); logEl.setAttribute("aria-live", "polite"); stopDemo(); send(input.value); });
 
     /* ----- Picking someone, #nearby, Burn ----- */
     const nodeAt = (e) => {

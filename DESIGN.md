@@ -93,6 +93,7 @@ rounded:
   envelope: "4px"
   pane: "6px"
   panel: "8px"
+  field: "18px"
   pill: "999px"
 spacing:
   gutter: "clamp(20px, 5vw, 56px)"
@@ -167,7 +168,7 @@ Name: Silent Studios Entertainment
 Colors: primary: lamp #6e66ff; secondary: wax #3d33c9; neutral: ink #07060d; primary: lamp-hi #aaa5ff; primary: lamp-deep #2a2478; primary: lamp-glow rgba(110, 102, 255, 0.34) (+11 more in the sidecar)
 Fonts: Bodoni Moda (display, seal-line, headline, headline-sm, tagline, title, manifest-name); Hanken Grotesk (lede, body, control, fine, rail-label)
 Spacing: gutter clamp(20px, 5vw, 56px), rail clamp(28px, 4vw, 56px), max 1240px, header 68px, bay-top clamp(96px, 12vw, 168px), bay-bottom clamp(80px, 10vw, 136px), head-gap clamp(48px, 6vw, 84px) (+2 more in the frontmatter)
-Radius: slot 2px, paper 3px, envelope 4px, pane 6px, panel 8px, pill 999px
+Radius: slot 2px, paper 3px, envelope 4px, pane 6px, panel 8px, field 18px (textareas), pill 999px
 North Star: "The Night Sorting Room"
 Rules:
 - The One Lamp Rule. Indigo is light, not paint.

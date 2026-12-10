@@ -3,12 +3,12 @@
     {
       "category": "waitlist",
       "question": "How do I join the EpistleChat waitlist?",
-      "answer": "Head to the [EpistleChat page](epistlechat.html#join), enter your email and tap Join the waitlist. That's it. We'll email you when it's ready to pre-download."
+      "answer": "Head to the [EpistleChat page](epistlechat.html#join), enter your email and tap Join the waitlist. That's it. We'll email you when it's ready to pre-order."
     },
     {
       "category": "waitlist",
       "question": "When will I hear from you?",
-      "answer": "We'll only email you when there's real news: when pre-download opens on the App Store, and on launch day. No newsletters you didn't ask for."
+      "answer": "We'll only email you when there's real news: when pre-orders open on the App Store, and on launch day. No newsletters you didn't ask for."
     },
     {
       "category": "waitlist",
@@ -29,6 +29,16 @@
       "category": "epistle",
       "question": "Will EpistleChat be free?",
       "answer": "Yes. EpistleChat is free. Optional memberships unlock extra cosmetics and bigger limits."
+    },
+    {
+      "category": "epistle",
+      "question": "How does Nearby work without signal?",
+      "answer": "Nearby lets you chat with people around you over Bluetooth, with no Wi-Fi or mobile data. Messages hop from phone to phone, up to 7 hops, so they can reach people beyond your own range. Every message is signed, private ones are end-to-end encrypted, and everything is kept in memory only."
+    },
+    {
+      "category": "epistle",
+      "question": "What do memberships include?",
+      "answer": "EpistleChat is free. Optional memberships unlock extra cosmetics and bigger limits. We'll share the full details before launch."
     },
     {
       "category": "account",

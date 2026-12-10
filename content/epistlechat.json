@@ -1,31 +1,38 @@
 {
   "status": "Coming to the App Store",
   "tagline": "Private chats. Beautiful letters.",
-  "intro": "EpistleChat is an end-to-end encrypted messenger for iPhone that makes talking to your people feel personal again: chats full of personality, letters worth keeping, and communities you'll want to spend time in.",
-  "highlights": [
-    "End-to-end encrypted",
-    "No ads",
-    "Your data is never sold",
-    "Free to use"
-  ],
+  "intro": "An end-to-end encrypted iPhone messenger for chats full of personality, letters worth keeping and communities worth joining.",
   "waitlist_title": "Be first in line",
-  "waitlist_text": "Drop your email and we'll ping you the moment EpistleChat is ready to pre-download on the App Store.",
+  "waitlist_text": "Drop your email and we'll ping you the moment EpistleChat is ready to pre-order on the App Store.",
   "hero_screenshot": "assets/epistle/letters.webp",
   "letters_title": "Letters that make an entrance.",
   "letters_intro": "Write a real letter. Choose the stationery, handwriting, ink, wax seal and bouquet, then pick how it arrives.",
+  "pip_line": "However it arrives, Pip the capybara carries it there.",
   "letters_screenshot": "assets/epistle/new-letter.webp",
   "styles": [
     {
       "emoji": "✉️",
-      "name": "Classic Letter",
+      "name": "Letter",
       "text": "The seal cracks and the page unfolds.",
       "color": "#a99bf0"
+    },
+    {
+      "emoji": "🏛️",
+      "name": "Museum",
+      "text": "Your words, framed and exhibited like art.",
+      "color": "#e2b04a"
     },
     {
       "emoji": "📜",
       "name": "Royal Scroll",
       "text": "A fanfare plays and the parchment unrolls.",
       "color": "#d2455a"
+    },
+    {
+      "emoji": "⏳",
+      "name": "Time Capsule",
+      "text": "Sealed until the day you choose.",
+      "color": "#4aa8e8"
     },
     {
       "emoji": "🍾",
@@ -38,18 +45,6 @@
       "name": "Paper Plane",
       "text": "It loops in and lands at their feet.",
       "color": "#f08a3c"
-    },
-    {
-      "emoji": "⏳",
-      "name": "Time Capsule",
-      "text": "Sealed until the day you choose.",
-      "color": "#4aa8e8"
-    },
-    {
-      "emoji": "🏛️",
-      "name": "Museum",
-      "text": "Your words, framed and exhibited like art.",
-      "color": "#e2b04a"
     }
   ],
   "letter_extras": [
