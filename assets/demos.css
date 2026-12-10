@@ -89,7 +89,7 @@
 .pg-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(46,11,26,0.08); margin-bottom: auto; }
 .pg-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(145deg, #a8ecf0, #f5c6d1); }
 .pg-top b { display: block; font-size: 15px; }
-.pg-top small { color: #2a9d8f; font-size: 12px; }
+.pg-top small { color: #14594f; font-size: 12px; }
 .pg-bubble {
   position: relative;
   max-width: 78%; padding: 11px 15px; border-radius: 18px;
@@ -378,7 +378,7 @@
 .am-archived { position: absolute; inset: 0; z-index: 4; padding-top: 5.4em; background: linear-gradient(180deg, #fbf7f2, #f7f1ea); display: flex; flex-direction: column; animation: panelIn 0.35s var(--ease-out); }
 @keyframes panelIn { from { transform: translateX(100%); } to { transform: none; } }
 .am-archived-top { display: grid; grid-template-columns: 4.4em 1fr 4.4em; align-items: center; padding: 0.4em 1.2em; }
-.am-archived-top h4 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; }
+.am-archived-top h3 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; }
 .am-back { width: 4.4em; height: 4.4em; border: 0; border-radius: 50%; background: rgba(255,255,255,0.8); box-shadow: 0 0.2em 0.8em rgba(0,0,0,0.08); font-size: 1em; color: var(--ink); cursor: pointer; }
 .am-back { font-size: 2.4em; width: 1.8em; height: 1.8em; line-height: 1; }
 .am-archived-note { margin: 0.6em 2.4em 0.8em; font-size: 1.25em; color: var(--muted); text-align: center; }
@@ -498,7 +498,7 @@
 .app-mock.am-interactive, .app-mock.nx-convo { --ink: #1c1a22; --muted: #8a8792; --purple: #3D3A8F; }
 .am-interactive { background: linear-gradient(180deg, #fdfaf6, #fbf7f2); }
 .nx-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0.6em 1.6em 0.4em; }
-.nx-head h4 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; font-weight: 700; }
+.nx-head h3 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; font-weight: 700; }
 .nx-me, .nx-pill { height: 4.6em; border-radius: 2.4em; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.06), 0 0.3em 1em rgba(0,0,0,0.05); display: flex; align-items: center; }
 .nx-me { width: 4.6em; justify-content: center; }
 .nx-me i { position: relative; width: 3.4em; height: 3.4em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff7ab6, #8c2a4d 55%, #2e0b1a); }
@@ -545,7 +545,7 @@
 .nx-who .x-av { width: 3.4em !important; height: 3.4em !important; }
 .nx-who > span:last-child { display: grid; min-width: 0; }
 .nx-who b { font-size: 1.55em; font-weight: 700; color: var(--ink); }
-.nx-who small { font-size: 1.05em; color: #22a35a; }
+.nx-who small { font-size: 1.05em; color: #146836; }
 .nx-acts { gap: 1.9em; padding: 0 1.6em; color: var(--purple); }
 .nx-acts svg { width: 2.2em; height: 2.2em; }
 .nx-convo .x-day { background: rgba(0,0,0,0.05); backdrop-filter: none; color: rgba(60,60,67,0.6); font-weight: 500; }
