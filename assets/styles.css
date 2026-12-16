@@ -331,6 +331,8 @@ p, li { text-wrap: pretty; }
     0 30px 120px -40px rgba(110, 102, 255, 0.55);
   transform: translateY(var(--py, 0));
 }
+/* 1170 × 2532 captures inside a 3.5% bezel on each side. */
+.phone.capture { aspect-ratio: 1 / 2.083; }
 .phone-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * 0.125); background: #f7f3ec; }
 .phone-screen > img { width: 100%; height: 100%; object-fit: cover; }
 .phone.lg { --w: clamp(250px, 26vw, 330px); }
@@ -493,8 +495,7 @@ p, li { text-wrap: pretty; }
 .arrive-screen { background: #1a1626; isolation: isolate; }
 /* The dynamic island, since the template art has none */
 .arrive-screen::before { content: ""; position: absolute; z-index: 2; top: 2.2%; left: 50%; width: 30%; height: 3.4%; translate: -50% 0; border-radius: 999px; background: #000; }
-.phone-screen > .arrive-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone-screen > .arrive-letter { position: absolute; left: 0; top: 7.5%; width: 100%; height: auto; object-fit: initial; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.phone-screen > .arrive-bg, .phone-screen > .arrive-letter { position: absolute; inset: 0; }
 .arrive-screen.go .arrive-letter { animation: var(--arrive) both; }
 [data-arrive="letter"] { --arrive: arLetter 1.1s var(--ease-out); }
 [data-arrive="museum"] { --arrive: arMuseum 1.7s var(--ease-out); }
@@ -807,11 +808,9 @@ mark { background: rgba(110, 102, 255, 0.38); color: var(--paper); border-radius
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  /* No delivery: the letter simply rests on the phone, already sealed. */
+  /* The mailbox capture already shows a sealed letter. */
   .replay { display: none; }
-  .hero-stage .delivery { bottom: 0; }
-  .delivery .envelope { animation: none; opacity: 1; transform: translate(34%, -58%) rotate(-7deg) scale(0.62); }
-  .delivery .envelope .seal { animation: none; scale: 1; }
+  .hero-stage .delivery { display: none; }
   .delivery ~ .phone .arrival { animation: none; }
   .wl-letter, .wl-letter * { animation: none !important; }
   .wl-letter .seal { scale: 1; }

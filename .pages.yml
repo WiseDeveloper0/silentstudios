@@ -109,6 +109,7 @@ content:
       - { name: mesh_point_3, label: "Offline & Nearby: point 3", type: string }
       - { name: waitlist_title, label: "Waitlist: title", type: string }
       - { name: waitlist_text, label: "Waitlist: text", type: text }
+      - { name: hero_screenshot_alt, label: "Top: screenshot description", type: string }
       - { name: hero_screenshot, label: "Top: phone screenshot", type: image }
       - { name: letters_title, label: "Letters: heading", type: string }
       - { name: letters_intro, label: "Letters: intro", type: text }

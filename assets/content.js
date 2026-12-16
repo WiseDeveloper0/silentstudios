@@ -59,6 +59,10 @@
       const v = get(data, el.dataset.cSrc);
       if (typeof v === "string" && v.trim()) el.src = v.replace(/^\//, "");
     });
+    document.querySelectorAll("[data-c-alt]").forEach((el) => {
+      const v = get(data, el.dataset.cAlt);
+      if (typeof v === "string" && v.trim()) el.alt = v;
+    });
     // formatted text from the editor's rich-text fields (legal pages)
     document.querySelectorAll("[data-c-html]").forEach((el) => {
       const v = get(data, el.dataset.cHtml);
