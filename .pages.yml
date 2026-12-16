@@ -46,6 +46,8 @@ content:
     path: content/home.json
     format: json
     fields:
+      - { name: description, label: "Description", type: text }
+      - { name: hero_caption, label: "Hero caption", type: string }
       - { name: hero_badge, label: "Hero: little badge text", type: string }
       - { name: hero_line1, label: "Hero headline: line 1", type: string }
       - { name: hero_line2_italic, label: "Hero headline: line 2 (italic gradient word)", type: string }
@@ -90,7 +92,12 @@ content:
     path: content/epistlechat.json
     format: json
     fields:
-      - { name: status, label: "Top: status pill", type: string }
+      - { name: description, label: "Description", type: text }
+      - { name: app_store, label: "App Store", type: string }
+      - { name: google_play, label: "Google Play", type: string }
+      - { name: confirmation, label: "Confirmation after email address", type: string }
+      - { name: encryption, label: "Encryption", type: text }
+      - { name: status, label: "Stores: availability", type: string }
       - { name: tagline, label: "Top: tagline (under the title)", type: string }
       - { name: intro, label: "Top: intro paragraph", type: text }
       - { name: mesh_eyebrow, label: "Offline & Nearby: small label", type: string }

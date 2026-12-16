@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>EpistleChat: private chats, beautiful letters · Silent Studios Entertainment</title>
-  <meta name="description" content="EpistleChat is an end-to-end encrypted messenger for iPhone with letters worth keeping and communities you'll love. Join the waitlist." />
+  <meta name="description" data-c-meta="epistlechat.description" content="EpistleChat is coming to iPhone and Android. Send end-to-end encrypted messages and letters between the two. Join the waitlist." />
   <meta name="theme-color" content="#07060d" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -38,7 +38,7 @@
         <div class="hero-copy">
           <h1 class="display" id="hero-title">Epistle<em>Chat</em></h1>
           <p class="tagline" data-c="epistlechat.tagline">Private chats. Beautiful letters.</p>
-          <p class="lede" data-c="epistlechat.intro">An end-to-end encrypted iPhone messenger where chats stay fun and letters arrive sealed in wax, carried by Pip the capybara.</p>
+          <p class="lede" data-c="epistlechat.intro">Coming soon to iPhone and Android. Chat from one to the other with the same end-to-end encryption. Send a letter sealed in wax.</p>
 
           <div class="waitlist" id="join" data-waitlist>
             <p class="wl-invited" id="wl-invited" hidden></p>
@@ -66,7 +66,7 @@
               </div>
               <h2 tabindex="-1">You&#x27;re in line.</h2>
               <p class="wl-position" hidden></p>
-              <p>We&#x27;ll email <b class="wl-done-email"></b> as soon as EpistleChat is ready to pre-order on the App Store. <button class="wl-change" type="button">Change email</button></p>
+              <p>We&#x27;ll email <b class="wl-done-email"></b> <span data-c="epistlechat.confirmation">when EpistleChat launches on iPhone and Android.</span> <button class="wl-change" type="button">Change email</button></p>
               <div class="wl-referral">
                 <p class="wl-ref-title">Know someone who&#x27;d love a letter? Send them your link.</p>
                 <p class="wl-ref-meter" hidden><span class="wl-ref-count"></span></p>
@@ -80,6 +80,16 @@
             <p class="fine wl-demo" hidden>Demo mode: signups are only saved in this browser until a form endpoint is connected.</p>
           </div>
 
+          <div class="store-buttons">
+            <button class="btn btn-line" type="button" disabled>
+              <span data-c="epistlechat.app_store">App Store</span>
+              <small data-c="epistlechat.status">Coming soon</small>
+            </button>
+            <button class="btn btn-line" type="button" disabled>
+              <span data-c="epistlechat.google_play">Google Play</span>
+              <small data-c="epistlechat.status">Coming soon</small>
+            </button>
+          </div>
         </div>
 
         <div class="hero-stage">
@@ -100,7 +110,7 @@
       <div class="container">
         <h2 class="seal-line" id="private-title">Sealed before it <em>leaves your hands.</em><span class="wax-mark" aria-hidden="true"></span></h2>
         <ul class="ledger rows">
-          <li><h3>End-to-end encrypted</h3><p>Only the people in the chat can read your messages, photos, voice notes and files. The keys live on your iPhone, so not even we can.</p></li>
+          <li><h3>End-to-end encrypted</h3><p data-c="epistlechat.encryption">Only the people in your private chat can read your messages. You get the same end-to-end encryption on iPhone and Android.</p></li>
           <li><h3>You&#x27;ll know about screenshots</h3><p>If someone screenshots or records your chat, you&#x27;ll be told, and your chats stay hidden in the app switcher.</p></li>
           <li><h3>Locked to you, never sold</h3><p>Face ID lock, two-factor sign-in and safer defaults for teens. No ads, and we never sell your data.</p></li>
         </ul>
@@ -255,7 +265,7 @@
       <div class="container mesh-wrap">
         <div class="mesh-copy">
           <h2 class="title" id="nearby-title"><span data-c="epistlechat.mesh_title_1">No towers. No Wi-Fi.</span> <span class="ln2" data-c="epistlechat.mesh_title_2">Just people nearby.</span></h2>
-          <p class="lede" data-c="epistlechat.mesh_text">Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
+          <p class="lede" data-c="epistlechat.mesh_text">Nearby is planned for after launch. Chat with people around you over Bluetooth, even with zero signal. Messages hop from phone to phone, up to 7 hops, so they reach people out of your own range.</p>
           <ul class="mesh-points">
             <li data-c="epistlechat.mesh_point_1">No account, data or Wi-Fi needed</li>
             <li data-c="epistlechat.mesh_point_2">Every message signed; private ones end-to-end encrypted</li>
@@ -279,7 +289,7 @@
       <div class="container">
         <div class="postmark" data-text="EpistleChat" data-date="SOON" aria-hidden="true"></div>
         <h2 class="display" id="close-title">Some words deserve <em>more than a bubble.</em></h2>
-        <p class="lede" data-c="epistlechat.waitlist_text">Drop your email and we&#x27;ll ping you the moment EpistleChat is ready to pre-order on the App Store.</p>
+        <p class="lede" data-c="epistlechat.waitlist_text">We&#x27;ll email you when EpistleChat launches on iPhone and Android.</p>
         <!-- A second, real form: no jump back to the hero -->
         <div class="waitlist close-waitlist" data-waitlist>
           <form class="wl-form" novalidate>
@@ -301,7 +311,7 @@
             </div>
             <h2 tabindex="-1">You&#x27;re in line.</h2>
             <p class="wl-position" hidden></p>
-            <p>We&#x27;ll email <b class="wl-done-email"></b> as soon as EpistleChat is ready to pre-order on the App Store. <button class="wl-change" type="button">Change email</button></p>
+            <p>We&#x27;ll email <b class="wl-done-email"></b> <span data-c="epistlechat.confirmation">when EpistleChat launches on iPhone and Android.</span> <button class="wl-change" type="button">Change email</button></p>
             <div class="wl-referral">
               <p class="wl-ref-title">Know someone who&#x27;d love a letter? Send them your link.</p>
               <p class="wl-ref-meter" hidden><span class="wl-ref-count"></span></p>

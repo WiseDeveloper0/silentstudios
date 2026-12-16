@@ -338,10 +338,10 @@ function initWaitlist(root, ref, invitedBy) {
       await submitTo(
         SITE_CONFIG.waitlistEndpoint,
         {
-          email, device: "ios", app: "EpistleChat",
+          email, app: "EpistleChat",
           referral_code: code, referred_by: ref || undefined, invited_by: invitedBy || undefined,
           replaces: replaces || undefined,
-          _subject: replaces ? "EpistleChat waitlist: email changed" : "EpistleChat waitlist signup (iOS)",
+          _subject: replaces ? "EpistleChat waitlist: email changed" : "EpistleChat waitlist signup",
         },
         "ss_waitlist"
       );

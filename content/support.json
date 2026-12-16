@@ -3,12 +3,12 @@
     {
       "category": "waitlist",
       "question": "How do I join the EpistleChat waitlist?",
-      "answer": "Head to the [EpistleChat page](epistlechat.html#join), enter your email and tap Join the waitlist. That's it. We'll email you when it's ready to pre-order."
+      "answer": "Head to the [EpistleChat page](epistlechat.html#join), enter your email and tap Join the waitlist. That's it. We'll email you on launch day."
     },
     {
       "category": "waitlist",
       "question": "When will I hear from you?",
-      "answer": "We'll only email you when there's real news: when pre-orders open on the App Store, and on launch day. No newsletters you didn't ask for."
+      "answer": "We'll email you about pre-orders and on launch day. No newsletters you didn't ask for."
     },
     {
       "category": "waitlist",
@@ -18,12 +18,12 @@
     {
       "category": "epistle",
       "question": "What is EpistleChat?",
-      "answer": "EpistleChat is an end-to-end encrypted messenger for iPhone: private chats and beautiful letters. Write real letters delivered as a classic letter, royal scroll, message in a bottle, paper plane, time capsule or museum exhibit, and chat, call and hang out in communities in the same app."
+      "answer": "EpistleChat is a messenger for iPhone and Android. Send private messages and letters with end-to-end encryption. Choose a classic letter, royal scroll, message in a bottle, paper plane, time capsule or museum exhibit."
     },
     {
       "category": "epistle",
       "question": "Which devices will EpistleChat support?",
-      "answer": "EpistleChat launches on iPhone, through the App Store. We'll share news about other platforms here when we have some."
+      "answer": "EpistleChat is coming to the App Store for iPhone and Google Play for Android. You can chat across both with the same end-to-end encryption."
     },
     {
       "category": "epistle",
@@ -33,7 +33,7 @@
     {
       "category": "epistle",
       "question": "How does Nearby work without signal?",
-      "answer": "Nearby lets you chat with people around you over Bluetooth, with no Wi-Fi or mobile data. Messages hop from phone to phone, up to 7 hops, so they can reach people beyond your own range. Every message is signed, private ones are end-to-end encrypted, and everything is kept in memory only."
+      "answer": "Nearby is planned for after launch. Nearby lets you chat with people around you over Bluetooth, with no Wi-Fi or mobile data. Messages hop from phone to phone, up to 7 hops, so they can reach people beyond your own range. Every message is signed, private ones are end-to-end encrypted, and everything is kept in memory only."
     },
     {
       "category": "epistle",

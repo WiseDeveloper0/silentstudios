@@ -50,6 +50,10 @@
       const v = get(data, el.dataset.c);
       if (typeof v === "string" && v.trim()) el.textContent = v;
     });
+    document.querySelectorAll("[data-c-meta]").forEach((el) => {
+      const v = get(data, el.dataset.cMeta);
+      if (typeof v === "string" && v.trim()) el.content = v;
+    });
     // images
     document.querySelectorAll("[data-c-src]").forEach((el) => {
       const v = get(data, el.dataset.cSrc);
