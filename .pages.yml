@@ -92,6 +92,13 @@ content:
     path: content/epistlechat.json
     format: json
     fields:
+      - { name: tab_letters, label: "Tab letters", type: string }
+      - { name: tab_chat, label: "Tab chat", type: string }
+      - { name: tab_settings, label: "Tab settings", type: string }
+      - { name: preview_hint, label: "Preview hint", type: string }
+      - { name: chat_alt, label: "Chat alt", type: string }
+      - { name: settings_alt, label: "Settings alt", type: string }
+      - { name: privacy_controls, label: "Privacy controls", type: string }
       - { name: description, label: "Description", type: text }
       - { name: app_store, label: "App Store", type: string }
       - { name: google_play, label: "Google Play", type: string }

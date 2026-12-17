@@ -1,4 +1,11 @@
 {
+  "tab_letters": "Letters",
+  "tab_chat": "Chat",
+  "tab_settings": "Settings",
+  "preview_hint": "Try Letters, Chat and Settings.",
+  "chat_alt": "Messages with unread chats from Ann and Jo.",
+  "settings_alt": "Settings for your profile, notifications, privacy and memberships.",
+  "privacy_controls": "In Settings, choose how read receipts work and whether others see you writing. You can also turn on two-factor sign-in.",
   "description": "EpistleChat is coming to iPhone and Android. Send end-to-end encrypted messages and letters between the two. Join the waitlist.",
   "app_store": "App Store",
   "google_play": "Google Play",
@@ -6,7 +13,7 @@
   "encryption": "Only the people in your private chat can read your messages. You get the same end-to-end encryption on iPhone and Android.",
   "status": "Coming soon",
   "tagline": "Private chats. Beautiful letters.",
-  "intro": "Coming soon to iPhone and Android. Chat from one to the other with the same end-to-end encryption. Send a letter sealed in wax.",
+  "intro": "Coming soon to iPhone and Android. Chat across both with the same end-to-end encryption, or send a letter sealed in wax.",
   "waitlist_title": "Be first in line",
   "waitlist_text": "We'll email you when EpistleChat launches on iPhone and Android.",
   "hero_screenshot_alt": "EpistleChat Letters with a sealed letter from Pip waiting to be opened.",
@@ -51,25 +58,31 @@
       "name": "Paper Plane",
       "text": "It loops in and lands at their feet.",
       "color": "#f08a3c"
+    },
+    {
+      "emoji": "📼",
+      "name": "Mixtape",
+      "text": "Pair a song with your letter on Epistle Pro.",
+      "color": "#aaa5ff"
     }
   ],
   "chat_title": "Chats that sound like your friends.",
-  "chat_intro": "Everyday messages, with the fun turned back on.",
+  "chat_intro": "Press and hold a chat to peek inside. Try the tabs at the bottom to visit Letters and Settings.",
   "groups": [
     {
       "emoji": "🏠",
-      "title": "Communities & Lounges",
-      "text": "Start a community from a template, hang out in voice lounges set in animated rooms, or host a Stage where the audience raises a hand to speak."
+      "title": "Make a plan together",
+      "text": "Find a time that works for everyone, rank your favourite options or split the bill right in the chat."
     },
     {
       "emoji": "🔔",
-      "title": "Messages that respect your time",
-      "text": "Send it for later so it lands after their quiet hours, mark what's really urgent, and keep read receipts soft."
+      "title": "A quieter inbox",
+      "text": "Hold Send to deliver a message silently or save it for later. In Settings, open Notifications & Sounds to set your quiet hours."
     }
   ],
-  "chat_coda": "Also: draw together on the chat background, make your own stickers, pick a theme, and translate messages right on your phone.",
+  "chat_coda": "Make your own stickers, draw on the chat background together or choose a theme for each conversation.",
   "membership_title": "Free, with optional memberships.",
-  "membership_text": "EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.",
+  "membership_text": "EpistleChat is free. Optional memberships include extras like Mixtape letters and larger file limits.",
   "mesh_eyebrow": "Offline & Nearby",
   "mesh_title_1": "No towers. No Wi-Fi.",
   "mesh_title_2": "Just people nearby.",

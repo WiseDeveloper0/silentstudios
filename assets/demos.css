@@ -242,17 +242,27 @@
   animation: haloBob 2.4s ease-in-out infinite;
 }
 @keyframes haloBob { 50% { transform: translate(-50%, -0.25em); } }
-.am-tabs {
-  position: absolute; left: 50%; bottom: 2.6em; transform: translateX(-50%);
-  display: grid; grid-template-columns: repeat(3, 8.4em); padding: 0.5em; gap: 0.2em;
-  border-radius: 3em; background: rgba(255,255,255,0.85); backdrop-filter: blur(1em);
-  box-shadow: 0 0.6em 2em rgba(0,0,0,0.12), inset 0 0 0 0.1em rgba(0,0,0,0.05);
+/* The simulator capture includes the header, search, Pocket Notes and the floating tabs.
+   Only the rows are replaced so the peek and archive demo remains interactive. */
+.app-preview .am-interactive { background: #fcf8f2 url("epistle/peek.webp") center / cover; }
+.app-preview .am-interactive::before { content: none; }
+.demo-rows { position: absolute; inset: 29.5% 0 14.5%; background: #fcf8f2; overflow: auto; }
+.app-preview:has(.am-peek:not([hidden]), .am-archived:not([hidden])) .preview-tabs { visibility: hidden; }
+.preview-tabs {
+  position: absolute; inset: auto 5% 3.3%; height: 9.8%; min-height: 44px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
 }
-.am-tabs span { display: grid; justify-items: center; gap: 0.2em; padding: 0.7em 0 0.6em; border-radius: 2.4em; font-size: 1.05em; font-weight: 600; color: var(--ink); }
-.am-tabs svg { width: 2.3em; height: 2.3em; }
-.am-tabs span.on { background: rgba(108,92,231,0.12); color: var(--purple); }
+.preview-tabs button {
+  background: transparent; border: 0; padding: 0; border-radius: 999px;
+  color: transparent; cursor: pointer; touch-action: manipulation;
+}
+.preview-tabs button:hover { background: rgba(61,58,143,0.08); }
+.preview-tabs button:focus-visible { outline: 2px solid #3d3a8f; outline-offset: -2px; }
+.preview-hint { margin: 0; color: var(--paper-dim); text-align: center; }
+.hero-stage:not(.show-mail) .delivery { visibility: hidden; }
+.hero-stage .delivery { bottom: 106px; }
+.arrive-screen[data-arrive="mixtape"] { --arrive: arMuseum 1.2s var(--ease-out); }
 
-/* List rows fade and brighten in place, like the room's light (nothing slides) */
 .js .phone.reveal .am-list li { opacity: 0; filter: brightness(0.55); }
 .phone.reveal.in .am-list li { animation: rowIn 0.9s var(--ease-out) forwards; animation-delay: calc(0.5s + var(--i) * 0.12s); }
 @keyframes rowIn { to { opacity: 1; filter: none; } }
@@ -509,26 +519,6 @@
 /* ---------- App mocks refreshed to the Dec 2026 UI (Messenger-style chats). 1em = 10pt ---------- */
 .app-mock.am-interactive, .app-mock.nx-convo { --ink: #1c1a22; --muted: #6a6774; --purple: #3D3A8F; }
 .am-interactive { background: linear-gradient(180deg, #fdfaf6, #fbf7f2); }
-.nx-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0.6em 1.6em 0.4em; }
-.nx-head h3 { margin: 0; text-align: center; font-family: ui-serif, "New York", Georgia, serif; font-size: 1.9em; font-weight: 700; }
-.nx-me, .nx-pill { height: 4.6em; border-radius: 2.4em; background: rgba(255,255,255,0.85); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.06), 0 0.3em 1em rgba(0,0,0,0.05); display: flex; align-items: center; }
-.nx-me { width: 4.6em; justify-content: center; }
-.nx-me i { position: relative; width: 3.4em; height: 3.4em; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff7ab6, #8c2a4d 55%, #2e0b1a); }
-.nx-me i::after { content: ""; position: absolute; right: -0.1em; bottom: -0.1em; width: 0.9em; height: 0.9em; border-radius: 50%; background: #22c55e; border: 0.18em solid #fff; }
-.nx-pill { gap: 2em; padding: 0 1.5em; color: var(--purple); }
-.nx-pill svg { width: 2.4em; height: 2.4em; }
-.nx-search { margin: 0.8em 1.6em 0; height: 4.2em; border-radius: 2.2em; background: rgba(255,255,255,0.8); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.06); display: flex; align-items: center; gap: 0.9em; padding: 0 1.4em; font-size: 1em; color: var(--muted); }
-.nx-search { font-size: 1.5em; height: 2.8em; } .nx-search svg { width: 1.1em; height: 1.1em; color: var(--ink); }
-.nx-notes { display: flex; gap: 1.6em; padding: 1.4em 1.6em 0.6em; overflow: hidden; }
-.nx-n { position: relative; display: grid; justify-items: center; gap: 0.3em; flex: none; width: 6em; padding-top: 2.2em; }
-.nx-n .av { width: 5.4em !important; height: 5.4em !important; font-size: 1em !important; }
-.nx-n small { font-size: 1.05em; color: var(--muted); white-space: nowrap; }
-.nx-bubble { position: absolute; top: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 1em; padding: 0.35em 0.8em; border-radius: 1.2em; background: #fff; color: var(--ink); box-shadow: 0 0 0 0.08em rgba(0,0,0,0.06), 0 0.2em 0.6em rgba(0,0,0,0.06); z-index: 1; }
-.nx-bubble.ask { color: var(--muted); }
-.nx-plus { position: absolute; top: 6.2em; left: 3.9em; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: var(--purple); color: #fff; font-size: 1em; border: 0.2em solid #fff; }
-.nx-tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 0.4em 1.6em 0.2em; border-bottom: 0.1em solid rgba(0,0,0,0.12); }
-.nx-tabs span { text-align: center; padding: 0.7em 0 0.8em; font-size: 1.5em; font-weight: 600; color: var(--muted); }
-.nx-tabs span.on { color: var(--purple); box-shadow: inset 0 -0.2em 0 var(--purple); }
 .nx-list { padding-top: 0.4em; }
 .nx-list li { grid-template-columns: auto 1fr; }
 .nx-list li > div { display: grid; gap: 0.3em; }
@@ -543,9 +533,6 @@
 .nx-badge { flex: none; min-width: 2em; height: 2em; padding: 0 0.6em; border-radius: 1em; background: var(--purple); color: #fff; font: 700 1.1em/2em system-ui, sans-serif; text-align: center; font-style: normal; }
 .nx-dot { flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--purple); }
 .nx-list li.pinned time::before { content: "📌 "; }
-.nx-invite { display: flex; align-items: center; justify-content: center; gap: 0.5em; margin: 0.8em 0 0; font-size: 1.3em; color: #605aa8; }
-.nx-invite svg { width: 1.2em; height: 1.2em; }
-.am-interactive .am-tabs .on { background: rgba(29,20,24,0.07); color: var(--purple); }
 
 /* Conversation (default theme) */
 .app-mock.nx-convo { background: radial-gradient(120% 40% at 50% 0%, rgba(214,190,240,0.45), transparent 70%), linear-gradient(180deg, #fbf8fb, #fdfaf7); }

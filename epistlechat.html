@@ -38,7 +38,7 @@
         <div class="hero-copy">
           <h1 class="display" id="hero-title">Epistle<em>Chat</em></h1>
           <p class="tagline" data-c="epistlechat.tagline">Private chats. Beautiful letters.</p>
-          <p class="lede" data-c="epistlechat.intro">Coming soon to iPhone and Android. Chat from one to the other with the same end-to-end encryption. Send a letter sealed in wax.</p>
+          <p class="lede" data-c="epistlechat.intro">Coming soon to iPhone and Android. Chat across both with the same end-to-end encryption, or send a letter sealed in wax.</p>
 
           <div class="waitlist" id="join" data-waitlist>
             <p class="wl-invited" id="wl-invited" hidden></p>
@@ -95,9 +95,19 @@
         <div class="hero-stage">
           <div class="delivery" aria-hidden="true"><div class="envelope"><span class="seal"></span></div></div>
           <div class="phone lg capture">
-            <div class="phone-screen"><img data-c-src="epistlechat.hero_screenshot" src="assets/epistle/letters.webp" width="880" height="1904" fetchpriority="high" data-c-alt="epistlechat.hero_screenshot_alt" alt="EpistleChat Letters with a sealed letter from Pip waiting to be opened." /></div>
+            <div class="phone-screen app-preview">
+              <img data-screen="letters" data-c-src="epistlechat.hero_screenshot" src="assets/epistle/letters.webp" width="880" height="1913" fetchpriority="high" data-c-alt="epistlechat.hero_screenshot_alt" alt="EpistleChat Letters with a sealed letter from Pip waiting to be opened." />
+              <img data-screen="chat" src="assets/epistle/chats.webp" width="880" height="1913" data-c-alt="epistlechat.chat_alt" alt="Messages with unread chats from Ann and Jo." hidden />
+              <img data-screen="settings" src="assets/epistle/settings.webp" width="880" height="1913" data-c-alt="epistlechat.settings_alt" alt="Settings for your profile, notifications, privacy and memberships." hidden />
+              <div class="preview-tabs" role="toolbar" aria-labelledby="preview-hint" hidden>
+                <button type="button" data-show="letters" data-c="epistlechat.tab_letters">Letters</button>
+                <button type="button" data-show="chat" data-c="epistlechat.tab_chat">Chat</button>
+                <button type="button" data-show="settings" data-c="epistlechat.tab_settings">Settings</button>
+              </div>
+            </div>
             <span class="arrival" aria-hidden="true"></span>
           </div>
+          <p class="fine preview-hint" id="preview-hint" data-c="epistlechat.preview_hint" hidden>Try Letters, Chat and Settings.</p>
           <button class="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Watch it arrive again</button>
         </div>
       </div>
@@ -112,7 +122,7 @@
         <ul class="ledger rows">
           <li><h3>End-to-end encrypted</h3><p data-c="epistlechat.encryption">Only the people in your private chat can read your messages. You get the same end-to-end encryption on iPhone and Android.</p></li>
           <li><h3>You&#x27;ll know about screenshots</h3><p>If someone screenshots or records your chat, you&#x27;ll be told, and your chats stay hidden in the app switcher.</p></li>
-          <li><h3>Locked to you, never sold</h3><p>Face ID lock, two-factor sign-in and safer defaults for teens. No ads, and we never sell your data.</p></li>
+          <li><h3>Locked to you, never sold</h3><p data-c="epistlechat.privacy_controls">In Settings, choose how read receipts work and whether others see you writing. You can also turn on two-factor sign-in.</p></li>
         </ul>
       </div>
     </section>
@@ -133,6 +143,7 @@
             <li class="rack-slot"><b>Time Capsule</b><span>Sealed until the day you choose.</span></li>
             <li class="rack-slot"><b>Message in a Bottle</b><span>It washes ashore and the cork pops.</span></li>
             <li class="rack-slot"><b>Paper Plane</b><span>It loops in and lands at their feet.</span></li>
+            <li class="rack-slot"><b>Mixtape</b><span>Pair a song with your letter on Epistle Pro.</span></li>
           </ul>
           <!-- The letter arrives here in whichever style is picked (template art from the app) -->
           <div class="phone sm arrive-phone capture">
@@ -153,38 +164,31 @@
       <div class="container">
         <div class="bay-head">
           <h2 class="title" id="chats-title" data-c="epistlechat.chat_title">Chats that sound like your friends.</h2>
-          <p class="lede" data-c="epistlechat.chat_intro">Everyday messages, with the fun turned back on.</p>
+          <p class="lede" id="chat-intro" data-c="epistlechat.chat_intro">Press and hold a chat to peek inside. Try the tabs at the bottom to visit Letters and Settings.</p>
         </div>
         <a class="skip-inline" href="#close">Skip the demos and join the waitlist</a>
 
         <div class="chat-stage">
         <div class="phone-pair">
           <!-- Chat list (recreated app screen) -->
-          <div class="phone reveal phone-try">
+          <div class="phone capture reveal phone-try">
             <div class="peek-try"><span class="peek-hint" aria-hidden="true">Press and hold a chat</span><button class="peek-reset" type="button" hidden>Reset demo</button></div>
-            <div class="phone-screen">
-              <div class="app-mock am-interactive" role="group" aria-label="Try it: an EpistleChat chat list. Press and hold a chat, or press Enter on it, to peek at its messages and pin, archive or delete it.">
-                <div class="am-status"><b>9:41</b><span class="am-icons"><i class="sig"></i><i class="wifi"></i><i class="bat"></i></span></div>
-                <div class="nx-head">
-                  <span class="nx-me"><i></i></span>
-                  <h3>Chats</h3>
-                  <span class="nx-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M16.5 14.5c2.4 0 4 1.3 4.5 4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></span>
+            <div class="phone-screen app-preview">
+              <div data-screen="chat" class="app-mock am-interactive" role="group" aria-label="Try it: an EpistleChat chat list. Press and hold a chat, or press Enter on it, to peek at its messages and pin, archive or delete it.">
+                <div class="demo-rows">
+                  <ul class="am-list nx-list">
+                    <li style="--i:0" data-chat="bookclub" data-order="0" tabindex="0" role="button" aria-label="Book Club. Press and hold to peek." class="unread"><span class="av lt" style="--a:#f7a072;--b:#e85d75">BC</span><div><span class="nx-top"><b>Book Club 📚</b><time>9:38 PM</time></span><span class="nx-bot"><p>Leah: Chapter 12 tonight?</p><em class="nx-badge">2</em></span></div></li>
+                    <li style="--i:1" data-chat="amara" data-order="1" tabindex="0" role="button" aria-label="Amara. Press and hold to peek."><span class="av halo" style="--a:#a78bfa;--b:#7c3aed">A</span><div><span class="nx-top"><b class="fancy">Amara</b><time>9:20 PM</time></span><span class="nx-bot"><p class="nx-note">♪ Coming up roses · Harry Styles</p></span></div></li>
+                    <li style="--i:2" data-chat="trip" data-order="2" tabindex="0" role="button" aria-label="Weekend Trip. Press and hold to peek." class="unread"><span class="av lt" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><span class="nx-top"><b>Weekend Trip 🏕️</b><time>8:02 PM</time></span><span class="nx-bot"><p>Priya: 🗳️ Saturday or Sunday?</p><em class="nx-dot"></em></span></div></li>
+                    <li style="--i:3" data-chat="jonah" data-order="3" tabindex="0" role="button" aria-label="Jonah. Press and hold to peek."><span class="av lt" style="--a:#fbbf24;--b:#f97316">J</span><div><span class="nx-top"><b>Jonah</b><time>Thu</time></span><span class="nx-bot"><p>See you Saturday!</p></span></div></li>
+                    <li style="--i:4" data-chat="mum" data-order="4" tabindex="0" role="button" aria-label="Mum. Press and hold to peek."><span class="av" style="--a:#f5c6d1;--b:#d2455a">M</span><div><span class="nx-top"><b>Mum ❤️</b><time>Tue</time></span><span class="nx-bot"><p>🎤 Voice message (0:12)</p></span></div></li>
+                  </ul>
+                  <button class="am-folder" type="button" hidden aria-label="Open archived chats">
+                    <span class="am-folder-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3Z"/><path d="M4 9.5h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm5.5 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Z"/></svg></span>
+                    <span class="am-folder-txt"><b>Archived</b><small class="am-folder-count">1 chat</small></span>
+                    <span class="am-folder-chev" aria-hidden="true">›</span>
+                  </button>
                 </div>
-                <div class="nx-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search chats</div>
-                <div class="nx-notes"><span class="nx-n"><i class="nx-bubble ask">Leave a note</i><span class="av" style="--a:#ff7ab6;--b:#8c2a4d">M</span><small>Your note</small><b class=nx-plus>+</b></span><span class="nx-n"><i class="nx-bubble">friday 🍿</i><span class="av" style="--a:#a78bfa;--b:#7c3aed">A</span><small>Amara</small></span><span class="nx-n"><i class="nx-bubble">ch. 12 📖</i><span class="av lt" style="--a:#f7a072;--b:#e85d75">L</span><small>Leah</small></span><span class="nx-n"><i class="nx-bubble">lo-fi 🎧</i><span class="av lt" style="--a:#fbbf24;--b:#f97316">J</span><small>Jonah</small></span></div>
-                <div class="nx-tabs"><span class="on">Messages</span><span>Communities</span></div>
-                <ul class="am-list nx-list">
-                  <li style="--i:0" data-chat="bookclub" data-order="0" tabindex="0" role="button" aria-label="Book Club. Press and hold to peek." class="unread"><span class="av lt" style="--a:#f7a072;--b:#e85d75">BC</span><div><span class="nx-top"><b>Book Club 📚</b><time>9:38 PM</time></span><span class="nx-bot"><p>Leah: Chapter 12 tonight?</p><em class="nx-badge">2</em></span></div></li>
-                  <li style="--i:1" data-chat="amara" data-order="1" tabindex="0" role="button" aria-label="Amara. Press and hold to peek."><span class="av halo" style="--a:#a78bfa;--b:#7c3aed">A</span><div><span class="nx-top"><b class="fancy">Amara</b><time>9:20 PM</time></span><span class="nx-bot"><p class="nx-note">♪ Coming up roses · Harry Styles</p></span></div></li>
-                  <li style="--i:2" data-chat="trip" data-order="2" tabindex="0" role="button" aria-label="Weekend Trip. Press and hold to peek." class="unread"><span class="av lt" style="--a:#6fd9e0;--b:#2a9d8f">WT</span><div><span class="nx-top"><b>Weekend Trip 🏕️</b><time>8:02 PM</time></span><span class="nx-bot"><p>Priya: 🗳️ Saturday or Sunday?</p><em class="nx-dot"></em></span></div></li>
-                  <li style="--i:3" data-chat="jonah" data-order="3" tabindex="0" role="button" aria-label="Jonah. Press and hold to peek."><span class="av lt" style="--a:#fbbf24;--b:#f97316">J</span><div><span class="nx-top"><b>Jonah</b><time>Thu</time></span><span class="nx-bot"><p>See you Saturday!</p></span></div></li>
-                  <li style="--i:4" data-chat="mum" data-order="4" tabindex="0" role="button" aria-label="Mum. Press and hold to peek."><span class="av" style="--a:#f5c6d1;--b:#d2455a">M</span><div><span class="nx-top"><b>Mum ❤️</b><time>Tue</time></span><span class="nx-bot"><p>🎤 Voice message (0:12)</p></span></div></li>
-                </ul>
-                <button class="am-folder" type="button" hidden aria-label="Open archived chats">
-                  <span class="am-folder-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5V8H3Z"/><path d="M4 9.5h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm5.5 3a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5Z"/></svg></span>
-                  <span class="am-folder-txt"><b>Archived</b><small class="am-folder-count">1 chat</small></span>
-                  <span class="am-folder-chev" aria-hidden="true">›</span>
-                </button>
                 <div class="am-archived" hidden>
                   <div class="am-archived-top"><button class="am-back" type="button" aria-label="Back to chats">‹</button><h3>Archived</h3><span></span></div>
                   <p class="am-archived-note">Archived chats come back to Messages when there&#8217;s a new message.</p>
@@ -194,13 +198,7 @@
                   <div class="am-peek-card" aria-live="polite"></div>
                   <div class="am-menu" role="menu"></div>
                 </div>
-                <p class="nx-invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c.6-3.2 3.1-5 6.5-5 1.3 0 2.5.3 3.5.8M18 13v6M15 16h6"/></svg>Invite a friend to EpistleChat</p>
                 <span class="am-finger" aria-hidden="true"></span>
-                <nav class="am-tabs">
-                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8v11h18V8l-9-5Z"/><path d="m3 8 9 6 9-6"/></svg>Letters</span>
-                  <span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V13a2 2 0 0 1-2-2Z"/><path d="M19 8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3.5-3H11a2 2 0 0 1-2-2v-.5h5.5A4.5 4.5 0 0 0 19 10Z"/></svg>Chat</span>
-                  <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg>Settings</span>
-                </nav>
               </div>
             </div>
           </div>
@@ -252,10 +250,10 @@
         </div>
 
         <ul class="ledger two chat-coda" data-list="epistlechat.groups">
-          <li><h3>Communities &amp; Lounges</h3><p>Start a community from a template, hang out in voice lounges set in animated rooms, or host a Stage where the audience raises a hand to speak.</p></li>
-          <li><h3>Messages that respect your time</h3><p>Send it for later so it lands after their quiet hours, mark what&#x27;s really urgent, and keep read receipts soft.</p></li>
+          <li><h3>Make a plan together</h3><p>Find a time that works for everyone, rank your favourite options or split the bill right in the chat.</p></li>
+          <li><h3>A quieter inbox</h3><p>Hold Send to deliver a message silently or save it for later. In Settings, open Notifications &amp; Sounds to set your quiet hours.</p></li>
         </ul>
-        <p class="fine chat-extras" data-c="epistlechat.chat_coda">Also: draw together on the chat background, make your own stickers, pick a theme, and translate messages right on your phone.</p>
+        <p class="fine chat-extras" data-c="epistlechat.chat_coda">Make your own stickers, draw on the chat background together or choose a theme for each conversation.</p>
       </div>
     </section>
 
@@ -323,7 +321,7 @@
             </div>
           </div>
         </div>
-        <p class="fine" style="margin-top:32px" data-c="epistlechat.membership_text">EpistleChat is free. Memberships unlock extra cosmetics and bigger limits.</p>
+        <p class="fine" style="margin-top:32px" data-c="epistlechat.membership_text">EpistleChat is free. Optional memberships include extras like Mixtape letters and larger file limits.</p>
       </div>
     </section>
   </main>

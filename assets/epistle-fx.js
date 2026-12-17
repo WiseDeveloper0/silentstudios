@@ -35,6 +35,41 @@
     return sync;
   };
 
+  // Keep the real tab bar in each capture. The hit areas match MainTabBar's three equal slots.
+  const hero = $(".hero-stage .app-preview");
+  const controls = $(".preview-tabs", hero);
+  const initPreview = (screen, start, onChange) => {
+    const tabs = screen === hero ? controls : controls.cloneNode(true);
+    if (screen !== hero) {
+      for (const img of $$("img[data-screen]", hero)) {
+        if (img.dataset.screen !== start) screen.append(img.cloneNode());
+      }
+      tabs.setAttribute("aria-labelledby", "chat-intro");
+      screen.append(tabs);
+    }
+    const pages = $$("[data-screen]", screen);
+    const buttons = $$("button", tabs);
+    const select = (key) => {
+      pages.forEach(page => { page.hidden = page.dataset.screen !== key; });
+      buttons.forEach(b => {
+        const active = b.dataset.show === key;
+        b.setAttribute("aria-pressed", String(active));
+        b.tabIndex = active ? 0 : -1;
+      });
+      onChange(key);
+    };
+    buttons.forEach(b => b.addEventListener("click", () => select(b.dataset.show)));
+    roving(tabs, () => buttons);
+    tabs.hidden = false;
+    select(start);
+    return select;
+  };
+  const selectHero = initPreview(hero, "letters", key => {
+    $(".hero-stage").classList.toggle("show-mail", key === "letters");
+  });
+  $(".preview-hint").hidden = false;
+  $(".replay").addEventListener("click", () => selectHero("letters"));
+
   /* ---------- Letters: pick a delivery style and watch the letter arrive in it ----------
      The art is the app's own letter templates; each style has its own short arrival. */
   (() => {
@@ -42,8 +77,11 @@
     const rack = $(".rack");
     if (!screen || !rack) return;
     const bg = $(".arrive-bg", screen), letter = $(".arrive-letter", screen);
-    const KEYS = { "letter": "letter", "museum": "museum", "royal scroll": "royalScroll", "time capsule": "timeCapsule", "message in a bottle": "bottle", "paper plane": "paperPlane" };
-    const src = (key, part = "") => `assets/epistle/arrivals/${key}${part}.jpg`;
+    const KEYS = { "letter": "letter", "museum": "museum", "royal scroll": "royalScroll", "time capsule": "timeCapsule", "message in a bottle": "bottle", "paper plane": "paperPlane", "mixtape": "mixtape" };
+    const src = (key, part = "") => {
+      if (key === "mixtape" && part) key = "letter";
+      return `assets/epistle/arrivals/${key}${part}.jpg`;
+    };
 
     // Each style in the list becomes a button (the list itself may come from the site editor).
     const picks = [];
@@ -571,6 +609,15 @@
     const finger = $(".am-finger", mock);
     const hint = $(".peek-hint");
     const reset = $(".peek-reset");
+    initPreview(mock.parentElement, "chat", key => {
+      if (hint) hint.hidden = key !== "chat";
+      if (key !== "chat") {
+        stopDemo();
+        cancelPress();
+        peek.hidden = true;
+        panel.hidden = true;
+      }
+    });
     const original = list.innerHTML;
     const rove = roving(list, () => $$("li", list));
 

@@ -18,7 +18,12 @@
     {
       "category": "epistle",
       "question": "What is EpistleChat?",
-      "answer": "EpistleChat is a messenger for iPhone and Android. Send private messages and letters with end-to-end encryption. Choose a classic letter, royal scroll, message in a bottle, paper plane, time capsule or museum exhibit."
+      "answer": "EpistleChat is a messenger for iPhone and Android. Send private messages and letters with end-to-end encryption. Seal a letter in wax, set a time for it to open or send a song with a Mixtape on Epistle Pro."
+    },
+    {
+      "category": "epistle",
+      "question": "Where are my letters, chats and settings?",
+      "answer": "Use the three tabs at the bottom of the screen. Letters holds your mailbox and keepsakes. Chat opens your messages. In Settings you can edit your profile, adjust notifications and manage your privacy."
     },
     {
       "category": "epistle",
@@ -48,7 +53,7 @@
     {
       "category": "account",
       "question": "Is my data private?",
-      "answer": "Yes. Messages, photos, voice notes and files are end-to-end encrypted, and your encryption keys stay on your device. There's also Face ID lock, two-factor sign-in, screenshot and screen recording alerts and safer defaults for teen accounts. No ads, and your data is never sold."
+      "answer": "Private chats and letters are end-to-end encrypted. In Settings, open Privacy & Security to choose how read receipts work and whether others see you writing. You can also set up two-factor sign-in."
     },
     {
       "category": "studio",
