@@ -1,0 +1,7 @@
+# Only public site files belong in the static asset bundle.
+/*
+!/*.html
+!/admin/
+!/assets/
+!/content/
+**/.*

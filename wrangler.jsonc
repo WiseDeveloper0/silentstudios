@@ -1,0 +1,6 @@
+{
+  "name": "rapid-mountain-a4f9",
+  "compatibility_date": "2026-12-10",
+  "assets": { "directory": "." },
+  "observability": { "enabled": true }
+}
